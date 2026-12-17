@@ -1,3 +1,4 @@
+import { inferForm } from './food-form';
 import type { AssessedNutritionTable } from '../shared/engine/index';
 
 // 自定义 v1。参考英国 NPM 2004/05 表格的分档思路，非官方分值。
@@ -12,15 +13,15 @@ const metrics = [
 ];
 const key=(s:string)=>s.replace(/^[—–-]+|\s/g,'').replace(/[(（](克|毫克|千焦|g|mg|kJ)[)）]$/i,'').replace(/^饱和脂肪酸$/,'饱和脂肪').replace(/^总糖$/,'糖');
 
-export function foodScore(table:AssessedNutritionTable,category='',standard='GB28050-2011') {
+export function foodScore(table:AssessedNutritionTable,category='',standard='GB28050-2011',context=inferForm(table.basis,{category})) {
   const empty=(reason:string)=>({ready:false,reason,value:'',basis:'',missing:'',parts:[] as {name:string;amount:string;points:string;rule:string}[]});
   if(!table.found) return empty('需要完整的营养成分表');
   if(/婴幼儿|婴儿|特殊医学|特医|保健食品|特殊膳食|酒类|白酒|啤酒|葡萄酒/.test(category)) return empty('该食品类别不适用');
   if(standard==='GB28050-2025') return empty('当前标准暂不支持评分');
-  const match=/^每(?:份[（(])?(\d+(?:\.\d+)?)(克|毫升|g|ml)[）)]?$/i.exec(table.basis.replace(/\s/g,''));
-  if(!match || !(Number(match[1])>0)) return empty('请补拍含重量或容量的表头');
-  const factor=100/Number(match[1]);
-  const volume=/毫升|ml/i.test(match[2]);
+  if(!context.basis) return empty('缺少明确的重量或容量基准');
+  if(context.conflict || context.form==='unknown')return empty('食品形态和计量基准无法确定，暂不评分');
+  const factor=100/context.basis.amount;
+  const volume=context.form==='liquid';
   const basis=volume?'每100毫升':'每100克';
   let score=80,known=0;
   const missing:string[]=[];

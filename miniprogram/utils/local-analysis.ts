@@ -39,7 +39,7 @@ export interface AnalysisPayload {
   originalNutrition?: NutritionTable;
   retakeHint?:string;
   allergenStatement?:string;
-  product?: Partial<Record<'productName'|'brand'|'category'|'netWeight'|'claim',string>>;
+  product?: Partial<Record<'productName'|'brand'|'category'|'netWeight'|'claim'|'foodForm'|'formEvidence',string>>;
   aiIngredients?: {name:string;parent:string;explanationDraft:string}[];
   confirmedIngredients?: string[];
   text: string;
@@ -365,6 +365,8 @@ export interface SourceSummaryView {
 }
 
 export interface ResultView {
+  foodContext:ReturnType<typeof inferForm>;
+  ingredientNames:string[];
   retakeHint:string;
   score:ReturnType<typeof foodScore>;
   allergens:ReturnType<typeof allergenView>;
@@ -456,11 +458,11 @@ function brief(text:string) {
 function judgmentLabel(row:AssessedNutritionTable['rows'][number]) {
   const {level,detail,label}=row.assessment;
   if(row.reference) return row.reference.label;
-  if(row.formReason) return '核对形态';
+  if(row.formReason) return '基准不明';
   if(level==='ungraded') return '暂无标准';
   if(level!=='pending') return label;
   if(detail.includes('2025版')) return '标准待支持';
-  if(/食品形态|固体\/液体/.test(detail)) return '核对形态';
+  if(/食品形态|固体\/液体/.test(detail)) return '基准不明';
   if(detail.includes('反式脂肪')) return '缺关联值';
   if(/每份的重量|计量基准/.test(detail)) return '缺基准';
   if(/单位/.test(detail)) return '核对单位';
@@ -564,8 +566,7 @@ export function buildResultView(payload: AnalysisPayload, assessmentOptions: Nut
   const hasPackagingHints = payload.parse.packagingHints.length > 0;
   const rawNutrition = checkReadings(nutrientTable(payload.nutrition || parseNutritionTable(payload.text)));
   const inferred=inferForm(rawNutrition.basis,payload.product);
-  const foodForm=assessmentOptions.foodForm ?? inferred.form;
-  const options={...assessmentOptions,foodForm,formConflict:foodForm==='unknown' && inferred.conflict};
+  const options={...assessmentOptions,foodForm:inferred.form,formConflict:inferred.conflict};
   const estimates: Array<AssessedNutritionTable['rows'][number]['reference']>=[];
   const nutrition = assessNutrition(rawNutrition, {...options,
     inputMode:rawNutrition.modelChecked ? 'model' : payload.recognitionSteps?.length || rawNutrition.evidence ? 'ocr' : 'manual'},estimates);
@@ -620,10 +621,12 @@ export function buildResultView(payload: AnalysisPayload, assessmentOptions: Nut
       : '暂时没有识别到已收录的配料';
 
   return {
-    score:foodScore(nutrition,[payload.product?.category,payload.product?.productName].join(' '),assessmentOptions.standard),
+    foodContext:inferred,
+    score:foodScore(nutrition,[payload.product?.category,payload.product?.productName].join(' '),assessmentOptions.standard,inferred),
     allergens,
     retakeHint:payload.retakeHint || '',
     highlights:buildHighlights(payload,displayTable,checks,nodes),
+    ingredientNames:nodes.map(node=>node.name).filter(Boolean),
     overview: payload.match.overview,
     simpleOverview,
     ingredientChecks: checks,

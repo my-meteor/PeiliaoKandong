@@ -8,6 +8,67 @@ import ts from 'typescript';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
+test('两款对比按100毫升折算，保留零与缺失，展示配料和过敏原',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const compare=app.load('miniprogram/utils/compare.ts');
+  const make=(text,basis,value)=>{
+    const p=local.analyzeTextSafe(text).analysis;
+    p.nutrition={found:true,basis,rawText:'',rows:[
+      {name:'糖',unit:'克',value,displayValue:value+'克',nrv:null,displayNrv:'—'}
+    ]};
+    return local.buildResultView(p);
+  };
+  const a=make('配料：水、花生','每50毫升',5);
+  const b=make('配料：水、白砂糖','每100毫升',0);
+  compare.beginComparison(a,'甲');
+  const result=compare.compareWithFirst(b,'乙');
+  assert.equal(result.same,true);
+  assert.equal(result.rows[0].a,'10克');
+  assert.equal(result.rows[0].b,'0克');
+  assert.match(result.alertsA,/花生/);
+  assert.equal(result.ingredients[0].text,'水');
+  const c=make('配料：盐','每100克',1);
+  c.nutrition.rows[0].needsReview=true;
+  const mixed=compare.compareWithFirst(c,'丙');
+  assert.equal(mixed.same,false);
+  assert.equal(mixed.rows[0].b,'—');
+  assert.equal(mixed.showScore,false);
+  assert.equal(mixed.titleA,'甲');
+  c.nutrition.rows=[];
+  assert.equal(compare.compareWithFirst(c,'丙').rows[0].b,'—');
+  compare.clearComparison();
+  assert.equal(compare.compareWithFirst(b,'乙'),null);
+});
+
+test('结果页对比可连续换款，结束和回首页清除第一款',()=>{
+  let url;
+  const app=runtime({redirectTo(opts){url=opts.url;},setNavigationBarTitle(){}});
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  app.load('miniprogram/pages/result/result.ts');
+  const run=(name)=>{
+    const p=local.analyzeTextSafe('配料：水、'+name).analysis;
+    p.product={productName:name};
+    local.setCurrentAnalysis(p);
+    const page=instance(app.page());
+    page.onShow();
+    return page;
+  };
+  run('白砂糖').compareNext();
+  assert.equal(url,'/pages/camera/camera');
+  run('牛奶').compareNext();
+  const third=run('花生');
+  assert.equal(third.data.comparison.titleA,'白砂糖');
+  assert.equal(third.data.comparison.titleB,'花生');
+  third.endComparison();
+  assert.equal(third.data.comparison,null);
+  third.compareNext();
+  app.load('miniprogram/pages/index/index.ts');
+  instance(app.page()).onShow();
+  third.onShow();
+  assert.equal(third.data.comparison,null);
+});
+
 // 执行真实页面和工具源码，微信 API 使用可控替身，不依赖开发者工具。
 function runtime(wx = {}, overrides = {}) {
   // 云调用由 wx 替身接管，测试模式不依赖开发者本机的环境 ID。
@@ -107,6 +168,64 @@ test('拍完照片仅本地预览，重拍不上传，确认只提交一次',asy
   page.onConfirmPhoto();
   page.onConfirmPhoto();
   assert.deepEqual(calls,['photo.jpg','photo.jpg','/pages/analyzing/analyzing']);
+});
+
+test('缺少品名时按表头自动识别，份量、评分和对比共用同一基准',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const compare=app.load('miniprogram/utils/compare.ts');
+  const payload=local.analyzeTextSafe('配料：水、白砂糖').analysis;
+  const make=basis=>{
+    const label=normalLabel();
+    label.nutrition.columns[0]=basis;
+    payload.nutrition=app.load('miniprogram/utils/ocr.ts').workflowTable(label,true);
+    return local.buildResultView(payload);
+  };
+  const a=make('每100克');
+  assert.equal(a.foodContext.form,'solid');
+  assert.equal(a.score.basis,'每100克');
+  compare.beginComparison(a,'甲');
+  const b=make('每份（100克）');
+  assert.equal(b.score.value,a.score.value);
+  assert.equal(compare.compareWithFirst(b,'乙').showScore,true);
+  const drink=make('每100毫升');
+  assert.equal(drink.foodContext.form,'liquid');
+  assert.equal(drink.score.basis,'每100毫升');
+  assert.equal(compare.compareWithFirst(drink,'丙').showScore,false);
+});
+
+test('品类冲突时仅保留相同分档，阻止同单位跨形态评分对比',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const compare=app.load('miniprogram/utils/compare.ts');
+  const payload=local.analyzeTextSafe('配料：水、白砂糖').analysis;
+  const label=normalLabel();
+  label.nutrition.rows.find(r=>r.name==='糖').cells[0]='4克';
+  payload.nutrition=app.load('miniprogram/utils/ocr.ts').workflowTable(label,true);
+  const a=local.buildResultView(payload);
+  assert.equal(a.score.ready,true);
+  compare.beginComparison(a,'饮料');
+  payload.product={category:'果冻'};
+  const b=local.buildResultView(payload);
+  assert.equal(b.foodContext.conflict,true);
+  assert.equal(b.score.ready,false);
+  const grade=name=>b.nutritionDisplayRows.find(r=>r.name===name).label;
+  assert.equal(grade('糖'),'基准不明');
+  assert.equal(grade('钠'),'低');
+  const comparison=compare.compareWithFirst(b,'果冻');
+  assert.equal(comparison.same,false);
+  assert.equal(comparison.showScore,false);
+});
+
+test('形态提示需要有包装依据，纯份数和双基准不猜测',()=>{
+  const {inferForm}=runtime().load('miniprogram/utils/food-form.ts');
+  const hint={productName:'芒果双拼',foodForm:'mixed',formEvidence:'双拼'};
+  assert.equal(inferForm('每100克',hint).conflict,true);
+  assert.equal(inferForm('每100克',{...hint,formEvidence:'不存在'}).form,'solid');
+  assert.equal(inferForm('每份',hint).form,'unknown');
+  assert.equal(inferForm('每100克/每100毫升').form,'unknown');
+  assert.equal(inferForm('每100克',{category:'咖啡粉'}).form,'solid');
+  assert.equal(inferForm('每100毫升',{category:'固体饮料'}).conflict,true);
 });
 
 function scoreTable(){
@@ -581,15 +700,15 @@ test('明确的固体品类和带容量的每份表可直接判断，未知形�
     app.load('miniprogram/pages/result/result.ts');
     const page=instance(app.page());
     page.onShow();
-    assert.equal(page.data.foodFormIndex,form);
-    assert.equal(page.data.view.nutritionDisplayRows[0].label,'低');
-    assert.equal(page.data.view.nutritionDisplayRows[0].estimated,!form);
+    assert.equal(page.data.view.foodContext.form,['unknown','solid','liquid'][form]);
+    assert.equal(page.data.view.nutritionDisplayRows[0].label,form?'低':'基准不明');
+    assert.equal(page.data.view.nutritionDisplayRows[0].estimated,false);
     page.onRowAssessment({currentTarget:{dataset:{index:0}}});
-    assert.match(modal.content,form?/低脂肪/:/重量基准/);
+    assert.match(modal.content,form?/低脂肪/:/克和毫升/);
   }
 });
 
-test('结果页食品形态与标准选择即时更新判断，来源复制仅由按钮触发',()=>{
+test('结果页自动判断形态且标准切换即时更新判断，来源复制仅由按钮触发',()=>{
   let copied='';
   const app=runtime({setNavigationBarTitle(){},setClipboardData({data}){copied=data;}});
   const local=app.load('miniprogram/utils/local-analysis.ts');
@@ -601,13 +720,10 @@ test('结果页食品形态与标准选择即时更新判断，来源复制仅�
   app.load('miniprogram/pages/result/result.ts');
   const page=instance(app.page());
   page.onShow();
-  assert.equal(page.data.view.nutritionDisplayRows[0].assessment.label,'暂不判断');
-  assert.equal(copied,'');
-  page.onFoodFormChange({detail:{value:'1'}});
+  assert.equal(page.onFoodFormChange,undefined);
+  assert.equal(page.data.view.foodContext.form,'solid');
   assert.equal(page.data.view.nutritionDisplayRows[0].assessment.label,'低');
-  page.onFoodFormChange({detail:{value:'2'}});
-  assert.equal(page.data.view.nutritionDisplayRows[0].assessment.label,'暂不判断');
-  page.onFoodFormChange({detail:{value:'1'}});
+  assert.equal(copied,'');
   page.onStandardChange({detail:{value:'1'}});
   assert.equal(page.data.view.nutritionDisplayRows[0].assessment.label,'暂不判断');
   page.onStandardChange({detail:{value:'0'}});
@@ -632,14 +748,13 @@ test('新分析不沿用上一包装的形态和版本，照片缺失置信信�
   app.load('miniprogram/pages/result/result.ts');
   const page=instance(app.page());
   page.onShow();
-  page.onFoodFormChange({detail:{value:'1'}});
   page.onStandardChange({detail:{value:'1'}});
   const next=local.analyzeTextSafe('配料：白砂糖').analysis;
   next.recognitionSteps=[{stage:'整图',tableStatus:'OK',selectedSource:'cells',text:'糖3克',cells:[]}];
   next.nutrition={found:true,basis:'每100克',rawText:'糖3克',rows:[{name:'糖',value:3,unit:'克',nrv:null,displayValue:'3克',displayNrv:'-'}]};
   local.setCurrentAnalysis(next);
   page.onShow();
-  assert.equal(page.data.foodFormIndex,0);
+  assert.equal(page.data.view.foodContext.form,'solid');
   assert.equal(page.data.standardIndex,0);
   assert.equal(page.data.view.nutritionDisplayRows[0].assessment.label,'暂不判断');
   assert.match(page.data.view.nutritionDisplayRows[0].assessment.detail,/置信/);
@@ -1003,7 +1118,7 @@ test('单表展示原值，分级按含量区分颜色，整包摘要校正后�
   assert.equal(page.data.scoreOpen,false);
 });
 
-test('香蕉片按水果干制品自动识别为固体，六行分级与手动切换一致',()=>{
+test('香蕉片按水果干制品自动识别为固体，六行分级重新进入后保持一致',()=>{
   const app=runtime({setNavigationBarTitle(){}});
   const local=app.load('miniprogram/utils/local-analysis.ts');
   const payload=local.analyzeTextSafe('配料：香蕉干、植物油、白砂糖').analysis;
@@ -1018,16 +1133,11 @@ test('香蕉片按水果干制品自动识别为固体，六行分级与手动�
   app.load('miniprogram/pages/result/result.ts');
   const page=instance(app.page());
   page.onShow();
-  assert.equal(page.data.foodFormIndex,1);
+  assert.equal(page.data.view.foodContext.form,'solid');
   const labels=()=>Array.from(page.data.view.nutritionDisplayRows,r=>r.label);
   assert.deepEqual(labels(),['高','高','高','高','中','低']);
-  page.onFoodFormChange({detail:{value:'2'}});
   page.onShow();
-  assert.equal(page.data.foodFormIndex,2);
-  assert.deepEqual(labels().slice(4),['中','低']);
-  page.onFoodFormChange({detail:{value:'0'}});
   assert.deepEqual(labels(),['高','高','高','高','中','低']);
-  page.onFoodFormChange({detail:{value:'1'}});
   assert.equal(labels()[4],'中');
 });
 
@@ -1545,7 +1655,7 @@ test('百炼橙汁样本保留糖的空百分比及钠和维生素C，未确认�
   app.load('miniprogram/pages/result/result.ts');
   const page=instance(app.page());
   page.onShow();
-  assert.equal(page.data.foodFormIndex,2);
+  assert.equal(page.data.view.foodContext.form,'liquid');
   const shown=page.data.view;
   assert.equal(shown.hasNutritionPreview,true);
   assert.deepEqual(Array.from(shown.highlights.facts,f=>f.name+f.value),['糖10.2克','钠24毫克','脂肪0克']);

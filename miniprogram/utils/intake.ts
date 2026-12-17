@@ -1,3 +1,4 @@
+import { readBasis } from '../shared/engine/nutrition-assessment';
 import type { AssessedNutritionTable } from '../shared/engine/index';
 
 export type Portion = 'label'|'whole'|'half'|'custom';
@@ -13,8 +14,8 @@ function measure(text:string) {
 }
 
 function basisOf(text:string){
-  const basis=text.normalize('NFKC').trim().replace(/^每\s*/,'');
-  return measure(/^份\s*\(([^()]+)\)$/.exec(basis)?.[1] || basis);
+  const basis=readBasis(text);
+  return basis && {unit:basis.kind==='volume'?'毫升':'克',value:basis.amount};
 }
 
 function numberText(value:number){

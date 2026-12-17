@@ -1,3 +1,18 @@
+.page .compare-action { width:100%; margin:18rpx 0 24rpx; background:#dcf4e9; color:#075e47; font-size:28rpx; border-radius:22rpx; line-height:84rpx; }
+.compare-action::after { border:none; }
+.pair,.duel-row { display:flex; font-size:26rpx; overflow-wrap:anywhere; }
+.pair { margin:22rpx 0; gap:14rpx; }
+.pair view { flex:1; min-width:0; background:#edf7f1; padding:20rpx; border-radius:20rpx; font-weight:600; }
+.pair view:last-child { background:#edf3fc; }
+.pair text { display:block; font-size:23rpx; color:#466558; margin-bottom:6rpx; }
+.duel-row { border-bottom:1rpx solid #e5eee9; padding:16rpx 0; }
+.duel-row text { flex:1; min-width:0; text-align:center; }
+.duel-row text:first-child { text-align:left; }
+.duel .heads { font-size:22rpx; color:#476458; }
+.duel .scores { font-weight:600; color:#09664e; font-size:30rpx; }
+.comparison-line { margin-top:22rpx; font-size:26rpx; }
+.comparison-line text,.comparison-caption { display:block; font-weight:600; margin-bottom:8rpx; }
+.duel .compare-action { margin-bottom:0; }
 .score-card { padding-top:20rpx; }
 .score-card .card-title { padding:0; }
 .score-line { padding:18rpx 0; border-bottom:1rpx solid #eaf0ec; font-size:27rpx; }

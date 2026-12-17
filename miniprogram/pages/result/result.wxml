@@ -12,6 +12,22 @@
 </view>
 
 <view wx:elif="{{view}}" class="page">
+  <view wx:if="{{comparison}}" class="card section-card duel">
+    <view class="ingredient-head"><text class="card-title">两款食品对比</text><text class="nutrition-source-link" bindtap="endComparison">结束对比</text></view>
+    <view class="pair"><view><text>A · 第一款</text>{{comparison.titleA}}</view><view><text>B · 本次</text>{{comparison.titleB}}</view></view>
+    <view wx:if="{{comparison.showScore}}" class="duel-row scores"><text>综合评分</text><text>{{comparison.scoreA}}</text><text>{{comparison.scoreB}}</text></view>
+    <block wx:if="{{comparison.rows.length}}">
+      <view class="duel-row heads"><text>营养项目</text><text>A · {{comparison.basisA}}</text><text>B · {{comparison.basisB}}</text></view>
+      <view class="duel-row" wx:for="{{comparison.rows}}" wx:key="name"><text>{{item.name}}</text><text>{{item.a}}</text><text>{{item.b}}</text></view>
+      <text class="nutrition-note" wx:if="{{!comparison.same}}">食品形态或计量基准不同或不明确，数值不能直接比较。</text>
+      <text class="nutrition-note">— 表示缺失或待核对，不代表零。</text>
+    </block>
+    <view wx:for="{{comparison.ingredients}}" wx:key="label" class="comparison-line"><text>{{item.label}}</text>{{item.text}}</view>
+    <view class="comparison-line"><text>可能的过敏原</text><view>A · {{comparison.alertsA}}</view><view>B · {{comparison.alertsB}}</view></view>
+    <text class="nutrition-note">按识别名称对照，未识别到不代表不含。</text>
+    <button class="compare-action" bindtap="compareNext">保留 A，换一款对比</button>
+  </view>
+  <view wx:if="{{comparison}}" class="comparison-caption">B · 本次解读</view>
   <view wx:if="{{view.highlights.title || view.highlights.meta || view.highlights.summary || view.highlights.facts.length || view.hasNutrition}}" class="card section-card product">
     <view class="report-top">
       <view class="report-name">
@@ -39,8 +55,10 @@
       <text>{{scoreOpen ? '收起明细 ▴' : '评分明细 ▾'}}</text>
     </view>
     <text wx:if="{{view.hasNutrition && view.score.ready && view.score.missing}}" class="report-note">{{view.score.missing}}数据不全，未计入评分。</text>
+    <text wx:if="{{view.hasNutrition && view.foodContext.conflict}}" class="report-note">食品形态与计量基准无法明确对应，仅展示可确定的分级，不计算综合评分。</text>
 
   </view>
+  <button wx:if="{{!comparison}}" class="compare-action" bindtap="compareNext">拍另一款对比</button>
   <view wx:if="{{barcode}}" class="card section-card">
     <view class="ingredient-head"><text class="card-title">商品条码</text><text selectable>{{barcode.code}}</text></view>
     <text class="nutrition-note">{{barcode.source==='photo'?'本次包装识别':barcode.source==='device'?'本机核对记录':'共享库审核记录'}} {{barcode.date}}<text wx:if="{{barcode.version}}"> · 版本 {{barcode.version}}</text></text>
@@ -85,9 +103,7 @@
   <view wx:if="{{view.hasNutrition}}" class="card section-card">
     <view class="nutrition-header">
       <text class="card-title">营养成分表</text>
-      <picker wx:if="{{view.nutrition.found}}" range="{{foodFormLabels}}" value="{{foodFormIndex}}" bindchange="onFoodFormChange">
-        <view class="nutrition-control">{{foodFormIndex ? foodFormLabels[foodFormIndex] : '形态未确认'}} ▾</view>
-      </picker>
+      <text class="nutrition-control">{{view.nutrition.basis}}</text>
     </view>
 
 

@@ -509,6 +509,8 @@ export function isLowConfidence(result: OcrSuccess): boolean {
 export interface FoodLabel {
   allergensRaw?:string;
   productName?:string;
+  foodForm?:string;
+  formEvidence?:string;
   brand?:string;
   category?:string;
   netWeight?:string;
@@ -684,7 +686,7 @@ async function requestWorkflow(
       trace.validation = 'NO_INGREDIENTS';
     } else if (!uncertainFields) {
       trace.validation = 'INVALID_LABEL';
-    } else if (!uncertainFields.every(s=>/^(nutrition[.\[]|nutrition$|allergensRaw$|productName$|brand$|category$|netWeight$)/.test(s))) {
+    } else if (!uncertainFields.every(s=>/^(nutrition[.\[]|nutrition$|allergensRaw$|productName$|brand$|category$|foodForm$|formEvidence$|netWeight$)/.test(s))) {
       trace.validation = 'UNCERTAIN_FIELDS';
       trace.allergyUnclear=true;
     } else if (
@@ -697,7 +699,7 @@ async function requestWorkflow(
       trace.allergyUnclear=uncertainFields.includes('allergensRaw');
       const rows=nutrition.rows.filter(nutrientRow);
       const filtered={...label,nutrition:{...nutrition,rows}};
-      for(const field of ['productName','category','netWeight','brand'] as const){
+      for(const field of ['productName','category','netWeight','brand','foodForm','formEvidence'] as const){
         if(uncertainFields.includes(field)) filtered[field]='';
       }
       const uncertain=uncertainFields.filter(s=>{

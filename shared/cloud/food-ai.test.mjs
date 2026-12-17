@@ -32,6 +32,16 @@ test('千问关闭思考并保留空白百分比和零值',async()=>{
   assert.equal(calls[0].model,'qwen3.7-flash');
 });
 
+test('食品形态及其可见依据随原请求返回，不增加识别次数',async()=>{
+  const {options,calls,label}=fixture();
+  Object.assign(label,{category:'饼干',foodForm:'solid',formEvidence:'饼干'});
+  const result=await ai.recognizeFood(options);
+  assert.equal(calls.length,1);
+  assert.ok(calls[0].response_format.json_schema.schema.required.includes('foodForm'));
+  assert.equal(result.label.formEvidence,'饼干');
+  assert.equal(result.label.foodForm,'solid');
+});
+
 test('拒绝他人图片、未登记图片和非百炼地址',async()=>{
   const {options,calls,doc}=fixture();
   assert.equal((await ai.recognizeFood({...options,openid:'b'})).code,'NOT_FOUND');

@@ -320,7 +320,7 @@ export async function analyzePhoto(
     (!nutrition.rows.some(r=>/^(能量|热量|energy)$/i.test(r.name)) || nutritionNeedsReview(nutrition));
   const claim=label?.ingredientsRaw.split(/\r?\n/).map(s=>s.trim()).find(s=>
     /^[\u4e00-\u9fa5]{1,10}含量\s*(?:不少于|不低于|不小于|≥|>|[:：])?\s*\d+(?:\.\d+)?\s*[%％]。?$/.test(s));
-  const product=label && {productName:label.productName,brand:label.brand,category:label.category,netWeight:label.netWeight,claim};
+  const product=label && {foodForm:label.foodForm,formEvidence:label.formEvidence,productName:label.productName,brand:label.brand,category:label.category,netWeight:label.netWeight,claim};
   if(options.isActive && !options.isActive())return {ok:false,code:'CANCELLED',message:'已离开识别页面'};
   setCurrentAnalysis(
     Object.assign({}, outcome.analysis, { nutrition, recognitionSteps, product, aiIngredients:label?.ingredients,

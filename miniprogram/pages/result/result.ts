@@ -1,4 +1,4 @@
-import { inferForm } from '../../utils/food-form';
+import { beginComparison, clearComparison, compareWithFirst } from '../../utils/compare';
 import { chooseImage, ImagePickError } from '../../utils/image-source';
 import { inspectQuality } from '../../utils/photo-quality';
 import { editReading } from '../../utils/nutrition-edit';
@@ -54,8 +54,6 @@ function formatTimings(timings?: NutritionRecognitionStep['timings']): string {
   )}；图片${timings.imageWidth || '?'}×${timings.imageHeight || '?'}${bytes}`;
 }
 import { NUTRITION_ASSESSMENT_SOURCE } from '../../shared/engine/index';
-import type { FoodForm } from '../../shared/engine/index';
-const FOOD_FORMS: FoodForm[]=['unknown','solid','liquid'];
 
 function packSummary(view:ResultView,weight?:string){
   return intakeFor(view.nutrition,initialPortion(view.nutrition,weight)).summary;
@@ -65,6 +63,7 @@ Page({
   copyRecentScans,
   previewRecentCrops,
   data: {
+    comparison:null as ReturnType<typeof compareWithFirst>,
     retaking:false,
     barcode:null as BarcodeInfo|null,
     productName:'',
@@ -77,9 +76,6 @@ Page({
     hasRecognitionRecord: false,
     showRecognitionRecord: false,
     recognitionRecord: '',
-    formManual:false,
-    foodFormIndex:0,
-    foodFormLabels:['未确认','固体','液体'],
     standardIndex:0,
     standardLabels:['GB 28050—2011','GB 28050—2025（暂未接入）'],
     assessmentTaskId:'',
@@ -95,23 +91,21 @@ Page({
         view: null,
         invalidated: isCurrentAnalysisStale(),
         hasRecognitionRecord:false,showRecognitionRecord:false,recognitionRecord:'',
-        foodFormIndex:0,standardIndex:0,assessmentTaskId:'',showAssessmentDetails:false,
+        standardIndex:0,assessmentTaskId:'',showAssessmentDetails:false,
       });
       return;
     }
 
     const sameTask=this.data.assessmentTaskId===analysis.taskId;
-    const basis=analysis.nutrition?.basis || parseNutritionTable(analysis.text).basis;
-    const inferred=FOOD_FORMS.indexOf(inferForm(basis,analysis.product).form);
-    const foodFormIndex=sameTask && this.data.formManual?this.data.foodFormIndex:inferred;
     const standardIndex=sameTask?this.data.standardIndex:0;
-    const view=buildResultView(analysis,{foodForm:FOOD_FORMS[foodFormIndex],
-      standard:standardIndex===1?'GB28050-2025':'GB28050-2011'});
+    const view=buildResultView(analysis,{standard:standardIndex===1?'GB28050-2025':'GB28050-2011'});
+    const name=sameTask && this.data.barcode?.code===analysis.barcode?.code
+      ?this.data.productName:analysis.product?.productName||'';
     this.setData({
+      comparison:compareWithFirst(view,name),
       view,packSummary:packSummary(view,analysis.product?.netWeight),
-      barcode:analysis.barcode||null,productName:sameTask && this.data.barcode?.code===analysis.barcode?.code
-        ?this.data.productName:analysis.product?.productName||'',productText:analysis.barcode?analysis.text:'',
-      formManual:sameTask && this.data.formManual,foodFormIndex,standardIndex,assessmentTaskId:analysis.taskId,
+      barcode:analysis.barcode||null,productName:name,productText:analysis.barcode?analysis.text:'',
+      standardIndex,assessmentTaskId:analysis.taskId,
       scoreOpen:sameTask && this.data.scoreOpen,
       invalidated: false,
       captureHint:captureHint(analysis.nutrition,analysis.recognitionSteps || []),
@@ -121,7 +115,22 @@ Page({
     wx.setNavigationBarTitle({ title: '解读结果' });
   },
 
-  changeName(e:WechatMiniprogram.Input){this.setData({productName:e.detail.value});},
+  changeName(e:WechatMiniprogram.Input){
+    const name=e.detail.value;
+    this.setData({productName:name,comparison:this.data.view?compareWithFirst(this.data.view,name):null});
+  },
+  compareNext(){
+    if(!this.data.view)return;
+    if(!this.data.comparison)beginComparison(this.data.view,this.data.productName);
+    wx.redirectTo({url:'/pages/camera/camera',fail:()=>{
+      if(!this.data.comparison)clearComparison();
+      wx.showToast({title:'相机打开失败',icon:'none'});
+    }});
+  },
+  endComparison(){
+    clearComparison();
+    this.setData({comparison:null});
+  },
   saveBarcode(){
     const current=getValidCurrentAnalysis();
     if(!current?.barcode || current.taskId!==this.data.assessmentTaskId || this.data.retaking)return;
@@ -284,22 +293,12 @@ Page({
     wx.redirectTo({ url: '/pages/camera/camera' });
   },
 
-  onFoodFormChange(event: WechatMiniprogram.PickerChange) {
-    const index=Number(event.detail.value);
-    const analysis=getValidCurrentAnalysis();
-    if(!analysis||!Number.isInteger(index)||!FOOD_FORMS[index])return;
-    const view=buildResultView(analysis,{foodForm:FOOD_FORMS[index],
-      standard:this.data.standardIndex===1?'GB28050-2025':'GB28050-2011'});
-    this.setData({formManual:true,foodFormIndex:index,view,packSummary:packSummary(view,analysis.product?.netWeight)});
-  },
-
   onStandardChange(event: WechatMiniprogram.PickerChange) {
     const index=Number(event.detail.value);
     const analysis=getValidCurrentAnalysis();
     if(!analysis||![0,1].includes(index))return;
-    const view=buildResultView(analysis,{foodForm:FOOD_FORMS[this.data.foodFormIndex],
-      standard:index===1?'GB28050-2025':'GB28050-2011'});
-    this.setData({standardIndex:index,view,packSummary:packSummary(view,analysis.product?.netWeight)});
+    const view=buildResultView(analysis,{standard:index===1?'GB28050-2025':'GB28050-2011'});
+    this.setData({standardIndex:index,view,comparison:compareWithFirst(view,this.data.productName),packSummary:packSummary(view,analysis.product?.netWeight)});
   },
 
   onRowAssessment(event:WechatMiniprogram.TouchEvent) {

@@ -33,7 +33,7 @@ export const NUTRITION_ASSESSMENT_SOURCE = {
 };
 
 interface Basis { amount: number; kind: 'mass' | 'volume'; text: string }
-function readBasis(text: string): Basis | null {
+export function readBasis(text: string): Basis | null {
   const normalized = normalizeNutritionText(text);
   // 拒绝两个基准挤在同一个表头，或缺乏份量的“每份”。
   const matches = [...normalized.matchAll(/(\d+(?:\.\d+)?)\s*(千克|毫升|克|kg|ml|g)/gi)];
@@ -191,10 +191,10 @@ export function assessNutrition(table: NutritionTable, options: NutritionAssessm
     }
     if(value===null || !Number.isFinite(value)) return;
     const liquid=basis?.kind==='volume';
-    const common=band && !formMatches && !estimate;
-    if(estimate && band && !formMatches)note+='形态未确定或有冲突，按表头的'+(liquid?'容量':'重量')+'基准分级。';
+    const common=band && !formMatches && (!estimate || options.formConflict);
+    if(estimate && band && !formMatches && !common)note+='形态未确定或有冲突，按表头的'+(liquid?'容量':'重量')+'基准分级。';
     if(common){
-      if(options.formConflict || (options.foodForm && options.foodForm!=='unknown')) return;
+      if(options.foodForm && options.foodForm!=='unknown') return;
       // 只比较分档是否一致，不把重量换算为体积，也不用于国标声称。
       const rank=(min:number,max:number)=>le(value,min)?0:le(value,max)?1:2;
       if(rank(band[1],band[2])!==rank(band[3],band[4])) return;
@@ -228,7 +228,7 @@ export function assessNutrition(table: NutritionTable, options: NutritionAssessm
     if(bands[key] && !formMatches && !grade && per100(row,bands[key][0])!==null){
       formReason=options.formConflict || (options.foodForm && options.foodForm!=='unknown')
         ?'食品形态与标示基准无法对应，克和毫升不能直接互换。'
-        :'固体和液体的分级门槛不同，当前数值需确认食品形态。';
+        :'固体和液体的分级门槛不同，无法给出统一分级。';
     }
     const notMet = (rule: string) => result('ungraded',`${rule}；未确认达到该门槛。标准未设统一“中”等级，未达低门槛不等于高。`);
     const simpleLow = (unit: string,threshold: number,title: string) => {
