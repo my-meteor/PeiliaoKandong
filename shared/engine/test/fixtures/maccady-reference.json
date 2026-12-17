@@ -1,0 +1,13 @@
+{
+  "description": "用户于 2026-12-11 提供包装照片，人工转录的标签期望值；不是实际 OCR 响应，也不是端到端识别成功记录。",
+  "basis": "每100克",
+  "rows": [
+    { "name": "能量", "value": 2092, "unit": "千焦", "nrv": 25 },
+    { "name": "蛋白质", "value": 2.0, "unit": "克", "nrv": 3 },
+    { "name": "脂肪", "value": 24.3, "unit": "克", "nrv": 40 },
+    { "name": "饱和脂肪", "value": 21.8, "unit": "克", "nrv": 109 },
+    { "name": "碳水化合物", "value": 68.2, "unit": "克", "nrv": 23 },
+    { "name": "糖", "value": 17.8, "unit": "克", "nrv": null },
+    { "name": "钠", "value": 0, "unit": "毫克", "nrv": 0 }
+  ]
+}

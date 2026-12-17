@@ -1,0 +1,131 @@
+page {
+  background: #f4f8f5;
+  color: #18372e;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.65;
+}
+
+.page {
+  padding: 24rpx 28rpx calc(52rpx + env(safe-area-inset-bottom));
+}
+
+.hero {
+  padding: 8rpx 8rpx 36rpx;
+}
+
+.hero-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 12rpx;
+  color: #526b62;
+  font-size: 26rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 28rpx;
+  padding: 10rpx 28rpx;
+  box-shadow: 0 5rpx 22rpx rgba(22, 68, 49, 0.045);
+}
+
+.section-card {
+  margin-top: 24rpx;
+}
+
+.card-title {
+  display: block;
+  padding: 18rpx 0 6rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #eef0f2;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.row-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+}
+
+.row-desc {
+  margin-top: 6rpx;
+  color: #647871;
+  font-size: 24rpx;
+}
+
+.row-arrow {
+  margin-left: 16rpx;
+  color: #c2c9d1;
+}
+
+.tag {
+  margin-left: 12rpx;
+  padding: 2rpx 16rpx;
+  border-radius: 999rpx;
+  background: #f1f3f5;
+  color: #526b62;
+  font-size: 22rpx;
+}
+
+.tag-review {
+  background: #e8edf3;
+  color: #4a5560;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 96rpx;
+  line-height: 96rpx;
+  font-weight: 600;
+  margin-top: 40rpx;
+  border-radius: 999rpx;
+  background: #08765c;
+  color: #ffffff;
+  font-size: 30rpx;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.note {
+  display: block;
+  margin-top: 24rpx;
+  color: #647871;
+  font-size: 24rpx;
+}
+
+.placeholder {
+  display: block;
+  padding: 48rpx 0;
+  color: #647871;
+  font-size: 26rpx;
+  text-align: center;
+}
+.page .section-card:first-child { margin-top: 0; }
+.page .btn-ghost { width:100%; line-height:86rpx; background:#fff; border:1rpx solid #cce1d8; color:#14644f; }
+.page .card-title { line-height:1.5; }
+.page .card { overflow-wrap:break-word; }

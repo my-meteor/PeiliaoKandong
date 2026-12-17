@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="lens">
+    <camera wx:if="{{active}}" class="camera" mode="scanCode" device-position="back" flash="off" bindscancode="onScan" binderror="cameraFailed"/>
+    <view wx:else class="capture">
+      <view class="bars"></view>
+      <text>{{code || '扫描已暂停'}}</text>
+    </view>
+  </view>
+  <view class="card panel">
+    <text class="status">{{miss || hint}}</text>
+    <input class="digits" type="number" maxlength="14" value="{{code}}" disabled="{{busy}}" focus="{{manual}}" placeholder="输入条码下方的数字" bindfocus="manualEntry" bindinput="inputCode" confirm-type="search" bindconfirm="confirmCode"/>
+    <button wx:if="{{miss}}" class="btn-primary" bindtap="photograph">拍摄商品包装</button>
+    <button wx:else class="btn-primary" bindtap="confirmCode" disabled="{{busy}}" loading="{{busy}}">{{busy?'查询中':'确认查询'}}</button>
+    <view class="actions">
+      <button bindtap="cancel">取消</button>
+      <button wx:if="{{active}}" bindtap="manualEntry">手动输入</button>
+      <button wx:else bindtap="rescan" disabled="{{busy}}">重新扫描</button>
+    </view>
+  </view>
+</view>

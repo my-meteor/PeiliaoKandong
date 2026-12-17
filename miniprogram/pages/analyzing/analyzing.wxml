@@ -1,0 +1,21 @@
+<view class="analyzing-page">
+  <canvas type="2d" id="nutrition-crop-canvas" class="nutrition-crop-canvas" />
+  <view wx:if="{{!failed}}" class="analyzing-card">
+    <image class="scan-art" src="/assets/scan.svg" mode="aspectFit"/>
+    <text class="analyzing-title">正在读懂包装</text>
+    <text class="analyzing-status">{{statusText}}</text>
+    <view class="progress">
+      <view class="progress-bar"></view>
+    </view>
+  </view>
+
+  <view wx:else class="analyzing-card">
+    <text class="error-title">{{ready ? '识别完成' : '暂时无法完成分析'}}</text>
+    <text class="error-message">{{errorMessage}}</text>
+    <button wx:if="{{retryable || ready}}" class="btn-primary" bindtap="onRetry">{{ready ? '查看结果' : '用原图重试'}}</button>
+    <button class="{{retryable || ready ? 'btn-ghost' : 'btn-primary'}}" bindtap="onRetake">重新拍照</button>
+    <button class="btn-ghost" bindtap="onManual">手动输入</button>
+
+    <button class="btn-ghost" bindtap="onHome">回到首页</button>
+  </view>
+</view>

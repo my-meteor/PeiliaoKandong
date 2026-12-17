@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/barcode/barcode",
+    "pages/camera/camera",
+    "pages/analyzing/analyzing",
+    "pages/verify/verify",
+    "pages/result/result",
+    "pages/detail/detail"
+  ],
+  "window": {
+    "navigationBarTitleText": "配料看懂",
+    "navigationBarBackgroundColor": "#f4f8f5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f8f5",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

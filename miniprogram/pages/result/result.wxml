@@ -1,0 +1,236 @@
+<canvas type="2d" id="quality-canvas" style="position:fixed;left:-10000px;top:0;width:1px;height:1px;"/>
+<view wx:if="{{invalidated}}" class="page">
+  <view class="hero">
+    <text class="hero-title">结果已失效</text>
+    <text class="hero-sub">配料文字已修改，旧结果不再展示</text>
+  </view>
+  <view class="card">
+    <text class="placeholder">请重新输入配料文字后再分析。你刚才输入的文字已经保留。</text>
+  </view>
+  <button class="btn-primary" bindtap="goVerify">重新输入</button>
+  <button class="btn-ghost" bindtap="goHome">回到首页</button>
+</view>
+
+<view wx:elif="{{view}}" class="page">
+  <view wx:if="{{view.highlights.title || view.highlights.meta || view.highlights.summary || view.highlights.facts.length || view.hasNutrition}}" class="card section-card product">
+    <view class="report-top">
+      <view class="report-name">
+        <text class="product-meta">{{view.highlights.meta || '食品标签解读'}}</text>
+        <text class="product-title">{{view.highlights.title || '食品总结'}}</text>
+      </view>
+      <view wx:if="{{view.hasNutrition && view.score.ready}}" class="score-badge" bindtap="toggleScore">
+        <text class="score-caption">综合评分</text>
+        <view><text class="score-number">{{view.score.value}}</text><text class="score-total"> / 100</text></view>
+      </view>
+    </view>
+    <text wx:if="{{view.highlights.summary}}" class="item-summary">{{view.highlights.summary}}</text>
+    <text wx:if="{{packSummary}}" class="pack-summary">{{packSummary}}</text>
+    <block wx:if="{{view.highlights.facts.length}}">
+      <text class="fact-basis">{{view.nutrition.basis}}{{view.hasNutritionPreview ? ' · 识别值待核对' : ''}}</text>
+      <view class="facts">
+        <view wx:for="{{view.highlights.facts}}" wx:key="name" class="fact">
+          <text>{{item.name}}</text>
+          <text class="fact-value">{{item.value}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:if="{{view.hasNutrition && view.score.ready}}" class="report-link" bindtap="toggleScore">
+      <text>{{view.score.basis}} · 自定义评分</text>
+      <text>{{scoreOpen ? '收起明细 ▴' : '评分明细 ▾'}}</text>
+    </view>
+    <text wx:if="{{view.hasNutrition && view.score.ready && view.score.missing}}" class="report-note">{{view.score.missing}}数据不全，未计入评分。</text>
+
+  </view>
+  <view wx:if="{{barcode}}" class="card section-card">
+    <view class="ingredient-head"><text class="card-title">商品条码</text><text selectable>{{barcode.code}}</text></view>
+    <text class="nutrition-note">{{barcode.source==='photo'?'本次包装识别':barcode.source==='device'?'本机核对记录':'共享库审核记录'}} {{barcode.date}}<text wx:if="{{barcode.version}}"> · 版本 {{barcode.version}}</text></text>
+    <text class="item-summary" selectable>{{productText}}</text>
+    <text class="nutrition-note">同一条码的不同批次可能更改配方。</text>
+    <input class="edit-input" value="{{productName}}" placeholder="商品名称" maxlength="80" bindinput="changeName"/>
+    <view class="nutrition-source-actions">
+      <text class="nutrition-source-link" bindtap="saveBarcode">{{barcode.source==='device'?'更新本机记录':'核对并保存到本机'}}</text>
+      <text class="nutrition-source-link" bindtap="refreshBarcode">重新拍包装</text>
+      <text wx:if="{{barcode.source==='device'}}" class="nutrition-source-link" bindtap="shareBarcode">提交共享审核</text>
+      <text wx:if="{{barcode.source==='device'}}" class="nutrition-source-link" bindtap="deleteBarcode">删除记录</text>
+    </view>
+  </view>
+  <view wx:if="{{view.allergens.hits.length || view.allergens.statement}}" class="card section-card allergy-card">
+    <text class="card-title allergy-red">过敏提醒</text>
+    <view wx:if="{{view.allergens.hits.length}}" class="allergy-list">
+      <text wx:for="{{view.allergens.hits}}" wx:key="name" class="allergy-chip">{{item.name}} · {{item.groups}}{{item.uncertain ? '（待核对）' : ''}}</text>
+    </view>
+    <block wx:if="{{view.allergens.statement}}">
+      <text class="item-summary">包装上的致敏提示</text>
+      <text class="allergy-red">{{view.allergens.statement}}</text>
+    </block>
+    <text class="nutrition-note">仅显示识别到的过敏信息，可能存在遗漏。</text>
+  </view>
+  <view wx:if="{{view.hasNutrition && view.score.ready && scoreOpen}}" class="card section-card score-card">
+        <view class="ingredient-head" bindtap="toggleScore"><text class="card-title">综合评分明细</text><text class="nutrition-source-link">收起 ▴</text></view>
+        <text class="nutrition-note">从 80 分起算，按标签换算。缺失或待核对项目不加分也不扣分。添加剂数量和过敏原不扣分。</text>
+        <view wx:for="{{view.score.parts}}" wx:key="name" class="score-line">
+          <view class="ingredient-head"><text>{{item.name}} · {{item.amount}}</text><text class="score-change">{{item.points}}</text></view>
+          <text class="nutrition-note">{{item.rule}}</text>
+        </view>
+        <text class="nutrition-note">参考英国 NPM 2004/05 的营养分档思路。权重与百分制由本程序设定。仅适用于普通预包装食品，分数不能判断是否适合个人食用。</text>
+
+  </view>
+  <view wx:if="部分营养信息未能确认。" class="card section-card">
+    <text class="item-summary">{{view.retakeHint}}</text>
+    <button class="btn-ghost" loading="{{retaking}}" disabled="{{retaking}}" bindtap="onRetakeNutrition">补拍营养表</button>
+  </view>
+  <view wx:if="{{hasRecognitionRecord && !view.nutrition.found && !view.retakeHint}}" class="card section-card">
+    <button class="btn-ghost" loading="{{retaking}}" disabled="{{retaking}}" bindtap="onRetakeNutrition">补拍营养表</button>
+  </view>
+  <view wx:if="{{view.hasNutrition}}" class="card section-card">
+    <view class="nutrition-header">
+      <text class="card-title">营养成分表</text>
+      <picker wx:if="{{view.nutrition.found}}" range="{{foodFormLabels}}" value="{{foodFormIndex}}" bindchange="onFoodFormChange">
+        <view class="nutrition-control">{{foodFormIndex ? foodFormLabels[foodFormIndex] : '形态未确认'}} ▾</view>
+      </picker>
+    </view>
+
+
+    <block wx:if="{{view.nutrition.found}}">
+      <text class="nutrition-note">颜色仅区分含量高低，分级按每100克或每100毫升计算。</text>
+      <scroll-view scroll-x class="nutrition-grid">
+        <view style="width: {{(view.nutritionColumns.length + 2) * 150}}rpx; min-width: 100%;">
+          <view class="nutrition-grid-row nutrition-head">
+            <text class="nutrition-grid-cell">项目</text>
+            <text wx:for="{{view.nutritionColumns}}" wx:key="key" class="nutrition-grid-cell">{{item.label === '营养素参考值%' ? 'NRV%' : item.label}}</text>
+            <text class="nutrition-grid-cell">参考分级</text>
+          </view>
+          <view wx:for="{{view.nutritionDisplayRows}}" wx:key="key" class="nutrition-grid-row {{index % 2 ? 'stripe' : ''}}">
+            <view class="nutrition-grid-cell" bindtap="editRow" data-index="{{index}}">{{item.name}}<text class="edit-status" wx:if="{{view.nutrition.rows[index].userConfirmed}}">已校正</text></view>
+            <view wx:for="{{item.cells}}" wx:key="key" wx:for-item="cell" wx:for-index="col" class="nutrition-grid-cell editable-cell" bindtap="editRow" data-index="{{index}}">{{cell.text}}</view>
+            <view class="nutrition-grid-cell nutrition-assessment-cell">
+              <text bindtap="onRowAssessment" data-index="{{index}}" class="nutrition-level nutrition-level-{{item.tone}}">{{item.label}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <text wx:if="{{view.nutritionColumns.length > 2}}" class="nutrition-note">最右列为参考分级。</text>
+
+      <text wx:if="{{standardIndex === 1}}" class="nutrition-note">当前版本暂不支持该标准的判断。</text>
+      <view class="nutrition-source-actions">
+        <text class="nutrition-source-link" bindtap="onAssessmentDetails">{{showAssessmentDetails ? '收起依据' : '判断依据'}} ▾</text>
+        <text wx:if="{{hasRecognitionRecord && !view.retakeHint}}" class="nutrition-source-link" bindtap="onRetakeNutrition">{{retaking ? '识别中…' : '补拍营养表'}}</text>
+      </view>
+      <view wx:if="{{showAssessmentDetails}}" class="nutrition-assessment-sources">
+        <text class="nutrition-note">高、中、低为本程序参考分级。糖、脂肪、饱和脂肪和钠参考英国包装正面标示的浓度门槛。其他已分级项目按换算后占营养素参考值的比例划分，≤5% 为低，≥20% 为高。国标声称单独列出。</text>
+        <picker range="{{standardLabels}}" value="{{standardIndex}}" bindchange="onStandardChange">
+          <view class="nutrition-control">所选标准：{{standardLabels[standardIndex]}} ▾</view>
+        </picker>
+        <text class="nutrition-source-link" bindtap="onCopyNutritionSource">复制 2011 版标准链接</text>
+        <view wx:if="{{showAssessmentDetails}}" class="nutrition-assessment-details">
+          <block wx:for="{{view.nutritionDisplayRows}}" wx:key="key">
+          <view class="nutrition-assessment-detail">
+            <text class="nutrition-detail-title">{{item.name}} · {{item.label}}</text>
+            <text class="nutrition-detail-text">{{item.explanation}}</text>
+            <text wx:if="{{item.assessment.basis}}" class="nutrition-detail-text">换算基准：{{item.assessment.basis}}；{{item.assessment.rule}}</text>
+          </view>
+          </block>
+        </view>
+      </view>
+
+
+    </block>
+
+    <block wx:else>
+      <text class="nutrition-note">未读到完整的营养项目。</text>
+    </block>
+  </view>
+
+  <view wx:if="{{view.highlights.notes.length}}" class="card section-card">
+    <text class="card-title">配料与用途</text>
+    <view wx:for="{{view.highlights.notes}}" wx:key="title" class="focus-row">
+      <text class="focus-label">{{item.title}}</text>
+      <text class="focus-name">{{item.names}}</text>
+      <text class="item-summary">{{item.use}}</text>
+    </view>
+  </view>
+  <view wx:if="{{view.ingredientChecks.length}}" class="card section-card">
+    <text class="card-title">配料名称待核对</text>
+    <text class="nutrition-note">两次识别的名称存在差异。</text>
+    <view wx:for="{{view.ingredientChecks}}" wx:key="start" class="item-row">
+      <button size="mini" data-index="{{index}}" data-choice="ai" bindtap="onConfirmIngredient">{{item.name}}</button>
+      <button size="mini" data-index="{{index}}" data-choice="ocr" bindtap="onConfirmIngredient">{{item.alternative}}</button>
+    </view>
+  </view>
+
+  <view wx:if="{{view.hasItems}}" class="card section-card">
+    <text class="card-title">配料说明</text>
+
+    <block wx:for="{{view.items}}" wx:key="nodeId">
+      <view class="row item-row" data-node-id="{{item.nodeId}}" bindtap="onDetail">
+        <view class="item-main">
+          <view class="ingredient-head"><text class="item-name {{item.allergen ? 'allergy-red' : ''}}">{{item.name}}</text><text class="detail-arrow">›</text></view>
+          <text wx:if="{{item.allergen}}" class="allergy-tag">可能致敏 · {{item.allergen}}</text>
+          <text wx:if="{{item.summary}}" class="item-summary">{{item.summary}}</text>
+          <text wx:if="{{item.uses && item.uses !== item.summary}}" class="item-uses">常见用途 · {{item.uses}}</text>
+
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:elif="{{!view.aiDrafts.length && !view.ingredientChecks.length && !view.highlights.summary}}" class="card section-card">
+    <text class="card-title">没有已收录的配料</text>
+    <text class="placeholder">{{view.emptyItemsText}}</text>
+  </view>
+
+  <view wx:if="{{view.aiDrafts.length}}" class="card section-card">
+    <text class="card-title">其他配料 · AI 解读</text>
+    <text class="nutrition-note">AI 生成，仅供参考。</text>
+    <view wx:for="{{view.aiDrafts}}" wx:key="name" class="row item-row" data-node-id="{{item.nodeId}}" bindtap="onDetail">
+      <view class="item-main">
+        <view class="ingredient-head"><text class="item-name {{item.allergen ? 'allergy-red' : ''}}">{{item.name}}</text><text class="detail-arrow">›</text></view>
+        <text wx:if="{{item.allergen}}" class="allergy-tag">可能致敏 · {{item.allergen}}</text>
+        <text class="item-summary">{{item.brief}}</text>
+        <text wx:if="{{item.uses}}" class="item-uses">常见用途 · {{item.uses}}</text>
+      </view>
+    </view>
+  </view>
+
+  <text class="note">数据来自包装识别或手动校正，分级仅描述含量。</text>
+
+  <button class="btn-primary" bindtap="onRetake">拍照识别</button>
+  <view class="more-actions">
+  <button class="btn-ghost" bindtap="goVerify">手动输入</button>
+  <button class="btn-ghost" bindtap="goHome">回到首页</button>
+  </view>
+</view>
+
+<view wx:else class="page">
+  <view class="hero">
+    <text class="hero-title">解读结果</text>
+    <text class="hero-sub">没有可展示的解读结果</text>
+  </view>
+  <view class="card">
+    <text class="placeholder">请先拍照或粘贴配料文字，再开始分析。</text>
+  </view>
+  <button class="btn-primary" bindtap="onRetake">去拍照</button>
+  <button class="btn-ghost" bindtap="goVerify">手动输入</button>
+  <button class="btn-ghost" bindtap="goHome">回到首页</button>
+</view>
+
+<block wx:if="{{editor}}">
+  <view class="edit-mask" bindtap="closeEdit"></view>
+  <scroll-view class="edit-panel" scroll-y>
+    <view class="ingredient-head">
+      <text class="edit-title">校正{{editor.name}}</text>
+      <text class="nutrition-source-link" bindtap="closeEdit">取消</text>
+    </view>
+    <text class="edit-caption">{{view.nutrition.basis}} · 原值 {{editor.original}}</text>
+    <text class="edit-warning" wx:if="{{editor.reason}}">{{editor.reason}}</text>
+    <text class="edit-label">主列含量（含单位）</text>
+    <input class="edit-input" value="{{editor.amount}}" data-field="amount" bindinput="changeReading" maxlength="28" cursor-spacing="110" placeholder="如 7.5毫克"/>
+    <block wx:if="{{editor.showPercent}}">
+      <text class="edit-label">对应 NRV%（包装未标可留空）</text>
+      <input class="edit-input" type="digit" value="{{editor.percent}}" data-field="percent" bindinput="changeReading" maxlength="10" cursor-spacing="110" placeholder="如 8"/>
+    </block>
+    <text wx:if="{{editor.error}}" class="edit-warning">{{editor.error}}</text>
+    <button class="btn-primary" bindtap="saveReading">已核对包装，更新解读</button>
+    <view class="edit-restore" wx:if="{{editor.changed}}" bindtap="restoreReading">恢复本行原值</view>
+  </scroll-view>
+</block>

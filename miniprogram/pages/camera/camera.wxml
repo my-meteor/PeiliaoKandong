@@ -1,0 +1,69 @@
+<view class="camera-page">
+  <canvas type="2d" id="quality-canvas" class="quality-canvas"/>
+  <view wx:if="{{preview}}" class="confirm">
+    <image src="{{preview.path}}" class="photo-preview" mode="aspectFit" bindtap="onZoomPhoto"/>
+    <view class="pair" wx:if="{{first}}">
+      <image src="{{first.image.path}}" mode="aspectFill" data-first="1" bindtap="onZoomPhoto"/>
+      <text data-first="1" bindtap="onZoomPhoto">查看第一张</text>
+      <text class="pair-action" bindtap="restoreFirst">只用第一张</text>
+    </view>
+    <text class="quality {{quality.level}}">{{quality ? quality.message : '正在本地检测清晰度…'}}</text>
+    <text class="zoom-tip">{{split ? (first ? '第 2 张 · 确认两张照片来自同一包装' : '第 1 张 · 拍全配料表和过敏提示') : '点照片可放大，确认后才上传'}}</text>
+    <button class="add-photo" wx:if="{{!split && quality && quality.level!=='bad'}}" disabled="{{taking}}" bindtap="addSecond">{{albumOnly ? '＋ 再选一张同包装照片' : '＋ 补拍同一包装的另一面'}}</button>
+    <view class="photo-buttons">
+      <button disabled="{{taking}}" bindtap="onDiscardPhoto">{{albumOnly ? '重选' : '重拍'}}</button>
+      <button class="accept" disabled="{{taking || !quality}}" bindtap="onConfirmPhoto">{{quality.level==='bad' ? '手动输入' : split && !first ? '下一步 · 拍营养表' : quality.level==='warn' ? '继续识别' : '确认并识别'}}</button>
+    </view>
+  </view>
+  <block wx:else>
+  <camera
+    wx:if="{{authorized}}"
+    class="camera"
+    device-position="{{devicePosition}}"
+    flash="off"
+    binderror="onCameraError"
+  ></camera>
+
+  <view wx:if="{{authorized}}" class="camera-overlay">
+    <view class="guide-frame">
+      <view class="corner tl"></view><view class="corner tr"></view>
+      <view class="corner bl"></view><view class="corner br"></view>
+    </view>
+    <text class="guide-text">{{split ? (first ? '2 / 2  补拍同一包装上缺少的部分' : '1 / 2  拍配料表和过敏提示') : '对准配料表和营养表，拍全四角'}}</text>
+  </view>
+
+  <view wx:else class="camera-placeholder">
+    <block wx:if="{{denied}}">
+      <text class="placeholder-title">需要相机权限</text>
+      <text class="placeholder-desc">开启相机权限后，才能拍摄包装上的配料表。</text>
+      <button class="action-btn" bindtap="onOpenSetting">去设置授权</button>
+      <button class="action-btn secondary" bindtap="onAlbum">从相册选择</button>
+      <button wx:if="{{first}}" class="action-btn secondary" bindtap="restoreFirst">返回第一张</button>
+    </block>
+    <block wx:else>
+      <text class="placeholder-title">正在开启相机…</text>
+    </block>
+  </view>
+
+  <view wx:if="{{authorized}}" class="camera-bottom">
+    <view wx:if="{{first}}" class="split-toggle" bindtap="restoreFirst">返回第一张</view>
+    <view wx:else class="split-toggle" bindtap="toggleSplit">{{split ? '改为单张拍摄' : '分开拍配料表和营养表'}}</view>
+    <view
+      class="side-action"
+      hover-class="side-action-hover"
+      bindtap="onSwitchCamera"
+    >切换镜头</view>
+
+    <view
+      class="shutter {{taking ? 'shutter-busy' : ''}}"
+      aria-role="button" aria-label="拍照识别" bindtap="onTakePhoto"
+    >
+      <view class="shutter-inner"></view>
+    </view>
+
+    <view class="side-action" aria-role="button" hover-class="side-action-hover" bindtap="onAlbum">相册</view>
+  </view>
+
+  </block>
+  <text wx:if="{{errorMessage}}" class="camera-error">{{errorMessage}}</text>
+</view>

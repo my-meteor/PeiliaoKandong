@@ -1,0 +1,102 @@
+<view class="page">
+  <view class="hero">
+    <text class="hero-title">输入配料表</text>
+    <text class="hero-sub">按包装顺序填写，用逗号或顿号分隔</text>
+  </view>
+
+  <view wx:if="{{image}}" class="card image-card">
+    <text class="card-title">原图核对</text>
+    <image
+      class="label-image"
+      src="{{image.path}}"
+      mode="aspectFit"
+      bindtap="onPreviewImage"
+    />
+    <view class="tool-row">
+      <button class="btn-small" bindtap="onPreviewImage">查看原图</button>
+      <button
+        class="btn-small"
+        bindtap="onRecognize"
+        loading="{{recognizing}}"
+        disabled="{{recognizing}}"
+      >
+        {{ocrDone ? '重新识别' : '识别文字'}}
+      </button>
+      <button class="btn-small" bindtap="onRetake">重新选图</button>
+    </view>
+    <text wx:if="{{productInfo}}" class="product-info">产品信息：{{productInfo}}</text>
+    <text wx:if="{{ocrStatusText}}" class="ocr-note">{{ocrStatusText}}</text>
+    <text wx:if="{{ocrMessage}}" class="ocr-note">{{ocrMessage}}</text>
+    <text wx:if="{{ocrLowConfidence}}" class="ocr-note">识别置信度较低，请重点核对文字。</text>
+  </view>
+
+  <textarea
+    class="editor"
+    value="{{text}}"
+    maxlength="{{maxLength}}"
+    placeholder="例如 小麦粉、白砂糖、植物油……"
+    bindinput="onInput"
+  />
+
+  <view class="tool-row">
+    <button class="btn-small" bindtap="onPasteFromClipboard">从剪贴板粘贴</button>
+    <button class="btn-small" bindtap="onClear">清空</button>
+    <text class="count-hint">{{textLength}} / {{maxLength}}</text>
+  </view>
+
+  <view wx:if="{{isSample}}" class="sample-hint">示例文本，非真实包装识别结果</view>
+
+  <button
+    class="btn-primary {{canStart ? '' : 'btn-disabled'}}"
+    bindtap="onStart"
+    disabled="{{!canStart || submitting}}"
+    loading="{{submitting}}"
+  >
+    <text wx:if="{{submitting}}">正在解读…</text>
+    <text wx:else>开始解读</text>
+  </button>
+
+  <view class="card preview-card">
+    <view class="preview-head">
+      <text class="card-title">配料预览</text>
+      <text wx:if="{{!preview.empty}}" class="preview-count">共 {{preview.total}} 项</text>
+    </view>
+
+    <text wx:if="{{preview.empty}}" class="placeholder">{{preview.emptyText}}</text>
+
+    <view wx:else class="preview-list">
+      <view
+        wx:for="{{preview.items}}"
+        wx:key="id"
+        class="preview-row"
+        style="padding-left: {{item.indent}}rpx"
+      >
+        <view class="preview-main">
+          <text class="preview-name">{{item.name}}</text>
+          <text wx:if="{{item.tag}}" class="tag">{{item.tag}}</text>
+          <text wx:if="{{item.needsReview}}" class="tag tag-review">待核对</text>
+        </view>
+        <text wx:if="{{item.extra}}" class="preview-extra">{{item.extra}}</text>
+      </view>
+    </view>
+
+    <text wx:if="{{preview.hintText}}" class="preview-extra">{{preview.hintText}}</text>
+  </view>
+
+  <view wx:if="{{preview.issues.length}}" class="card review-card">
+    <text class="card-title">待核对内容</text>
+    <view wx:for="{{preview.issues}}" wx:key="key" class="issue-item">
+      <text class="issue-name">{{item.name}}</text>
+      <text wx:if="{{item.rawText}}" class="issue-raw">{{item.rawText}}</text>
+      <text class="issue-msg">{{item.message}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="card error-card">
+    <text class="error-title">暂时无法完成解读</text>
+    <text class="error-text">{{errorMessage}}</text>
+    <text class="error-hint">文字已保留，修改后可再次尝试。</text>
+    <button wx:if="{{canUseLocal}}" class="btn-small" bindtap="onUseLocal">改用本地核对</button>
+  </view>
+
+</view>

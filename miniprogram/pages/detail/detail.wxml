@@ -1,0 +1,56 @@
+<view wx:if="{{view && view.found}}" class="page">
+  <view class="hero">
+    <text class="hero-title">{{view.name || view.rawText}}</text>
+    <text wx:if="{{view.standardName && view.standardName !== view.name}}" class="hero-sub">标准名称为{{view.standardName}}</text>
+  </view>
+  <view class="card">
+    <view wx:if="{{view.needsReview || (!view.hasEntry && !aiNote)}}" class="detail-item">
+      <text class="detail-label">请对照包装核对</text>
+      <text wx:if="{{view.rawText && view.rawText !== view.name}}" class="detail-value">{{view.rawText}}</text>
+      <text wx:if="{{view.message}}" class="detail-value">{{view.message}}</text>
+      <text wx:if="{{view.candidateText}}" class="detail-value">可能是{{view.candidateText}}</text>
+    </view>
+    <view wx:if="{{view.hasEntry && view.explanation}}" class="detail-item">
+      <text class="detail-label">这是什么</text>
+      <text class="detail-value">{{view.explanation}}</text>
+    </view>
+    <view wx:if="{{view.hasEntry && view.commonUses && view.commonUses !== view.explanation}}" class="detail-item">
+      <text class="detail-label">常见用途</text>
+      <text class="detail-value">{{view.commonUses}}</text>
+    </view>
+    <view wx:if="{{aiNote}}" class="detail-item">
+      <text class="detail-label">{{view.hasEntry ? '可能的用途' : '配料解读'}} · AI 生成，仅供参考</text>
+      <text class="detail-value">{{aiNote}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{view.sources.length}}" class="card section-card">
+    <view class="source-toggle" bindtap="toggleSources" aria-role="button">
+      <text>资料来源</text>
+      <text>{{sourcesOpen ? '收起 ▴' : '展开 ▾'}}</text>
+    </view>
+    <block wx:if="{{sourcesOpen}}">
+      <view wx:for="{{view.sources}}" wx:key="key" class="source-item">
+        <text class="source-title">{{item.title}}</text>
+        <text wx:if="{{item.section}}" class="source-section">{{item.section}}</text>
+        <button wx:if="{{item.url}}" class="btn-copy" size="mini" data-url="{{item.url}}" bindtap="onCopyLink">复制原文链接</button>
+      </view>
+    </block>
+  </view>
+</view>
+
+<view wx:elif="{{view}}" class="page">
+  <view class="hero">
+    <text class="hero-title">成分详情</text>
+    <text class="hero-sub">{{view.message}}</text>
+  </view>
+  <view class="card">
+    <text class="placeholder">请返回上一页重新选择配料。</text>
+  </view>
+</view>
+
+<view wx:else class="page">
+  <view class="card">
+    <text class="placeholder">正在加载成分详情……</text>
+  </view>
+</view>

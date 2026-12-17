@@ -1,0 +1,27 @@
+<view class="page home">
+  <view class="shoot">
+    <text class="headline">拍一拍，看懂配料</text>
+    <text class="subtitle">读懂配料用途、营养含量和过敏提示</text>
+    <image class="pack" mode="aspectFit" src="/assets/scan.svg" aria-hidden="true" bindtap="onCamera"/>
+    <button class="btn-primary shoot-now" bindtap="onCamera" hover-class="pressed">
+      <image class="camera-icon" src="/assets/camera.svg" aria-hidden="true"/>拍照识别
+    </button>
+    <button class="scan-code" bindtap="onBarcode" hover-class="pressed">
+      <view class="barcode-icon"></view>扫描商品条码
+    </button>
+    <view class="alternatives">
+      <button class="shortcut" bindtap="onAlbum" hover-class="pressed"><image src="/assets/album.svg"/>相册选择</button>
+      <view class="divider"></view>
+      <button class="shortcut" bindtap="onPaste" hover-class="pressed"><image src="/assets/pen.svg"/>手动输入</button>
+    </view>
+  </view>
+  <view class="tips">
+    <text class="tips-title">这样拍更清楚</text>
+    <view class="tip"><text class="number">1</text>对准包装背面，拍全配料表和营养表</view>
+    <view class="tip"><text class="number">2</text>避开反光，等小字清晰后再按快门</view>
+  </view>
+  <view class="example" bindtap="onExample" hover-class="pressed" aria-role="button">
+    <image src="/assets/example.svg"/><text>试用示例配料表</text><text class="arrow">›</text>
+  </view>
+  <text class="privacy">照片将上传云端识别，请避免拍入个人信息</text>
+</view>

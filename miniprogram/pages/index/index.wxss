@@ -1,0 +1,25 @@
+.home { padding-top:24rpx; }
+.shoot .scan-code { width:100%; display:flex; align-items:center; justify-content:center; height:88rpx; margin:18rpx 0 0; background:#fff; color:#105d49; border:2rpx solid #c2dfd3; border-radius:48rpx; font-size:30rpx; font-weight:600; }
+.scan-code::after { border:0; }
+.barcode-icon { width:42rpx; height:32rpx; margin-right:18rpx; background:repeating-linear-gradient(90deg,#105d49 0 4rpx,transparent 4rpx 7rpx,#105d49 7rpx 9rpx,transparent 9rpx 13rpx); }
+.shoot { text-align:center; padding:42rpx 32rpx 12rpx; border-radius:40rpx; background:linear-gradient(155deg,#e3f6eb,#f3fbf2 62%,#fff); border:2rpx solid #fff; box-shadow:0 10rpx 34rpx rgba(30,80,60,.06); }
+.headline { display:block; font-size:46rpx; font-weight:700; color:#103f35; letter-spacing:1rpx; }
+.subtitle { display:block; font-size:26rpx; color:#46695f; margin-top:6rpx; }
+.pack { width:100%; height:284rpx; margin:16rpx auto 18rpx; display:block; }
+.shoot .shoot-now { display:flex; align-items:center; justify-content:center; width:100%; margin:0; font-size:36rpx; font-weight:600; height:112rpx; box-shadow:0 10rpx 22rpx rgba(13,115,88,.16); }
+.camera-icon { width:50rpx; height:50rpx; margin-right:18rpx; }
+.alternatives,.shortcut,.example,.tip { display:flex; align-items:center; }
+.alternatives { margin-top:12rpx; }
+.divider { width:2rpx; height:32rpx; background:#d6e6df; }
+.alternatives .shortcut { flex:1; background:transparent; margin:0; padding:0; font-size:28rpx; color:#234a40; height:100rpx; justify-content:center; font-weight:500; }
+.shortcut::after { border:0; }
+.shortcut image,.example image { width:40rpx; height:40rpx; margin-right:14rpx; }
+.tips { padding:40rpx 18rpx 32rpx; }
+.tips-title { font-size:30rpx; font-weight:600; }
+.tip { font-size:26rpx; margin-top:14rpx; color:#49655d; }
+.number { width:36rpx; height:36rpx; line-height:36rpx; text-align:center; margin-right:16rpx; border-radius:50%; background:#dbefe6; color:#11664f; font-size:22rpx; font-weight:600; }
+.example { padding:24rpx 30rpx; border-radius:24rpx; background:white; color:#285448; font-size:28rpx; }
+.arrow { margin-left:auto; font-size:40rpx; line-height:1; }
+.privacy { display:block; text-align:center; color:#677c74; font-size:22rpx; margin-top:30rpx; }
+.pressed { opacity:.7; }
+@media (max-height: 640px) { .pack { height:208rpx; } .shoot { padding-top:24rpx; } .tips { padding-top:24rpx; } }

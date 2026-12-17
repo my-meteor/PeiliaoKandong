@@ -1,0 +1,252 @@
+{
+  "collections": {
+    "foodProducts": {
+      "description": "自有商品库。客户端禁止读写，仅 productCatalog 云函数查询与新增待审核条目。",
+      "permissions": "所有用户不可读写",
+      "fields": {
+        "gtin":"14位补零条码字符串",
+        "record":"商品名、包装文字、致敏声明、营养表",
+        "status":"pending / approved / rejected / archived",
+        "version":"审核版本正整数",
+        "updatedAt":"ISO 8601 UTC 时间字符串",
+        "author":"提交者摘要，仅后台可见",
+        "day":"UTC 提交日期"
+      },
+      "indexes":[
+        {"name":"gtin_review_time","fields":{"gtin":1,"status":1,"updatedAt":-1}},
+        {"name":"author_day","fields":{"author":1,"day":1}}
+      ]
+    },
+    "ingredients": {
+      "description": "已审核配料解释库，服务端匹配时只读取 approved 条目",
+      "permissions": "所有用户可读，仅创建者可写",
+      "fields": {
+        "_id": "string，与解释 id 一致",
+        "standardName": "string，标准名称",
+        "aliases": "array<string>，已审核别名",
+        "category": "string，功能或原料类别",
+        "plainExplanation": "string，通俗解释",
+        "commonUses": "string，常见用途",
+        "conditions": "string，适用条件",
+        "sourceRefs": "array<{ sourceId: string, section: string }>，来源引用",
+        "status": "string，approved 或 draft",
+        "reviewMethod": "string，审核方式",
+        "version": "string，解释版本",
+        "updatedAt": "string，更新时间"
+      },
+      "indexes": [
+        {
+          "name": "status",
+          "unique": false,
+          "fields": [
+            {
+              "field": "status",
+              "order": "asc"
+            }
+          ]
+        },
+        {
+          "name": "standardName",
+          "unique": false,
+          "fields": [
+            {
+              "field": "standardName",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    "sources": {
+      "description": "公开标准与来源信息",
+      "permissions": "所有用户可读，仅创建者可写",
+      "fields": {
+        "_id": "string，与来源 id 一致",
+        "title": "string，标准名称",
+        "issuer": "string，发布机构",
+        "url": "string，公开可访问网址",
+        "publishedAt": "string，发布日期",
+        "effectiveAt": "string，实施日期",
+        "note": "string，来源说明"
+      },
+      "indexes": []
+    },
+    "analysis_tasks": {
+      "description": "分析任务与结果快照，仅云函数通过管理端权限访问",
+      "permissions": "所有用户不可读写",
+      "fields": {
+        "_id": "string，由 openid + requestId 哈希生成，保证幂等",
+        "taskId": "string，任务编号",
+        "openid": "string，服务端从调用上下文写入的用户标识",
+        "requestId": "string，客户端提交编号",
+        "textHash": "string，配料文字指纹",
+        "textLength": "number，文字长度",
+        "createdAt": "date，创建时间",
+        "createdAtMs": "number，创建时间毫秒值",
+        "expiresAt": "date，过期时间，默认 7 天",
+        "parseSummary": "object，解析数量统计",
+        "matchSummary": "object，匹配数量统计",
+        "result": "object，解析与匹配结果快照"
+      },
+      "indexes": [
+        {
+          "name": "openid_createdAt",
+          "unique": false,
+          "fields": [
+            {
+              "field": "openid",
+              "order": "asc"
+            },
+            {
+              "field": "createdAt",
+              "order": "desc"
+            }
+          ]
+        },
+        {
+          "name": "expiresAt",
+          "unique": false,
+          "fields": [
+            {
+              "field": "expiresAt",
+              "order": "asc"
+            }
+          ]
+        },
+        {
+          "name": "cleanup_cursor",
+          "unique": false,
+          "fields": [
+            {
+              "field": "expiresAt",
+              "order": "asc"
+            },
+            {
+              "field": "_id",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    "image_uploads": {
+      "description": "拍照识别的临时上传记录，仅云函数通过管理端权限访问；识别结束或过期后删除云存储文件",
+      "permissions": "所有用户不可读写",
+      "fields": {
+        "_id": "string，随机生成的上传编号，同时作为 uploadId",
+        "openid": "string，服务端从调用上下文写入的用户标识",
+        "cloudPath": "string，云存储路径 label-images/{openid}/{uploadId}.{ext}",
+        "fileID": "string，上传成功后的云文件 ID",
+        "status": "string，pending/processing/deleted/cleanup_pending",
+        "size": "number，客户端声明的图片字节数",
+        "createdAt": "date，创建时间",
+        "expiresAt": "date，过期时间，默认 30 分钟",
+        "deletedAt": "date，清理时间",
+        "errorCode": "string，识别失败时的错误码",
+        "recognizedAt": "date，识别完成时间"
+      },
+      "indexes": [
+        {
+          "name": "openid_createdAt",
+          "unique": false,
+          "fields": [
+            {
+              "field": "openid",
+              "order": "asc"
+            },
+            {
+              "field": "createdAt",
+              "order": "desc"
+            }
+          ]
+        },
+        {
+          "name": "expiresAt",
+          "unique": false,
+          "fields": [
+            {
+              "field": "expiresAt",
+              "order": "asc"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "unique": false,
+          "fields": [
+            {
+              "field": "status",
+              "order": "asc"
+            }
+          ]
+        },
+        {
+          "name": "cleanup_cursor",
+          "unique": false,
+          "fields": [
+            {
+              "field": "status",
+              "order": "asc"
+            },
+            {
+              "field": "expiresAt",
+              "order": "asc"
+            },
+            {
+              "field": "_id",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    },
+    "feedback": {
+      "description": "用户反馈，后续反馈入口使用",
+      "permissions": "所有用户不可读写",
+      "fields": {
+        "openid": "string，服务端从调用上下文写入",
+        "taskId": "string，关联分析任务",
+        "type": "string，反馈类型",
+        "description": "string，反馈内容",
+        "status": "string，处理状态",
+        "createdAt": "date，创建时间"
+      },
+      "indexes": [
+        {
+          "name": "openid_createdAt",
+          "unique": false,
+          "fields": [
+            {
+              "field": "openid",
+              "order": "asc"
+            },
+            {
+              "field": "createdAt",
+              "order": "desc"
+            }
+          ]
+        },
+        {
+          "name": "taskId",
+          "unique": false,
+          "fields": [
+            {
+              "field": "taskId",
+              "order": "asc"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "taskRetentionDays": 7,
+  "notes": [
+    "analysis_tasks 与 feedback 设置为“所有用户不可读写”，客户端不能直接查询；云函数使用管理端权限访问。",
+    "analysis_tasks 的结果快照可能包含用户输入中的配料名称，因此仅管理端可读、默认 7 天过期，日志不输出文字。",
+    "ingredients 与 sources 的导入文件已包含 _id，可直接使用 database/import/*.jsonl 导入。",
+    "云函数只从 getWXContext().OPENID 取得用户身份，不读取客户端传入的用户 ID。",
+    "image_uploads 记录图片归属与状态，识别结束立即删除云存储文件；定时触发器每日清理过期记录。",
+    "日志只输出任务 ID、数量和错误码，不输出配料文字、用户标识或密钥。",
+    "清理函数每 5 分钟运行；按过期时间与状态筛选，按 _id 游标分页，每次有时间和批次上限，剩余记录下一次处理。仅删除已确认的云文件；缺失 fileID 的历史上传保留 cleanup_pending，须人工核对存储。"
+  ]
+}

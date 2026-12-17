@@ -1,0 +1,5420 @@
+[
+  {
+    "id": "wheat-flour",
+    "standardName": "小麦粉",
+    "aliases": [
+      "面粉",
+      "小麦面粉",
+      "专用小麦粉",
+      "面包粉",
+      "蛋糕粉",
+      "饺子粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "小麦经清理、研磨和筛理后制成的粉状物，是面包、饼干、糕点、面条等面制品的主要原料。",
+    "commonUses": "面包、饼干、糕点、面条等面制品的主要原料。",
+    "conditions": "适用于以小麦粉为主要原料的食品；具体配方与用量以产品标签和生产企业配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-1355-2021",
+        "section": "术语和定义（小麦粉的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "white-granulated-sugar",
+    "standardName": "白砂糖",
+    "aliases": [
+      "白糖",
+      "砂糖",
+      "绵白糖",
+      "蔗糖",
+      "白绵糖"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以甘蔗或甜菜为原料制成的结晶状蔗糖，主要作用是提供甜味。",
+    "commonUses": "饮料、烘焙食品、糖果、果酱等食品的甜味来源。",
+    "conditions": "按产品配方使用；具体用量以标签和产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-317-2018",
+        "section": "术语和定义（白砂糖的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "vegetable-oil",
+    "standardName": "植物油",
+    "aliases": [
+      "食用植物油",
+      "大豆油",
+      "菜籽油",
+      "花生油",
+      "玉米油",
+      "棕榈油",
+      "葵花籽油",
+      "精炼植物油",
+      "食用油脂",
+      "色拉油",
+      "调和油",
+      "食用调和油",
+      "椰子油",
+      "橄榄油",
+      "芝麻油",
+      "核桃油",
+      "米糠油",
+      "亚麻籽油",
+      "葡萄籽油",
+      "稻米油",
+      "棕榈仁油"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以植物油料或植物原油为原料制成的食用油脂，常见有大豆油、菜籽油、花生油、棕榈油等。",
+    "commonUses": "烘焙、煎炸、调味及食品加工中的油脂来源。",
+    "conditions": "适用于需要添加食用油脂的食品；具体油种与用量以标签标注为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2716-2018",
+        "section": "术语和定义（植物油的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "whole-milk-powder",
+    "standardName": "全脂乳粉",
+    "aliases": [
+      "全脂奶粉",
+      "乳粉",
+      "奶粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以生乳为原料，经浓缩、干燥制成的粉状乳制品，保留了乳脂成分，配料表中也常写作“全脂奶粉”。",
+    "commonUses": "乳制品、烘焙食品、饮料、糖果等食品的乳原料。",
+    "conditions": "适用于需要添加乳粉的食品；乳固体含量等指标以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19644-2024",
+        "section": "术语和定义（乳粉、全脂乳粉的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "cocoa-powder",
+    "standardName": "可可粉",
+    "aliases": [],
+    "category": "基础原料",
+    "plainExplanation": "可可豆经发酵、烘焙、研磨、脱脂等工序制成的粉状物，提供可可风味和色泽。",
+    "commonUses": "巧克力、烘焙食品、冰淇淋、饮品等。",
+    "conditions": "按产品配方使用；可可脂含量等指标以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-20706-2023",
+        "section": "术语和定义（可可粉的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "edible-salt",
+    "standardName": "食用盐",
+    "aliases": [
+      "食盐",
+      "盐",
+      "精盐",
+      "加碘盐",
+      "海盐"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以氯化钠为主要成分的调味盐，提供咸味。",
+    "commonUses": "烹饪调味及食品加工中的基础调味料。",
+    "conditions": "适用于需要咸味的食品；具体用量以产品配方和标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2721-2015",
+        "section": "术语和定义（食用盐的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "aspartame",
+    "standardName": "阿斯巴甜",
+    "aliases": [
+      "天冬酰苯丙氨酸甲酯",
+      "天冬甜素",
+      "甜味素"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种人工合成的甜味剂，甜度约为蔗糖的数百倍，少量使用即可提供甜味。",
+    "commonUses": "常用于饮料、糖果、烘焙食品等需要甜味的食品，具体以标签标注为准。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；本解释不构成摄入建议。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "acesulfame-k",
+    "standardName": "安赛蜜",
+    "aliases": [
+      "乙酰磺胺酸钾",
+      "AK糖"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "学名乙酰磺胺酸钾，是一种人工合成的甜味剂，甜度高，常与其他甜味剂复配使用。",
+    "commonUses": "常用于饮料、糖果、烘焙食品等需要甜味的食品，具体以标签标注为准。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；本解释不构成摄入建议。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "sucralose",
+    "standardName": "三氯蔗糖",
+    "aliases": [
+      "蔗糖素"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "以蔗糖为原料制得的甜味剂，甜度约为蔗糖的数百倍，稳定性较好，常与其他甜味剂复配使用。",
+    "commonUses": "常用于饮料、糖果、乳制品等需要甜味的食品，具体以标签标注为准。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；本解释不构成摄入建议。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "carrageenan",
+    "standardName": "卡拉胶",
+    "aliases": [
+      "角叉菜胶",
+      "鹿角菜胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从红藻中提取的增稠剂，能帮助食品形成凝胶或提高黏稠度与稳定性。",
+    "commonUses": "乳制品、饮料、果冻、肉制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "xanthan-gum",
+    "standardName": "黄原胶",
+    "aliases": [
+      "汉生胶",
+      "黄胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "由微生物发酵产生的增稠剂，少量即可明显提高液体黏度，帮助稳定食品体系。",
+    "commonUses": "酱料、饮料、烘焙食品、调味品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "guar-gum",
+    "standardName": "瓜尔胶",
+    "aliases": [
+      "瓜尔豆胶",
+      "古尔胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从瓜尔豆中提取的植物胶，作为增稠剂使用，可提高黏稠度并改善食品质地。",
+    "commonUses": "乳制品、饮料、酱料、冰淇淋等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "mono-diglycerides",
+    "standardName": "单，双甘油脂肪酸酯",
+    "aliases": [
+      "单双甘油脂肪酸酯",
+      "单、双甘油脂肪酸酯",
+      "单甘酯",
+      "甘油脂肪酸酯",
+      "单硬脂酸甘油酯",
+      "分子蒸馏单甘酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种常见的乳化剂，能帮助油和水混合均匀，改善食品的质地和稳定性。",
+    "commonUses": "烘焙食品、饮料、乳制品、糖果等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "soy-lecithin",
+    "standardName": "大豆磷脂",
+    "aliases": [
+      "大豆卵磷脂",
+      "卵磷脂",
+      "磷脂"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "从大豆中提取的磷脂类乳化剂，能帮助油水混合，也常用于改善巧克力的流动性。",
+    "commonUses": "巧克力、烘焙食品、乳制品、饮料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1“磷脂”条目，CNS 04.010）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "potassium-sorbate",
+    "standardName": "山梨酸钾",
+    "aliases": [],
+    "category": "防腐剂",
+    "plainExplanation": "一种常用的防腐剂，通过抑制微生物生长帮助延长食品保质期。",
+    "commonUses": "饮料、酱料、果酱、烘焙食品等，具体以标签标注为准。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；是否添加以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "sodium-benzoate",
+    "standardName": "苯甲酸钠",
+    "aliases": [
+      "安息香酸钠"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种常用的防腐剂，常用于酸性食品中抑制微生物生长。",
+    "commonUses": "碳酸饮料、果汁、酱料等酸性食品。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；是否添加以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "vitamin-c",
+    "standardName": "维生素C",
+    "aliases": [
+      "抗坏血酸",
+      "VC",
+      "L-抗坏血酸",
+      "维C",
+      "维生素丙"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "即抗坏血酸，可作为抗氧化剂使用，帮助延缓食品氧化；本身也是人体需要的营养素。",
+    "commonUses": "饮料、果蔬制品、肉制品等食品的抗氧化。",
+    "conditions": "作为抗氧化剂使用时，使用范围与最大使用量按 GB 2760-2024 执行。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "sodium-bicarbonate",
+    "standardName": "碳酸氢钠",
+    "aliases": [
+      "小苏打",
+      "重碳酸钠",
+      "酸式碳酸钠",
+      "食用小苏打"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "俗称小苏打，受热或遇酸会产生二氧化碳，常用于烘焙中帮助面团膨发。",
+    "commonUses": "饼干、糕点、馒头等烘焙和面制食品。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "citric-acid",
+    "standardName": "柠檬酸",
+    "aliases": [
+      "枸橼酸"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种常见的酸度调节剂，提供酸味并调节食品的酸碱度。",
+    "commonUses": "饮料、糖果、果酱、调味品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "monosodium-glutamate",
+    "standardName": "谷氨酸钠",
+    "aliases": [
+      "味精",
+      "谷氨酸一钠",
+      "MSG",
+      "L-谷氨酸钠",
+      "麸氨酸钠"
+    ],
+    "category": "增味剂",
+    "plainExplanation": "通常所说的味精的主要成分，属于增味剂，用于增强食品的鲜味。",
+    "commonUses": "调味品、汤料、方便食品、酱料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "disodium-ribonucleotide",
+    "standardName": "5'-呈味核苷酸二钠",
+    "aliases": [
+      "呈味核苷酸二钠",
+      "核苷酸二钠",
+      "I+G"
+    ],
+    "category": "增味剂",
+    "plainExplanation": "一种增味剂，常与谷氨酸钠配合使用，增强食品的鲜味。",
+    "commonUses": "调味品、汤料、方便食品、酱料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "food-flavor",
+    "standardName": "食用香精",
+    "aliases": [
+      "食品用香精",
+      "香精",
+      "食用香料",
+      "食用香精香料",
+      "食品用香料"
+    ],
+    "category": "食用香精",
+    "plainExplanation": "由食品用香料和辅料调配而成的混合物，用于提供或补充食品的风味；具体成分以产品标签为准。",
+    "commonUses": "饮料、糖果、烘焙食品、乳制品等需要风味调和的食品。",
+    "conditions": "按 GB 30616-2020 及产品标签使用；具体香料组成以标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-30616-2020",
+        "section": "术语和定义（食品用香精的界定）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "caramel-color",
+    "standardName": "焦糖色",
+    "aliases": [
+      "焦糖色素",
+      "焦糖"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "以糖类为原料经加热处理制成的着色剂，用于赋予食品棕褐色泽；不同生产工艺的焦糖色在标准中分别列有使用规定。",
+    "commonUses": "酱油、饮料、烘焙食品、糖果等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "beta-carotene",
+    "standardName": "β-胡萝卜素",
+    "aliases": [
+      "β胡萝卜素",
+      "胡萝卜素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种天然存在的类胡萝卜素，可作为着色剂使用，呈现橙黄色；也是维生素A的前体。",
+    "commonUses": "饮料、乳制品、烘焙食品、糖果等。",
+    "conditions": "作为着色剂使用时，使用范围与最大使用量按 GB 2760-2024 执行。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "sodium-dehydroacetate",
+    "standardName": "脱氢乙酸钠",
+    "aliases": [
+      "脱氢醋酸钠"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌和酵母菌生长，延长食品保质期。",
+    "commonUses": "常见于糕点、酱料、饮料等食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-propionate",
+    "standardName": "丙酸钙",
+    "aliases": [],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌生长，延长面包、糕点等食品的保质期。",
+    "commonUses": "常见于面包、糕点等烘焙食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-propionate",
+    "standardName": "丙酸钠",
+    "aliases": [],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌生长，延长食品保质期。",
+    "commonUses": "常见于面包、糕点等烘焙食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-diacetate",
+    "standardName": "双乙酸钠",
+    "aliases": [
+      "二乙酸钠",
+      "双醋酸钠"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌和部分细菌生长。",
+    "commonUses": "常见于谷物制品、豆制品、调味品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "nisin",
+    "standardName": "乳酸链球菌素",
+    "aliases": [
+      "乳链菌肽",
+      "Nisin"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种由乳酸乳球菌产生的抗菌肽，主要抑制革兰氏阳性菌。",
+    "commonUses": "常见于乳制品、罐头、肉制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "natamycin",
+    "standardName": "纳他霉素",
+    "aliases": [
+      "那他霉素",
+      "游霉素"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌和酵母菌，常用于食品表面防霉。",
+    "commonUses": "常见于干酪、肉制品表面处理等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sorbic-acid",
+    "standardName": "山梨酸",
+    "aliases": [
+      "2,4-己二烯酸"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌、酵母菌和部分细菌。",
+    "commonUses": "常见于饮料、酱料、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "benzoic-acid",
+    "standardName": "苯甲酸",
+    "aliases": [
+      "安息香酸"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要作用是抑制霉菌和酵母菌生长。",
+    "commonUses": "常见于饮料、酱料、蜜饯等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-nitrite",
+    "standardName": "亚硝酸钠",
+    "aliases": [],
+    "category": "护色剂",
+    "plainExplanation": "一种护色剂，可保持肉制品色泽，同时抑制肉毒梭状芽孢杆菌。",
+    "commonUses": "常见于腌腊肉制品、火腿、香肠等。",
+    "conditions": "仅用于 GB 2760-2024 允许的肉制品类别，并遵守最大使用量和残留量规定；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-metabisulfite",
+    "standardName": "焦亚硫酸钠",
+    "aliases": [
+      "偏重亚硫酸钠"
+    ],
+    "category": "漂白剂",
+    "plainExplanation": "一种漂白剂、防腐剂和抗氧化剂，可抑制微生物并防止食品褐变。",
+    "commonUses": "常见于蜜饯、干果、葡萄酒等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "steviol-glycosides",
+    "standardName": "甜菊糖苷",
+    "aliases": [
+      "甜菊糖",
+      "甜叶菊苷",
+      "莱鲍迪苷A"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "从甜叶菊中提取的天然甜味剂，甜度高，用量很少。",
+    "commonUses": "常见于饮料、烘焙食品、调味品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "monk-fruit-extract",
+    "standardName": "罗汉果甜苷",
+    "aliases": [
+      "罗汉果提取物",
+      "罗汉果甜甙"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "从罗汉果中提取的天然甜味剂，甜度高。",
+    "commonUses": "常见于饮料、糖果等食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "erythritol",
+    "standardName": "赤藓糖醇",
+    "aliases": [
+      "赤藓醇"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，甜度低于蔗糖，常与其他甜味剂复配。",
+    "commonUses": "常见于饮料、糖果、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "xylitol",
+    "standardName": "木糖醇",
+    "aliases": [],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，甜度与蔗糖相近。",
+    "commonUses": "常见于无糖糖果、口香糖、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sorbitol",
+    "standardName": "山梨糖醇",
+    "aliases": [
+      "山梨醇",
+      "D-山梨糖醇"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，也有保持水分的作用，甜度低于蔗糖。",
+    "commonUses": "常见于糖果、烘焙食品、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "maltitol",
+    "standardName": "麦芽糖醇",
+    "aliases": [
+      "氢化麦芽糖"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，甜度接近蔗糖。",
+    "commonUses": "常见于无糖糖果、巧克力、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lactitol",
+    "standardName": "乳糖醇",
+    "aliases": [],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，甜度较低。",
+    "commonUses": "常见于饮料、糖果、乳制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "neotame",
+    "standardName": "纽甜",
+    "aliases": [
+      "Neotame"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种高倍甜味剂，甜度很高，实际用量很少。",
+    "commonUses": "常见于饮料、糖果、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-cyclamate",
+    "standardName": "甜蜜素",
+    "aliases": [
+      "环己基氨基磺酸钠"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种高倍甜味剂，常与其他甜味剂复配使用。",
+    "commonUses": "常见于饮料、蜜饯、糖果等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-saccharin",
+    "standardName": "糖精钠",
+    "aliases": [
+      "糖精"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种高倍甜味剂，常与其他甜味剂复配使用。",
+    "commonUses": "常见于饮料、蜜饯、酱菜等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pectin",
+    "standardName": "果胶",
+    "aliases": [],
+    "category": "增稠剂",
+    "plainExplanation": "从水果中提取的胶体，起增稠、胶凝和稳定作用。",
+    "commonUses": "常见于果酱、糖果、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gelatin",
+    "standardName": "明胶",
+    "aliases": [
+      "吉利丁",
+      "吉利丁粉"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "由动物胶原蛋白加工制成，起胶凝和增稠作用。",
+    "commonUses": "常见于糖果、果冻、乳制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gum-arabic",
+    "standardName": "阿拉伯胶",
+    "aliases": [
+      "阿拉伯树胶",
+      "金合欢胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种植物来源的胶体，起增稠和乳化作用。",
+    "commonUses": "常见于饮料、糖果、香精载体等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "locust-bean-gum",
+    "standardName": "刺槐豆胶",
+    "aliases": [
+      "槐豆胶",
+      "角豆胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种植物种子来源的胶体，起增稠和稳定作用。",
+    "commonUses": "常见于冰淇淋、酱料、乳制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "konjac-gum",
+    "standardName": "魔芋胶",
+    "aliases": [
+      "魔芋粉",
+      "魔芋葡甘聚糖",
+      "魔芋精粉"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从魔芋中提取的胶体，主要成分是魔芋葡甘聚糖，起增稠和胶凝作用。",
+    "commonUses": "常见于果冻、面制品、仿生食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-alginate",
+    "standardName": "海藻酸钠",
+    "aliases": [
+      "褐藻酸钠",
+      "藻酸钠"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从海藻中提取的胶体，起增稠和稳定作用。",
+    "commonUses": "常见于冰淇淋、饮料、仿生食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-carboxymethyl-cellulose",
+    "standardName": "羧甲基纤维素钠",
+    "aliases": [
+      "CMC",
+      "羧甲基纤维素",
+      "纤维素胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种纤维素衍生物，起增稠和稳定作用。",
+    "commonUses": "常见于饮料、冰淇淋、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "microcrystalline-cellulose",
+    "standardName": "微晶纤维素",
+    "aliases": [
+      "结晶纤维素",
+      "MCC"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种纤维素衍生物，起增稠、稳定和抗结作用。",
+    "commonUses": "常见于饮料、乳制品、粉状食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sucrose-fatty-acid-esters",
+    "standardName": "蔗糖脂肪酸酯",
+    "aliases": [
+      "蔗糖酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，帮助油和水混合均匀。",
+    "commonUses": "常见于饮料、烘焙食品、糖果等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "polyglycerol-fatty-acid-esters",
+    "standardName": "聚甘油脂肪酸酯",
+    "aliases": [
+      "聚甘油酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，帮助油和水混合均匀。",
+    "commonUses": "常见于饮料、烘焙食品、巧克力等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "propylene-glycol-fatty-acid-esters",
+    "standardName": "丙二醇脂肪酸酯",
+    "aliases": [
+      "丙二醇酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，起乳化和稳定作用。",
+    "commonUses": "常见于烘焙食品、乳制品、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sorbitan-monostearate",
+    "standardName": "山梨醇酐单硬脂酸酯",
+    "aliases": [
+      "司盘60",
+      "Span 60"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常与其他乳化剂复配使用。",
+    "commonUses": "常见于烘焙食品、冰淇淋、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "polysorbate-80",
+    "standardName": "聚氧乙烯山梨醇酐单油酸酯",
+    "aliases": [
+      "吐温80",
+      "聚山梨酸酯80",
+      "Tween 80"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，帮助油和水混合均匀。",
+    "commonUses": "常见于饮料、冰淇淋、酱料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-stearoyl-lactylate",
+    "standardName": "硬脂酰乳酸钠",
+    "aliases": [
+      "SSL"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂和面团改良剂，常用于面包、糕点。",
+    "commonUses": "常见于面包、糕点等烘焙食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lactic-acid",
+    "standardName": "乳酸",
+    "aliases": [],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，提供酸味并调节食品酸碱度。",
+    "commonUses": "常见于饮料、乳制品、酱料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "malic-acid",
+    "standardName": "苹果酸",
+    "aliases": [
+      "DL-苹果酸",
+      "L-苹果酸"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，提供酸味。",
+    "commonUses": "常见于饮料、糖果、果酱等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tartaric-acid",
+    "standardName": "酒石酸",
+    "aliases": [],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，提供酸味。",
+    "commonUses": "常见于饮料、烘焙食品、糖果等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "phosphoric-acid",
+    "standardName": "磷酸",
+    "aliases": [
+      "正磷酸"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，常用于可乐型饮料。",
+    "commonUses": "常见于可乐型饮料、调味品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "acetic-acid",
+    "standardName": "乙酸",
+    "aliases": [
+      "醋酸",
+      "冰醋酸"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，提供酸味。",
+    "commonUses": "常见于调味品、腌制品、酱料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-citrate",
+    "standardName": "柠檬酸钠",
+    "aliases": [
+      "枸橼酸钠",
+      "柠檬酸三钠"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂和稳定剂，可缓冲食品酸碱度。",
+    "commonUses": "常见于饮料、乳制品、酱料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-carbonate",
+    "standardName": "碳酸钙",
+    "aliases": [
+      "轻质碳酸钙",
+      "重质碳酸钙"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂，也可作为膨松剂和钙来源。",
+    "commonUses": "常见于面粉制品、饮料、钙强化食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-carbonate",
+    "standardName": "碳酸钠",
+    "aliases": [
+      "纯碱",
+      "苏打",
+      "食用纯碱"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种呈碱性的酸度调节剂。",
+    "commonUses": "常见于面制品、饮料、调味品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "ammonium-bicarbonate",
+    "standardName": "碳酸氢铵",
+    "aliases": [
+      "臭粉",
+      "食用臭粉",
+      "重碳酸铵"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "一种膨松剂，加热时分解产生气体，使食品蓬松。",
+    "commonUses": "常见于饼干、糕点等烘焙食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "monocalcium-phosphate",
+    "standardName": "磷酸二氢钙",
+    "aliases": [
+      "磷酸一钙",
+      "MCP"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "一种膨松剂和酸度调节剂，常用于烘焙食品。",
+    "commonUses": "常见于烘焙食品。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "glucono-delta-lactone",
+    "standardName": "葡萄糖酸-δ-内酯",
+    "aliases": [
+      "葡萄糖酸内酯",
+      "GDL",
+      "内酯"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "一种膨松剂和酸度调节剂，也用于豆腐凝固。",
+    "commonUses": "常见于豆腐、烘焙食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-e",
+    "standardName": "维生素E",
+    "aliases": [
+      "生育酚",
+      "混合生育酚",
+      "dl-α-生育酚"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种抗氧化剂，可延缓油脂氧化。",
+    "commonUses": "常见于油脂、坚果、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tea-polyphenols",
+    "standardName": "茶多酚",
+    "aliases": [],
+    "category": "抗氧化剂",
+    "plainExplanation": "从茶叶中提取的抗氧化剂，可延缓油脂氧化。",
+    "commonUses": "常见于油脂、饮料、肉制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "rosemary-extract",
+    "standardName": "迷迭香提取物",
+    "aliases": [
+      "迷迭香抗氧化剂"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "从迷迭香中提取的抗氧化剂。",
+    "commonUses": "常见于油脂、肉制品、调味品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tbhq",
+    "standardName": "特丁基对苯二酚",
+    "aliases": [
+      "叔丁基对苯二酚",
+      "TBHQ"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种合成抗氧化剂，可延缓油脂氧化。",
+    "commonUses": "常见于油脂、油炸食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "bha",
+    "standardName": "丁基羟基茴香醚",
+    "aliases": [
+      "BHA",
+      "丁基大茴香醚"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种合成抗氧化剂，可延缓油脂氧化。",
+    "commonUses": "常见于油脂、坚果、肉制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "bht",
+    "standardName": "二丁基羟基甲苯",
+    "aliases": [
+      "BHT"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种合成抗氧化剂，可延缓油脂氧化。",
+    "commonUses": "常见于油脂、坚果、肉制品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "ponceau-4r",
+    "standardName": "胭脂红",
+    "aliases": [
+      "丽春红4R"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成红色着色剂，用于赋予或恢复食品色泽。",
+    "commonUses": "常见于饮料、糖果、蜜饯等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "amaranth",
+    "standardName": "苋菜红",
+    "aliases": [
+      "食用红色9号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成红色着色剂，用于赋予或恢复食品色泽。",
+    "commonUses": "常见于饮料、糖果、蜜饯等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tartrazine",
+    "standardName": "柠檬黄",
+    "aliases": [
+      "酒石黄",
+      "食用黄色5号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成黄色着色剂，用于赋予或恢复食品色泽。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sunset-yellow",
+    "standardName": "日落黄",
+    "aliases": [
+      "食用黄色6号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成橙黄色着色剂，用于赋予或恢复食品色泽。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "brilliant-blue",
+    "standardName": "亮蓝",
+    "aliases": [
+      "食用蓝色1号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成蓝色着色剂，用于赋予或恢复食品色泽。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "paprika-red",
+    "standardName": "辣椒红",
+    "aliases": [
+      "辣椒红色素",
+      "辣椒红素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从辣椒中提取的天然红色着色剂。",
+    "commonUses": "常见于调味品、肉制品、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "disodium-inosinate",
+    "standardName": "5'-肌苷酸二钠",
+    "aliases": [
+      "肌苷酸二钠",
+      "IMP"
+    ],
+    "category": "增味剂",
+    "plainExplanation": "一种增味剂，常与谷氨酸钠复配使用。",
+    "commonUses": "常见于调味品、方便食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "disodium-guanylate",
+    "standardName": "5'-鸟苷酸二钠",
+    "aliases": [
+      "鸟苷酸二钠",
+      "GMP"
+    ],
+    "category": "增味剂",
+    "plainExplanation": "一种增味剂，常与谷氨酸钠复配使用。",
+    "commonUses": "常见于调味品、方便食品等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "silicon-dioxide",
+    "standardName": "二氧化硅",
+    "aliases": [],
+    "category": "抗结剂",
+    "plainExplanation": "一种抗结剂，防止粉状食品结块。",
+    "commonUses": "常见于粉状食品、调味料、固体饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "glycerol",
+    "standardName": "甘油",
+    "aliases": [
+      "丙三醇",
+      "食品级甘油"
+    ],
+    "category": "水分保持剂",
+    "plainExplanation": "一种水分保持剂和乳化剂，帮助食品保持水分。",
+    "commonUses": "常见于烘焙食品、糖果、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-tripolyphosphate",
+    "standardName": "三聚磷酸钠",
+    "aliases": [
+      "STPP"
+    ],
+    "category": "水分保持剂",
+    "plainExplanation": "一种水分保持剂和稳定剂，帮助食品保持水分和质地。",
+    "commonUses": "常见于肉制品、水产品、饮料等。",
+    "conditions": "按 GB 2760-2024 规定的食品类别和最大使用量使用；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（GB 2760-2024，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "corn-starch",
+    "standardName": "玉米淀粉",
+    "aliases": [
+      "玉米生粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "从玉米中提取的淀粉，常用于增稠、勾芡和烘焙。",
+    "commonUses": "常见于酱料、汤料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31637-2025",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potato-starch",
+    "standardName": "马铃薯淀粉",
+    "aliases": [
+      "土豆淀粉",
+      "马铃薯生粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "从马铃薯中提取的淀粉，糊化后黏性较强，常用于增稠和上浆。",
+    "commonUses": "常见于酱料、肉制品、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31637-2025",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tapioca-starch",
+    "standardName": "木薯淀粉",
+    "aliases": [
+      "木薯粉",
+      "木薯生粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "从木薯中提取的淀粉，常用于增稠、制作珍珠粉圆和烘焙。",
+    "commonUses": "常见于甜品、饮料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31637-2025",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "wheat-starch",
+    "standardName": "小麦淀粉",
+    "aliases": [
+      "澄粉",
+      "澄面",
+      "小麦生粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "从小麦中提取的淀粉，俗称澄粉，常用于制作澄面点心。",
+    "commonUses": "常见于点心、酱料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31637-2025",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "glucose",
+    "standardName": "葡萄糖",
+    "aliases": [
+      "食用葡萄糖",
+      "右旋糖",
+      "D-葡萄糖"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "一种单糖，甜度低于蔗糖，可作为甜味来源或发酵原料。",
+    "commonUses": "常见于饮料、糖果、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-15203-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "fructose-syrup",
+    "standardName": "果葡糖浆",
+    "aliases": [
+      "高果糖浆",
+      "高果糖玉米糖浆"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "由葡萄糖和果糖组成的糖浆，甜度较高，常用于饮料和烘焙。",
+    "commonUses": "常见于饮料、烘焙食品、酱料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-15203-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "maltose-syrup",
+    "standardName": "麦芽糖浆",
+    "aliases": [
+      "麦芽糖",
+      "饴糖",
+      "麦芽糖饴"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以淀粉为原料制成的糖浆，主要成分是麦芽糖，甜度低于蔗糖。",
+    "commonUses": "常见于糖果、烘焙食品、饮料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-15203-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "honey",
+    "standardName": "蜂蜜",
+    "aliases": [
+      "蜂糖"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "蜜蜂采集花蜜酿制的天然甜味食品。",
+    "commonUses": "常见于饮料、烘焙食品、调味品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14963-2011",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cream",
+    "standardName": "稀奶油",
+    "aliases": [
+      "淡奶油",
+      "动物淡奶油"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "从乳中分离出的脂肪含量较高的乳制品，常用于烘焙和饮品。",
+    "commonUses": "常见于蛋糕、冰淇淋、咖啡饮品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19646-2010",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "butter",
+    "standardName": "奶油",
+    "aliases": [
+      "黄油"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以乳为原料制成的脂肪制品，俗称黄油，常用于烘焙和烹饪。",
+    "commonUses": "常见于面包、糕点、煎炸食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19646-2010",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "skim-milk-powder",
+    "standardName": "脱脂乳粉",
+    "aliases": [
+      "脱脂奶粉"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "去除大部分脂肪后的乳粉，常用于乳制品和烘焙。",
+    "commonUses": "常见于乳饮料、烘焙食品、乳制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19644-2024",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "whey-powder",
+    "standardName": "乳清粉",
+    "aliases": [],
+    "category": "乳制品",
+    "plainExplanation": "乳清经浓缩、干燥制成的乳制品，常用于乳饮料、烘焙和乳制品加工。",
+    "commonUses": "常见于乳饮料、烘焙食品、乳制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-11674-2010",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cheese",
+    "standardName": "干酪",
+    "aliases": [
+      "奶酪",
+      "芝士",
+      "起司",
+      "奶酪粉",
+      "芝士粉",
+      "起司粉",
+      "干酪粉"
+    ],
+    "category": "乳制品",
+    "plainExplanation": "乳经发酵、凝乳、排乳清制成的乳制品，俗称奶酪、芝士。",
+    "commonUses": "常见于披萨、汉堡、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-5420-2021",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "egg",
+    "standardName": "鸡蛋",
+    "aliases": [
+      "鲜鸡蛋",
+      "鸡蛋液",
+      "全蛋液",
+      "鲜蛋"
+    ],
+    "category": "蛋制品",
+    "plainExplanation": "常见的蛋类原料，常用于烘焙、面制品和调味。",
+    "commonUses": "常见于蛋糕、面包、面条、调味酱等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2749-2015",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "egg-yolk-powder",
+    "standardName": "蛋黄粉",
+    "aliases": [
+      "鸡蛋黄粉"
+    ],
+    "category": "蛋制品",
+    "plainExplanation": "鸡蛋蛋黄经干燥制成的蛋制品，常用于烘焙和调味。",
+    "commonUses": "常见于蛋黄酱、糕点、调味料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2749-2015",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "egg-white-powder",
+    "standardName": "蛋清粉",
+    "aliases": [
+      "鸡蛋清粉"
+    ],
+    "category": "蛋制品",
+    "plainExplanation": "鸡蛋蛋清经干燥制成的蛋制品，常用于烘焙和肉制品。",
+    "commonUses": "常见于糕点、肉制品、调味料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2749-2015",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "soy-sauce",
+    "standardName": "酱油",
+    "aliases": [
+      "酿造酱油",
+      "生抽",
+      "老抽"
+    ],
+    "category": "调味料",
+    "plainExplanation": "以大豆、小麦等为原料发酵制成的调味品。",
+    "commonUses": "常见于炒菜、腌制、蘸料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2717-2018",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vinegar",
+    "standardName": "食醋",
+    "aliases": [
+      "醋",
+      "酿造食醋",
+      "米醋",
+      "陈醋",
+      "白醋"
+    ],
+    "category": "调味料",
+    "plainExplanation": "以粮食等为原料发酵制成的酸性调味品。",
+    "commonUses": "常见于凉拌、腌制、调味等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-2719-2018",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "drinking-water",
+    "standardName": "饮用水",
+    "aliases": [
+      "水",
+      "纯净水"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "符合生活饮用水卫生标准的水，常用作食品配料。",
+    "commonUses": "常见于饮料、汤料、面制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-5749-2022",
+        "section": "水质常规指标、卫生要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "rice",
+    "standardName": "大米",
+    "aliases": [
+      "粳米",
+      "籼米",
+      "稻米",
+      "糯米"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "稻谷经加工制成的粮食，常用于主食和米制品。",
+    "commonUses": "常见于米饭、米制品、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-1354-2018",
+        "section": "术语和定义、质量要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "yeast",
+    "standardName": "酵母",
+    "aliases": [
+      "干酵母",
+      "食品加工用酵母",
+      "高活性干酵母",
+      "即发干酵母"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "用于食品发酵的微生物制剂，常用于面包、馒头和酿酒。",
+    "commonUses": "常见于面包、馒头、发酵酒等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-20886-1-2021",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "edible-alcohol",
+    "standardName": "食用酒精",
+    "aliases": [
+      "乙醇",
+      "酒精"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以粮食等为原料制成的食用酒精，常用作食品加工原料。",
+    "commonUses": "常见于酒类、调味品、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31640-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gellan-gum",
+    "standardName": "结冷胶",
+    "aliases": [
+      "吉兰糖胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "微生物发酵产生的多糖，常用作增稠剂和稳定剂。",
+    "commonUses": "常见于饮料、果冻、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "agar",
+    "standardName": "琼脂",
+    "aliases": [
+      "琼胶",
+      "寒天",
+      "洋菜"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从海藻中提取的多糖，常用于果冻、软糖和甜品。",
+    "commonUses": "常见于果冻、软糖、糕点等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "hpmc",
+    "standardName": "羟丙基甲基纤维素",
+    "aliases": [
+      "HPMC",
+      "羟丙甲纤维素"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "纤维素的改性产物，常用作增稠剂、稳定剂和成膜剂。",
+    "commonUses": "常见于饮料、烘焙食品、糖果等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-carboxymethyl-starch",
+    "standardName": "羧甲基淀粉钠",
+    "aliases": [
+      "CMS-Na"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "淀粉的改性产物，常用作增稠剂和稳定剂。",
+    "commonUses": "常见于饮料、酱料、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "acetylated-distarch-phosphate",
+    "standardName": "乙酰化二淀粉磷酸酯",
+    "aliases": [],
+    "category": "增稠剂",
+    "plainExplanation": "淀粉经改性处理得到的增稠剂，常用于改善食品的黏度和稳定性。",
+    "commonUses": "常见于酱料、乳制品、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "hydroxypropyl-distarch-phosphate",
+    "standardName": "羟丙基二淀粉磷酸酯",
+    "aliases": [],
+    "category": "增稠剂",
+    "plainExplanation": "淀粉经改性处理得到的增稠剂，常用于增稠、稳定和抗冻。",
+    "commonUses": "常见于冷冻食品、酱料、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "distarch-phosphate",
+    "standardName": "磷酸酯双淀粉",
+    "aliases": [],
+    "category": "增稠剂",
+    "plainExplanation": "淀粉经改性处理得到的增稠剂，常用于增稠和稳定。",
+    "commonUses": "常见于酱料、汤料、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "datem",
+    "standardName": "双乙酰酒石酸单双甘油酯",
+    "aliases": [
+      "DATEM",
+      "双乙酰酒石酸单甘酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于面包和烘焙食品中改善面团性能。",
+    "commonUses": "常见于面包、糕点、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-stearoyl-lactylate",
+    "standardName": "硬脂酰乳酸钙",
+    "aliases": [
+      "CSL"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于面包和烘焙食品。",
+    "commonUses": "常见于面包、糕点、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "modified-soy-lecithin",
+    "standardName": "改性大豆磷脂",
+    "aliases": [],
+    "category": "乳化剂",
+    "plainExplanation": "大豆磷脂的改性产物，常用作乳化剂。",
+    "commonUses": "常见于巧克力、烘焙食品、饮料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-octenyl-succinate-starch",
+    "standardName": "辛烯基琥珀酸淀粉钠",
+    "aliases": [],
+    "category": "乳化剂",
+    "plainExplanation": "一种改性淀粉，常用作乳化剂和稳定剂，也常作为香精载体。",
+    "commonUses": "常见于饮料、乳制品、调味料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sorbitan-monooleate",
+    "standardName": "山梨醇酐单油酸酯",
+    "aliases": [
+      "司盘80",
+      "Span 80"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于饮料、冰淇淋和烘焙食品。",
+    "commonUses": "常见于饮料、冰淇淋、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "polysorbate-60",
+    "standardName": "聚氧乙烯山梨醇酐单硬脂酸酯",
+    "aliases": [
+      "吐温60",
+      "Tween 60"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于饮料、冰淇淋和烘焙食品。",
+    "commonUses": "常见于饮料、冰淇淋、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potassium-citrate",
+    "standardName": "柠檬酸钾",
+    "aliases": [
+      "枸橼酸钾",
+      "柠檬酸三钾"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种酸度调节剂和缓冲剂，常用于饮料和果冻。",
+    "commonUses": "常见于饮料、果冻、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-citrate",
+    "standardName": "柠檬酸钙",
+    "aliases": [
+      "枸橼酸钙",
+      "柠檬酸三钙"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种钙盐，常用作酸度调节剂和钙来源。",
+    "commonUses": "常见于饮料、烘焙食品、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "disodium-phosphate",
+    "standardName": "磷酸氢二钠",
+    "aliases": [
+      "磷酸二钠"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种磷酸盐，常用作酸度调节剂和稳定剂。",
+    "commonUses": "常见于饮料、乳制品、肉制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-dihydrogen-phosphate",
+    "standardName": "磷酸二氢钠",
+    "aliases": [
+      "磷酸一钠"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种磷酸盐，常用作酸度调节剂和缓冲剂。",
+    "commonUses": "常见于饮料、乳制品、肉制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-pyrophosphate",
+    "standardName": "焦磷酸钠",
+    "aliases": [
+      "焦磷酸四钠",
+      "TSPP"
+    ],
+    "category": "稳定剂",
+    "plainExplanation": "一种磷酸盐，常用作稳定剂和水分保持剂。",
+    "commonUses": "常见于肉制品、水产制品、饮料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-hexametaphosphate",
+    "standardName": "六偏磷酸钠",
+    "aliases": [
+      "六聚偏磷酸钠",
+      "SHMP",
+      "偏磷酸钠"
+    ],
+    "category": "稳定剂",
+    "plainExplanation": "一种磷酸盐，常用作稳定剂和水分保持剂。",
+    "commonUses": "常见于肉制品、水产制品、饮料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "disodium-dihydrogen-pyrophosphate",
+    "standardName": "焦磷酸二氢二钠",
+    "aliases": [
+      "酸式焦磷酸钠",
+      "SAPP"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "一种磷酸盐，常用作膨松剂和酸度调节剂。",
+    "commonUses": "常见于烘焙食品、肉制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potassium-carbonate",
+    "standardName": "碳酸钾",
+    "aliases": [
+      "钾碱"
+    ],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种碱性盐，常用作酸度调节剂。",
+    "commonUses": "常见于面制品、饮料、可可制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potassium-bicarbonate",
+    "standardName": "碳酸氢钾",
+    "aliases": [
+      "重碳酸钾",
+      "酸式碳酸钾"
+    ],
+    "category": "膨松剂",
+    "plainExplanation": "一种膨松剂，受热或遇酸会产生二氧化碳。",
+    "commonUses": "常见于烘焙食品、面制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-chloride",
+    "standardName": "氯化钙",
+    "aliases": [],
+    "category": "稳定剂",
+    "plainExplanation": "一种钙盐，常用作稳定剂、凝固剂和钙来源。",
+    "commonUses": "常见于豆制品、饮料、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potassium-chloride",
+    "standardName": "氯化钾",
+    "aliases": [],
+    "category": "稳定剂",
+    "plainExplanation": "一种钾盐，常用作稳定剂和部分替代食盐。",
+    "commonUses": "常见于调味品、饮料、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-sulfate",
+    "standardName": "硫酸钙",
+    "aliases": [
+      "石膏",
+      "食用石膏"
+    ],
+    "category": "凝固剂",
+    "plainExplanation": "一种钙盐，常用作凝固剂和膨松剂。",
+    "commonUses": "常见于豆制品、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-lactate",
+    "standardName": "乳酸钙",
+    "aliases": [],
+    "category": "酸度调节剂",
+    "plainExplanation": "一种钙盐，常用作酸度调节剂和钙来源。",
+    "commonUses": "常见于饮料、乳制品、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "propylene-glycol",
+    "standardName": "丙二醇",
+    "aliases": [
+      "1,2-丙二醇"
+    ],
+    "category": "水分保持剂",
+    "plainExplanation": "一种保湿剂和溶剂，常用于食品加工。",
+    "commonUses": "常见于烘焙食品、调味料、饮料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-ascorbate",
+    "standardName": "抗坏血酸钠",
+    "aliases": [
+      "维生素C钠",
+      "维C钠"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "维生素C的钠盐，常用作抗氧化剂。",
+    "commonUses": "常见于饮料、肉制品、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-erythorbate",
+    "standardName": "异抗坏血酸钠",
+    "aliases": [
+      "异VC钠",
+      "D-异抗坏血酸钠"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种抗氧化剂，常用于防止食品氧化变色。",
+    "commonUses": "常见于肉制品、饮料、果蔬制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "ascorbyl-palmitate",
+    "standardName": "抗坏血酸棕榈酸酯",
+    "aliases": [
+      "维生素C棕榈酸酯",
+      "AP"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种脂溶性抗氧化剂，常用于油脂和含油食品。",
+    "commonUses": "常见于油脂、烘焙食品、油炸食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "propyl-gallate",
+    "standardName": "没食子酸丙酯",
+    "aliases": [
+      "PG",
+      "棓酸丙酯",
+      "没食子酸正丙酯"
+    ],
+    "category": "抗氧化剂",
+    "plainExplanation": "一种抗氧化剂，常用于油脂和含油食品。",
+    "commonUses": "常见于油脂、油炸食品、坚果等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "disodium-succinate",
+    "standardName": "琥珀酸二钠",
+    "aliases": [
+      "干贝素",
+      "丁二酸二钠"
+    ],
+    "category": "增味剂",
+    "plainExplanation": "一种增味剂，常用于调味品和饮料。",
+    "commonUses": "常见于调味品、饮料、酱料等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "advantame",
+    "standardName": "爱德万甜",
+    "aliases": [
+      "Advantame"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种高倍甜味剂，甜度很高，常用于饮料和糖果。",
+    "commonUses": "常见于饮料、糖果、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "thaumatin",
+    "standardName": "索马甜",
+    "aliases": [
+      "Thaumatin",
+      "非洲竹芋甜素"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种天然高倍甜味剂，常用于饮料和糖果。",
+    "commonUses": "常见于饮料、糖果、乳制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "allura-red",
+    "standardName": "诱惑红",
+    "aliases": [
+      "Allura Red",
+      "食用红色17号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成着色剂，用于食品着色。",
+    "commonUses": "常见于糖果、饮料、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "erythrosine",
+    "standardName": "赤藓红",
+    "aliases": [
+      "Erythrosine",
+      "樱桃红",
+      "食用红色3号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成着色剂，用于食品着色。",
+    "commonUses": "常见于糖果、饮料、蜜饯等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "indigo-carmine",
+    "standardName": "靛蓝",
+    "aliases": [
+      "Indigo Carmine",
+      "食用蓝色2号"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成着色剂，用于食品着色。",
+    "commonUses": "常见于糖果、饮料、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "curcumin",
+    "standardName": "姜黄素",
+    "aliases": [
+      "Curcumin",
+      "姜黄色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从姜黄中提取的天然着色剂，呈黄色。",
+    "commonUses": "常见于调味品、饮料、糖果等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "monascus-red",
+    "standardName": "红曲红",
+    "aliases": [
+      "红曲色素",
+      "Monascus red"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "由红曲霉发酵制成的天然着色剂，呈红色。",
+    "commonUses": "常见于肉制品、调味品、酒类等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lycopene",
+    "standardName": "番茄红素",
+    "aliases": [
+      "Lycopene",
+      "番茄红"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种天然类胡萝卜素着色剂，呈红色。",
+    "commonUses": "常见于饮料、糖果、调味品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-copper-chlorophyllin",
+    "standardName": "叶绿素铜钠盐",
+    "aliases": [
+      "叶绿素铜钠"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种天然来源的绿色着色剂。",
+    "commonUses": "常见于糖果、饮料、糕点等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-lactate",
+    "standardName": "乳酸钠",
+    "aliases": [
+      "Sodium lactate"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种乳酸盐，常用作防腐剂和酸度调节剂。",
+    "commonUses": "常见于肉制品、饮料、烘焙食品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "dehydroacetic-acid",
+    "standardName": "脱氢乙酸",
+    "aliases": [
+      "脱氢醋酸"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂，主要用于抑制霉菌和酵母。",
+    "commonUses": "常见于糕点、酱料、肉制品等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sulfur-dioxide",
+    "standardName": "二氧化硫",
+    "aliases": [
+      "亚硫酸酐",
+      "SO2"
+    ],
+    "category": "防腐剂",
+    "plainExplanation": "一种防腐剂和漂白剂，常用于果蔬制品和酒类。",
+    "commonUses": "常见于果干、蜜饯、酒类等。",
+    "conditions": "使用范围与最大使用量按 GB 2760-2024 执行；具体用量以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "peanut",
+    "standardName": "花生",
+    "aliases": [
+      "花生仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果和油料作物，常用于零食、烘焙和酱料。",
+    "commonUses": "常见于炒货、糕点、花生酱等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "walnut",
+    "standardName": "核桃仁",
+    "aliases": [
+      "核桃"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "核桃去壳后的果仁，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、糕点、饮品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cashew",
+    "standardName": "腰果",
+    "aliases": [
+      "腰果仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、巧克力、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "almond",
+    "standardName": "杏仁",
+    "aliases": [
+      "甜杏仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果仁，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、糕点、饮品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "hazelnut",
+    "standardName": "榛子",
+    "aliases": [
+      "榛子仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果，常用于巧克力、零食和烘焙。",
+    "commonUses": "常见于巧克力、坚果零食、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pistachio",
+    "standardName": "开心果",
+    "aliases": [
+      "阿月浑子"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、糕点、冰淇淋等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sweet-almond",
+    "standardName": "扁桃仁",
+    "aliases": [
+      "巴旦木",
+      "美国大杏仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的坚果仁，俗称巴旦木，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、巧克力、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sesame",
+    "standardName": "芝麻",
+    "aliases": [
+      "黑芝麻",
+      "白芝麻"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的籽类，常用于调味、烘焙和酱料。",
+    "commonUses": "常见于芝麻酱、糕点、调味料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sunflower-seed",
+    "standardName": "葵花籽",
+    "aliases": [
+      "葵花籽仁",
+      "瓜子仁"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的籽类，常用于零食和烘焙。",
+    "commonUses": "常见于炒货、糕点、巧克力等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pumpkin-seed",
+    "standardName": "南瓜籽",
+    "aliases": [
+      "南瓜子"
+    ],
+    "category": "坚果籽类",
+    "plainExplanation": "常见的籽类，常用于零食和烘焙。",
+    "commonUses": "常见于坚果零食、糕点、面包等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-19300-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "fruit-juice-concentrate",
+    "standardName": "浓缩果汁",
+    "aliases": [
+      "果汁浓缩液"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "水果汁经浓缩制成的食品工业原料，常用于饮料和果味食品。",
+    "commonUses": "常见于饮料、果冻、糖果等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-17325-2015",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "fruit-puree-concentrate",
+    "standardName": "浓缩果浆",
+    "aliases": [
+      "果浆浓缩液",
+      "水果浆"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "水果经打浆、浓缩制成的原料，常用于饮料和乳制品。",
+    "commonUses": "常见于饮料、乳制品、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-17325-2015",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "preserved-fruit",
+    "standardName": "蜜饯",
+    "aliases": [
+      "果脯"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "水果经糖渍或蜜制而成的食品，常用于零食和烘焙。",
+    "commonUses": "常见于零食、糕点、月饼馅料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14884-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "jam",
+    "standardName": "果酱",
+    "aliases": [
+      "水果酱"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "水果经破碎、加糖熬制而成的酱状食品，常用于烘焙和早餐。",
+    "commonUses": "常见于面包、糕点、酸奶等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-22474-2025",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "protease",
+    "standardName": "蛋白酶",
+    "aliases": [
+      "中性蛋白酶",
+      "碱性蛋白酶"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解蛋白质。",
+    "commonUses": "常见于乳制品、肉制品、烘焙食品等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "amylase",
+    "standardName": "淀粉酶",
+    "aliases": [
+      "α-淀粉酶",
+      "淀粉酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解淀粉。",
+    "commonUses": "常见于烘焙食品、淀粉糖、饮料等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lipase",
+    "standardName": "脂肪酶",
+    "aliases": [
+      "脂肪酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解脂肪。",
+    "commonUses": "常见于乳制品、烘焙食品、油脂加工等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cellulase",
+    "standardName": "纤维素酶",
+    "aliases": [
+      "纤维素酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解纤维素。",
+    "commonUses": "常见于果蔬加工、饮料、烘焙食品等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pectinase",
+    "standardName": "果胶酶",
+    "aliases": [
+      "果胶酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解果胶。",
+    "commonUses": "常见于果汁、果酒、果蔬加工等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lactase",
+    "standardName": "乳糖酶",
+    "aliases": [
+      "β-半乳糖苷酶"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解乳糖。",
+    "commonUses": "常见于乳制品、低乳糖牛奶等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "transglutaminase",
+    "standardName": "转谷氨酰胺酶",
+    "aliases": [
+      "TG酶",
+      "谷氨酰胺转氨酶"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于改善蛋白质的交联和口感。",
+    "commonUses": "常见于肉制品、豆制品、面制品等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "glucose-oxidase",
+    "standardName": "葡萄糖氧化酶",
+    "aliases": [
+      "葡萄糖氧化酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于消耗葡萄糖和氧气。",
+    "commonUses": "常见于烘焙食品、饮料、蛋制品等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "xylanase",
+    "standardName": "木聚糖酶",
+    "aliases": [
+      "木聚糖酶制剂"
+    ],
+    "category": "酶制剂",
+    "plainExplanation": "一种食品工业用酶制剂，用于分解木聚糖。",
+    "commonUses": "常见于烘焙食品、面制品等。",
+    "conditions": "按 GB 1886.174-2024 和 GB 2760-2024 的加工助剂规定使用；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-1886-174-2024",
+        "section": "术语和定义、技术要求"
+      },
+      {
+        "sourceId": "gb2760-2024",
+        "section": "食品工业用加工助剂使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "maltodextrin",
+    "standardName": "麦芽糊精",
+    "aliases": [],
+    "category": "基础原料",
+    "plainExplanation": "以淀粉为原料经水解制成的碳水化合物，常用作增稠、填充和载体。",
+    "commonUses": "常见于饮料、乳制品、糖果、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-15203-2014",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "glucose-syrup",
+    "standardName": "葡萄糖浆",
+    "aliases": [
+      "淀粉糖浆"
+    ],
+    "category": "基础原料",
+    "plainExplanation": "以淀粉为原料经水解制成的糖浆，常用于饮料、糖果和烘焙食品。",
+    "commonUses": "常见于饮料、糖果、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-15203-2014",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "modified-starch",
+    "standardName": "变性淀粉",
+    "aliases": [
+      "改性淀粉",
+      "食用变性淀粉"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "淀粉经物理、化学或酶处理制成的淀粉衍生物，常用于增稠、稳定和改善口感。",
+    "commonUses": "常见于酱料、乳制品、烘焙食品等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cocoa-butter",
+    "standardName": "可可脂",
+    "aliases": [
+      "可可油"
+    ],
+    "category": "可可制品",
+    "plainExplanation": "从可可豆中提取的油脂，常用于巧克力和糖果。",
+    "commonUses": "常见于巧克力、糖果、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-20707-2021",
+        "section": "术语和定义、质量要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cocoa-mass",
+    "standardName": "可可液块",
+    "aliases": [
+      "可可膏",
+      "可可浆"
+    ],
+    "category": "可可制品",
+    "plainExplanation": "可可豆经研磨制成的可可制品，常用于巧克力和可可饮料。",
+    "commonUses": "常见于巧克力、可可饮料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-20705-2023",
+        "section": "术语和定义、质量要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "whey-protein-powder",
+    "standardName": "乳清蛋白粉",
+    "aliases": [
+      "乳清蛋白"
+    ],
+    "category": "乳制品",
+    "plainExplanation": "乳清经浓缩、干燥制成的蛋白质产品，常用于蛋白粉和乳制品。",
+    "commonUses": "常见于蛋白粉、乳饮料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-11674-2010",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "soy-protein",
+    "standardName": "大豆蛋白",
+    "aliases": [
+      "大豆蛋白粉"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "以大豆为原料制成的植物蛋白，常用于肉制品、饮料和烘焙食品。",
+    "commonUses": "常见于肉制品、植物蛋白饮料、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "soy-protein-isolate",
+    "standardName": "大豆分离蛋白",
+    "aliases": [
+      "分离大豆蛋白",
+      "ISP"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "大豆经提取、分离制成的植物蛋白，蛋白质含量较高。",
+    "commonUses": "常见于肉制品、蛋白粉、饮料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pea-protein",
+    "standardName": "豌豆蛋白",
+    "aliases": [
+      "豌豆蛋白粉"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "以豌豆为原料制成的植物蛋白，常用于植物蛋白饮料和蛋白粉。",
+    "commonUses": "常见于植物蛋白饮料、蛋白粉、肉制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "wheat-protein",
+    "standardName": "小麦蛋白",
+    "aliases": [
+      "谷朊粉",
+      "面筋蛋白",
+      "活性面筋"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "小麦中的蛋白质，俗称谷朊粉，常用于面制品和肉制品。",
+    "commonUses": "常见于面包、面筋制品、肉制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "corn-protein",
+    "standardName": "玉米蛋白",
+    "aliases": [
+      "玉米蛋白粉"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "以玉米为原料制成的植物蛋白，常用于食品加工。",
+    "commonUses": "常见于食品加工、蛋白粉、谷物制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potato-protein",
+    "standardName": "马铃薯蛋白",
+    "aliases": [
+      "土豆蛋白"
+    ],
+    "category": "植物蛋白",
+    "plainExplanation": "以马铃薯为原料制成的植物蛋白，常用于食品加工。",
+    "commonUses": "常见于食品加工、蛋白粉、烘焙食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "compound-seasoning",
+    "standardName": "复合调味料",
+    "aliases": [
+      "调味料",
+      "复合调味粉"
+    ],
+    "category": "调味料",
+    "plainExplanation": "由两种或两种以上调味料配制而成的调味品。",
+    "commonUses": "常见于方便食品、零食、餐饮调味等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-31644-2018",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "yeast-extract",
+    "standardName": "酵母提取物",
+    "aliases": [
+      "酵母抽提物",
+      "酵母浸膏"
+    ],
+    "category": "调味料",
+    "plainExplanation": "酵母经提取制成的调味原料，常用于增加鲜味。",
+    "commonUses": "常见于调味料、汤料、方便食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-20886-2-2021",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "hydrolyzed-vegetable-protein",
+    "standardName": "水解植物蛋白",
+    "aliases": [
+      "HVP",
+      "水解植物蛋白粉"
+    ],
+    "category": "调味料",
+    "plainExplanation": "植物蛋白经水解制成的调味原料，常用于增加鲜味。",
+    "commonUses": "常见于调味料、汤料、酱料等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-20371-2016",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "raisin",
+    "standardName": "葡萄干",
+    "aliases": [
+      "提子干"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "葡萄经干燥制成的干果，常用于零食和烘焙。",
+    "commonUses": "常见于零食、糕点、麦片等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-16325-2005",
+        "section": "感官要求、理化指标"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "red-date",
+    "standardName": "红枣",
+    "aliases": [
+      "大枣",
+      "干枣"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "枣经干燥制成的干果，常用于零食和烘焙。",
+    "commonUses": "常见于零食、糕点、粥品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-16325-2005",
+        "section": "感官要求、理化指标"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "goji-berry",
+    "standardName": "枸杞",
+    "aliases": [
+      "枸杞子"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "枸杞的干燥果实，常用于冲饮、煲汤和烘焙。",
+    "commonUses": "常见于冲饮、汤料、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-16325-2005",
+        "section": "感官要求、理化指标"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "dried-cranberry",
+    "standardName": "蔓越莓干",
+    "aliases": [
+      "蔓越莓果干"
+    ],
+    "category": "水果制品",
+    "plainExplanation": "蔓越莓经干燥制成的果干，常用于零食和烘焙。",
+    "commonUses": "常见于零食、糕点、麦片等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-16325-2005",
+        "section": "感官要求、理化指标"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-a",
+    "standardName": "维生素A",
+    "aliases": [
+      "视黄醇"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种脂溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于乳制品、饮料、食用油等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-d",
+    "standardName": "维生素D",
+    "aliases": [
+      "维生素D3",
+      "胆钙化醇"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种脂溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于乳制品、饮料、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-b1",
+    "standardName": "维生素B1",
+    "aliases": [
+      "硫胺素"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-b2",
+    "standardName": "维生素B2",
+    "aliases": [
+      "核黄素"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-b6",
+    "standardName": "维生素B6",
+    "aliases": [
+      "吡哆醇"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vitamin-b12",
+    "standardName": "维生素B12",
+    "aliases": [
+      "钴胺素"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "niacin",
+    "standardName": "烟酸",
+    "aliases": [
+      "维生素B3",
+      "尼克酸"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "folic-acid",
+    "standardName": "叶酸",
+    "aliases": [
+      "维生素B9"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pantothenic-acid",
+    "standardName": "泛酸",
+    "aliases": [
+      "维生素B5"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "biotin",
+    "standardName": "生物素",
+    "aliases": [
+      "维生素B7"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种水溶性维生素，常作为营养强化剂。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "taurine",
+    "standardName": "牛磺酸",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种含硫氨基酸，常作为营养强化剂。",
+    "commonUses": "常见于能量饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "inositol",
+    "standardName": "肌醇",
+    "aliases": [
+      "环己六醇"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种糖醇类物质，常作为营养强化剂。",
+    "commonUses": "常见于饮料、乳制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lysine",
+    "standardName": "赖氨酸",
+    "aliases": [
+      "L-赖氨酸"
+    ],
+    "category": "营养强化剂",
+    "plainExplanation": "一种必需氨基酸，常作为营养强化剂。",
+    "commonUses": "常见于谷物制品、饮料等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "caffeine",
+    "standardName": "咖啡因",
+    "aliases": [
+      "咖啡碱"
+    ],
+    "category": "食品添加剂",
+    "plainExplanation": "一种天然生物碱，常用于可乐型饮料和能量饮料。",
+    "commonUses": "常见于可乐型饮料、能量饮料等。",
+    "conditions": "使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "coffee",
+    "standardName": "咖啡",
+    "aliases": [
+      "咖啡粉",
+      "速溶咖啡"
+    ],
+    "category": "饮料原料",
+    "plainExplanation": "咖啡豆经烘焙、研磨等制成的饮品原料，常用于咖啡饮料和烘焙。",
+    "commonUses": "常见于咖啡饮料、烘焙食品、冰淇淋等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-30767-2014",
+        "section": "术语和定义、技术要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tea-leaf",
+    "standardName": "茶叶",
+    "aliases": [
+      "茶",
+      "绿茶",
+      "红茶",
+      "乌龙茶"
+    ],
+    "category": "饮料原料",
+    "plainExplanation": "茶树的叶子经加工制成的饮品原料，常用于茶饮料和烘焙。",
+    "commonUses": "常见于茶饮料、烘焙食品、冰淇淋等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-30766-2014",
+        "section": "术语和定义、分类"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tea-powder",
+    "standardName": "茶粉",
+    "aliases": [
+      "抹茶粉",
+      "绿茶粉"
+    ],
+    "category": "饮料原料",
+    "plainExplanation": "茶叶经研磨制成的粉末，常用于饮料、烘焙和冰淇淋。",
+    "commonUses": "常见于茶饮料、糕点、冰淇淋等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-30766-2014",
+        "section": "术语和定义、分类"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "spices",
+    "standardName": "香辛料",
+    "aliases": [
+      "辣椒",
+      "辣椒粉",
+      "胡椒",
+      "胡椒粉",
+      "黑胡椒粉",
+      "白胡椒粉",
+      "孜然",
+      "孜然粉",
+      "五香粉",
+      "肉桂粉",
+      "姜粉",
+      "蒜粉",
+      "洋葱粉",
+      "花椒粉",
+      "八角粉"
+    ],
+    "category": "调味料",
+    "plainExplanation": "用于调味的一类天然植物原料，常见的有辣椒、胡椒、孜然、肉桂等。",
+    "commonUses": "常见于零食、调味料、肉制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-t-21725-2017",
+        "section": "术语和定义、分类"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tomato-powder",
+    "standardName": "番茄粉",
+    "aliases": [],
+    "category": "蔬菜制品",
+    "plainExplanation": "番茄经干燥、粉碎制成的粉末，常用于调味料和汤料。",
+    "commonUses": "常见于调味料、汤料、膨化食品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "ny-t-957-2006",
+        "section": "术语和定义、质量要求"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "new-red",
+    "standardName": "新红",
+    "aliases": [
+      "新红铝色淀"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种合成着色剂，用于给食品增加红色。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "titanium-dioxide",
+    "standardName": "二氧化钛",
+    "aliases": [
+      "钛白粉"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种白色着色剂，用于给食品增白或改善外观。",
+    "commonUses": "常见于糖果、口香糖、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lutein",
+    "standardName": "叶黄素",
+    "aliases": [
+      "万寿菊色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种天然黄色着色剂，常用于饮料和烘焙食品。",
+    "commonUses": "常见于饮料、糕点、糖果等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gardenia-yellow",
+    "standardName": "栀子黄",
+    "aliases": [
+      "栀子黄色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从栀子中提取的天然黄色着色剂。",
+    "commonUses": "常见于饮料、糕点、糖果等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "beet-red",
+    "standardName": "甜菜红",
+    "aliases": [
+      "甜菜根红"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从甜菜根中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、乳制品等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "cochineal-red",
+    "standardName": "胭脂虫红",
+    "aliases": [
+      "胭脂红酸",
+      "洋红"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从胭脂虫中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "phycocyanin",
+    "standardName": "藻蓝",
+    "aliases": [
+      "藻蓝色素",
+      "螺旋藻蓝"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从螺旋藻中提取的天然蓝色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "vegetable-carbon-black",
+    "standardName": "植物炭黑",
+    "aliases": [
+      "植物黑"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "一种天然黑色着色剂，用于给食品增色。",
+    "commonUses": "常见于糖果、糕点、冰淇淋等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "purple-sweet-potato-pigment",
+    "standardName": "紫甘薯色素",
+    "aliases": [
+      "紫薯色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从紫甘薯中提取的天然红紫色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "radish-red",
+    "standardName": "萝卜红",
+    "aliases": [
+      "红萝卜色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从红萝卜中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pullulan",
+    "standardName": "普鲁兰多糖",
+    "aliases": [
+      "茁霉多糖",
+      "普鲁兰糖"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种由微生物发酵产生的多糖，常用于增稠和成膜。",
+    "commonUses": "常见于糖果、糕点、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "curdlan",
+    "standardName": "可得然胶",
+    "aliases": [
+      "凝结多糖",
+      "热凝胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种由微生物发酵产生的多糖，常用于增稠和凝胶。",
+    "commonUses": "常见于肉制品、面制品、甜点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "propylene-glycol-alginate",
+    "standardName": "海藻酸丙二醇酯",
+    "aliases": [
+      "PGA",
+      "藻酸丙二醇酯"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "一种海藻来源的增稠剂，常用于稳定和增稠。",
+    "commonUses": "常见于饮料、酱料、乳制品等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-polyacrylate",
+    "standardName": "聚丙烯酸钠",
+    "aliases": [],
+    "category": "增稠剂",
+    "plainExplanation": "一种合成增稠剂，常用于改善食品的黏度和稳定性。",
+    "commonUses": "常见于面制品、酱料、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tamarind-polysaccharide",
+    "standardName": "罗望子多糖胶",
+    "aliases": [
+      "罗望子胶",
+      "酸角胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从罗望子种子中提取的增稠剂，常用于增稠和稳定。",
+    "commonUses": "常见于饮料、酱料、冷冻食品等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "flaxseed-gum",
+    "standardName": "亚麻籽胶",
+    "aliases": [
+      "胡麻胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从亚麻籽中提取的天然增稠剂。",
+    "commonUses": "常见于烘焙食品、饮料、乳制品等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gleditsia-gum",
+    "standardName": "皂荚糖胶",
+    "aliases": [
+      "皂角胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从皂荚中提取的天然增稠剂。",
+    "commonUses": "常见于饮料、糕点、调味料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "tragacanth-gum",
+    "standardName": "黄蓍胶",
+    "aliases": [
+      "黄芪胶",
+      "黄蓍树胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从黄蓍树中提取的天然增稠剂。",
+    "commonUses": "常见于糖果、酱料、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "fenugreek-gum",
+    "standardName": "葫芦巴胶",
+    "aliases": [
+      "胡芦巴胶"
+    ],
+    "category": "增稠剂",
+    "plainExplanation": "从葫芦巴种子中提取的天然增稠剂。",
+    "commonUses": "常见于饮料、烘焙食品、调味料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "pgpr",
+    "standardName": "聚甘油蓖麻醇酸酯",
+    "aliases": [
+      "PGPR",
+      "聚甘油聚蓖麻醇酸酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于改善巧克力的流动性和脱模性。",
+    "commonUses": "常见于巧克力、糖果、涂层等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "lactic-acid-glycerides",
+    "standardName": "乳酸脂肪酸甘油酯",
+    "aliases": [
+      "乳酸甘油酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于改善食品的质地和稳定性。",
+    "commonUses": "常见于烘焙食品、乳制品、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "citric-acid-glycerides",
+    "standardName": "柠檬酸脂肪酸甘油酯",
+    "aliases": [
+      "柠檬酸甘油酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于改善食品的质地和稳定性。",
+    "commonUses": "常见于烘焙食品、乳制品、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "succinylated-monoglyceride",
+    "standardName": "琥珀酸单甘油酯",
+    "aliases": [
+      "琥珀酸甘油酯"
+    ],
+    "category": "乳化剂",
+    "plainExplanation": "一种乳化剂，常用于改善烘焙食品的质地。",
+    "commonUses": "常见于面包、糕点、乳制品等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-nitrate",
+    "standardName": "硝酸钠",
+    "aliases": [],
+    "category": "护色剂",
+    "plainExplanation": "一种护色剂，常用于肉制品的护色和防腐。",
+    "commonUses": "常见于腌腊肉制品、肉罐头等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "potassium-nitrate",
+    "standardName": "硝酸钾",
+    "aliases": [
+      "硝石"
+    ],
+    "category": "护色剂",
+    "plainExplanation": "一种护色剂，常用于肉制品的护色和防腐。",
+    "commonUses": "常见于腌腊肉制品、肉罐头等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "gardenia-blue",
+    "standardName": "栀子蓝",
+    "aliases": [
+      "栀子蓝色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从栀子中提取的天然蓝色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "black-bean-red",
+    "standardName": "黑豆红",
+    "aliases": [
+      "黑豆红色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从黑豆中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sorghum-red",
+    "standardName": "高粱红",
+    "aliases": [
+      "高粱红色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从高粱中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "red-rice-red",
+    "standardName": "红米红",
+    "aliases": [
+      "红米红色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从红米中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "mulberry-red",
+    "standardName": "桑椹红",
+    "aliases": [
+      "桑葚红",
+      "桑椹红色素"
+    ],
+    "category": "着色剂",
+    "plainExplanation": "从桑椹中提取的天然红色着色剂。",
+    "commonUses": "常见于饮料、糖果、糕点等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "isomalt",
+    "standardName": "异麦芽酮糖醇",
+    "aliases": [
+      "益寿糖",
+      "异麦芽糖醇"
+    ],
+    "category": "甜味剂",
+    "plainExplanation": "一种糖醇类甜味剂，常用于无糖糖果和低糖食品。",
+    "commonUses": "常见于糖果、糕点、饮料等。",
+    "conditions": "具体品种和使用范围按 GB 2760-2024 执行；具体以产品配方为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb2760-2024",
+        "section": "附录A 食品添加剂的使用规定（表A.1，功能类别与使用范围）"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "calcium-gluconate",
+    "standardName": "葡萄糖酸钙",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种钙营养强化剂，常用于补充钙。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "ferrous-lactate",
+    "standardName": "乳酸亚铁",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种铁营养强化剂，常用于补充铁。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "zinc-sulfate",
+    "standardName": "硫酸锌",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种锌营养强化剂，常用于补充锌。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "sodium-selenite",
+    "standardName": "亚硒酸钠",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种硒营养强化剂，常用于补充硒。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  },
+  {
+    "id": "magnesium-oxide",
+    "standardName": "氧化镁",
+    "aliases": [],
+    "category": "营养强化剂",
+    "plainExplanation": "一种镁营养强化剂，常用于补充镁。",
+    "commonUses": "常见于饮料、乳制品、谷物制品等。",
+    "conditions": "使用范围和用量按 GB 14880-2012 执行；具体以产品标签为准。",
+    "sourceRefs": [
+      {
+        "sourceId": "gb-14880-2012",
+        "section": "食品营养强化剂的使用规定"
+      }
+    ],
+    "status": "approved",
+    "reviewMethod": "来源核对（公开国家标准，未经外部专家评审）",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-10"
+  }
+]

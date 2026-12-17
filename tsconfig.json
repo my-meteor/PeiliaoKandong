@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": [
+      "miniprogram-api-typings"
+    ],
+    "lib": [
+      "ES2020"
+    ]
+  },
+  "include": [
+    "miniprogram/**/*.ts",
+    "shared/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "build",
+    "miniprogram/shared",
+    "shared/engine/test"
+  ]
+}

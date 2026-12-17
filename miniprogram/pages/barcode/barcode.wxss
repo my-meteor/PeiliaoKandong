@@ -1,0 +1,10 @@
+.lens,.camera,.capture { width:100%; height:38vh; }
+.lens { border-radius:32rpx; overflow:hidden; background:#123e33; }
+.capture { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-size:36rpx; letter-spacing:3rpx; }
+.bars { width:100rpx; height:72rpx; margin-bottom:30rpx; background:repeating-linear-gradient(90deg,#d9f6e9 0 5rpx,transparent 5rpx 10rpx,#d9f6e9 10rpx 12rpx,transparent 12rpx 17rpx); }
+.panel { margin-top:24rpx; padding:32rpx; text-align:center; }
+.status { font-size:28rpx; color:#345c4c; }
+.digits { background:#f0f6f3; margin:24rpx 0; height:96rpx; border-radius:18rpx; font-size:34rpx; letter-spacing:2rpx; }
+.actions { display:flex; margin-top:18rpx; }
+.actions button { flex:1; background:transparent; color:#126651; font-size:28rpx; }
+.actions button::after { border:none; }

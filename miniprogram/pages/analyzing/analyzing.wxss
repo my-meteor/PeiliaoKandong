@@ -1,0 +1,95 @@
+.analyzing-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48rpx 40rpx;
+  box-sizing: border-box;
+  background: #f4f8f5;
+}
+
+.nutrition-crop-canvas {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.analyzing-card {
+  width: 100%;
+  box-sizing:border-box;
+  padding: 40rpx 40rpx 56rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 8rpx 32rpx rgba(31, 41, 51, 0.06);
+  text-align: center;
+}
+
+.scan-art { width:100%; height:230rpx; margin-bottom:32rpx; }
+
+.analyzing-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.analyzing-status {
+  display: block;
+  margin-top: 16rpx;
+  color: #6b7785;
+  font-size: 27rpx;
+}
+
+.progress {
+  height: 8rpx;
+  margin-top: 36rpx;
+  border-radius: 999rpx;
+  background: #eef1f4;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: #08765c;
+  animation: slide 1.4s ease-in-out infinite;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.error-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.error-message {
+  display: block;
+  margin-top: 20rpx;
+  color: #6b7785;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+
+.btn-ghost {
+  margin-top: 20rpx;
+  border: 1rpx solid #d7dce2;
+  border-radius: 999rpx;
+  background: transparent;
+  color: #08765c;
+  font-size: 28rpx;
+}
+
+.btn-ghost::after {
+  border: none;
+}

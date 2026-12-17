@@ -1,0 +1,26 @@
+{
+  "name": "peiliaokandong",
+  "version": "0.0.0",
+  "private": true,
+  "description": "配料看懂微信小程序",
+  "scripts": {
+    "pretypecheck": "npm run build:shared",
+    "typecheck": "tsc --noEmit",
+    "build:shared": "node scripts/sync-shared.mjs",
+    "sync:shared": "npm run build:shared",
+    "test:engine": "npm run build:shared && node --test shared/engine/test/engine.test.mjs shared/engine/test/extract.test.mjs shared/engine/test/nutrition.test.mjs shared/engine/test/generalization.test.mjs shared/engine/test/nutrition-assessment.test.mjs",
+    "test:library": "node --test shared/engine/test/library.test.mjs",
+    "test:cloud": "npm run build:shared && node --test shared/cloud/utils.test.mjs shared/cloud/handlers.test.mjs shared/cloud/ocr.test.mjs shared/cloud/food-ai.test.mjs shared/cloud/image-upload.test.mjs",
+    "test": "npm run test:engine && npm run test:library && npm run test:cloud && npm run test:client",
+    "preview": "npm run build:shared && node scripts/preview.mjs",
+    "validate:library": "node scripts/validate-library.mjs",
+    "build:library": "node scripts/build-library.mjs",
+    "export:checklist": "node scripts/export-review-checklist.mjs",
+    "test:client": "node --test miniprogram/test/flows.test.mjs"
+  },
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.3.1",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,9 @@
+{
+  "triggers": [
+    {
+      "name": "cleanup-image-uploads",
+      "type": "timer",
+      "config": "0 */5 * * * * *"
+    }
+  ]
+}
