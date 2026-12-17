@@ -2,6 +2,16 @@
 
 一款用 TypeScript 开发的微信小程序。拍摄食品包装或粘贴配料表，查看配料的通俗解释、常见用途、营养含量和可能的过敏原。
 
+## 界面预览
+
+<p align="center">
+  <a href="docs/screenshots/home.jpg"><img src="docs/screenshots/home.jpg" height="560" alt="配料看懂首页，提供拍照识别、条码扫描、相册选择和手动输入"></a>
+  &nbsp;&nbsp;
+  <a href="docs/screenshots/result.jpg"><img src="docs/screenshots/result.jpg" height="560" alt="香蕉干解读结果，展示综合评分、营养分级、配料用途和食品对比入口"></a>
+</p>
+
+<p align="center">首页与解读结果 · 点击图片查看原图</p>
+
 ## 先在本地试用
 
 使用 Node.js 24 和 npm，在项目根目录运行以下命令。
