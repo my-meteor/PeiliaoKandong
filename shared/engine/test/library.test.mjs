@@ -37,3 +37,16 @@ test('approved 条目引用的来源和章节都存在', () => {
     }
   }
 });
+
+test('词库规模按去除大小写、空格和全半角差异后的独立名称计算',()=>{
+  const names=new Set();
+  for(const item of approved){
+    for(const term of [item.standardName,...item.aliases]){
+      const key=term.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+      assert.ok(key && !names.has(key),term);
+      names.add(key);
+    }
+  }
+  assert.ok(approved.length>=1200);
+  assert.ok(names.size-approved.length>=3000);
+});

@@ -14,6 +14,12 @@ export function nrvMismatch(name:string,unit:string,value:number,nrv:number|null
   return Math.abs(nrv-expected)>Math.max(1.5,expected*0.15);
 }
 
+export function readingUnit(row:NutritionRow) {
+  const name=canonical(row.name);
+  if(name==='能量' && /^(千卡|大卡)$/.test(row.unit)) return row.unit;
+  return refs[name]?.[0] || row.unit || (/^(糖|反式脂肪酸?)$/.test(name)?'克':'');
+}
+
 function issue(table:NutritionTable,row:NutritionRow) {
   const name=canonical(row.name);
   if(row.value==null || row.qualifier) return '';
@@ -21,7 +27,7 @@ function issue(table:NutritionTable,row:NutritionRow) {
   const grams=mass && Number(mass[1])*(/千克|kg/i.test(mass[2])?1000:1);
   if(grams && ((row.unit==='克' && row.value>grams) || (row.unit==='毫克' && row.value>grams*1000)))
     return '含量超过标示重量，请核对单位和小数点。';
-  if((table.columnLabels?.length||0)<=2 && nrvMismatch(name,row.unit,row.value,row.nrv))
+  if(!row.userConfirmed && (table.columnLabels?.length||0)<=2 && nrvMismatch(name,row.unit,row.value,row.nrv))
     return '含量与 NRV% 差异较大，请核对小数点和百分比。';
   for(const [part,total] of [['糖','碳水化合物'],['饱和脂肪','脂肪']]){
     if(name!==part && name!==total) continue;
@@ -43,9 +49,11 @@ export function checkReadings(table:NutritionTable):NutritionTable {
 export function editReading(table:NutritionTable,index:number,amount:string,percent:string):NutritionTable {
   const row=table.rows[index];
   if(!row) throw new Error('项目已变更，请重新选择');
-  const q=labelQuantity(amount.trim());
-  if(!q || q.qualifier || !/^\d+(?:\.\d+)?\s*[^\d\s]/.test(amount.trim()))
-    throw new Error('请填写非负数和单位，例如 7.5毫克');
+  const numeric=amount.trim().replace(/[。．]/g,'.').replace(/^\.(?=\d)/,'0.').replace(/\.$/,'');
+  const input=/^\d+(?:\.\d+)?$/.test(numeric)?numeric+readingUnit(row):numeric;
+  const q=labelQuantity(input);
+  if(!q || !Number.isFinite(q.value) || q.qualifier || !/^\d+(?:\.\d+)?\s*[^\d\s]/.test(input))
+    throw new Error(readingUnit(row)?'请输入含量，例如 7.5':'请填写含量和单位，例如 7.5毫克');
   const name=canonical(row.name);
   const expected=refs[name]?.[0] || (name==='糖'?'克':'');
   if(expected && q.unit!==expected && !(name==='能量' && /千卡|大卡/.test(q.unit)))
@@ -53,7 +61,7 @@ export function editReading(table:NutritionTable,index:number,amount:string,perc
   if(name!=='能量' && /千焦|千卡|大卡/.test(q.unit)) throw new Error('请核对含量单位');
   const p=percent.trim().replace(/[%％]$/,'');
   if((p && !/^\d+(\.\d+)?$/.test(p)) || !Number.isFinite(Number(p)) || (!p && percent.trim()))
-    throw new Error('NRV% 请填写非负数字或留空');
+    throw new Error('百分比只填数字，也可以留空');
   const labels=table.columnLabels||[];
   let col=labels.findIndex(s=>nutritionBasis(s));
   if(col<0) col=labels.findIndex(s=>!isNrvHeader(s));

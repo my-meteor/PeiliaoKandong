@@ -9,10 +9,10 @@
     </view>
     <text class="quality {{quality.level}}">{{quality ? quality.message : '正在本地检测清晰度…'}}</text>
     <text class="zoom-tip">{{split ? (first ? '第 2 张 · 确认两张照片来自同一包装' : '第 1 张 · 拍全配料表和过敏提示') : '点照片可放大，确认后才上传'}}</text>
-    <button class="add-photo" wx:if="{{!split && quality && quality.level!=='bad'}}" disabled="{{taking}}" bindtap="addSecond">{{albumOnly ? '＋ 再选一张同包装照片' : '＋ 补拍同一包装的另一面'}}</button>
+    <button class="add-photo" wx:if="{{!pair && !split && quality && quality.level!=='bad'}}" disabled="{{taking}}" bindtap="addSecond">{{albumOnly ? '＋ 再选一张同包装照片' : '＋ 补拍同一包装的另一面'}}</button>
     <view class="photo-buttons">
       <button disabled="{{taking}}" bindtap="onDiscardPhoto">{{albumOnly ? '重选' : '重拍'}}</button>
-      <button class="accept" disabled="{{taking || !quality}}" bindtap="onConfirmPhoto">{{quality.level==='bad' ? '手动输入' : split && !first ? '下一步 · 拍营养表' : quality.level==='warn' ? '继续识别' : '确认并识别'}}</button>
+      <button class="accept" disabled="{{taking || !quality}}" bindtap="onConfirmPhoto">{{quality.level==='bad' ? '手动输入' : split && !first ? '下一步 · 拍营养表' : pair ? (firstProduct ? '确认并拍第二款' : '确认并生成对比') : quality.level==='warn' ? '继续识别' : '确认并识别'}}</button>
     </view>
   </view>
   <block wx:else>
@@ -47,7 +47,7 @@
 
   <view wx:if="{{authorized}}" class="camera-bottom">
     <view wx:if="{{first}}" class="split-toggle" bindtap="restoreFirst">返回第一张</view>
-    <view wx:else class="split-toggle" bindtap="toggleSplit">{{split ? '改为单张拍摄' : '分开拍配料表和营养表'}}</view>
+    <view wx:elif="{{!pair}}" class="split-toggle" bindtap="toggleSplit">{{split ? '改为单张拍摄' : '分开拍配料表和营养表'}}</view>
     <view
       class="side-action"
       hover-class="side-action-hover"

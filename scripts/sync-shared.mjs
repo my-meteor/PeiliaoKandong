@@ -64,7 +64,7 @@ const payload = {
 fs.mkdirSync(dataDir, { recursive: true });
 fs.writeFileSync(
   path.join(dataDir, 'library.js'),
-  `// 由 npm run sync:shared 从 database/*.json 生成，勿手改。\nmodule.exports = ${JSON.stringify(payload, null, 2)};\n`,
+  `// 由 npm run sync:shared 从 database/*.json 生成，勿手改。\nmodule.exports = ${JSON.stringify(payload)};\n`,
   'utf8',
 );
 

@@ -1,3 +1,4 @@
+import { captureRoute,returnToComparison } from '../../utils/compare';
 import { analyzePhoto } from '../../utils/photo-analysis';
 import { barcodeRoute,gtin } from '../../utils/barcode';
 import { getValidCurrentAnalysis,setCurrentAnalysis } from '../../utils/local-analysis';
@@ -17,11 +18,12 @@ Page({
     statusText: '正在准备…',
     failed: false,
     barcode:'',
+    pair:'',
     errorMessage: '',
   },
 
   onLoad(query:Record<string,string|undefined>){
-    this.setData({barcode:query.barcode||''});
+    this.setData({pair:query.pair||'',barcode:query.barcode||''});
   },
   onReady() {
     const image = takePendingImage();
@@ -74,6 +76,10 @@ Page({
   openResult(){
     if(this.closed||this.running)return;
     this.running=true;
+    if(returnToComparison(this.data.pair,getValidCurrentAnalysis(),()=>{
+      this.running=false;
+      if(!this.closed)this.setData({failed:true,ready:true,errorMessage:'识别已完成，点击查看对比，无需重拍。'});
+    }))return;
     wx.redirectTo({url:'/pages/result/result',fail:()=>{
       this.running=false;
       if(!this.closed)this.setData({failed:true,ready:true,errorMessage:'识别已完成，结果页未能打开。'});
@@ -87,12 +93,12 @@ Page({
   },
 
   onRetake() {
-    wx.redirectTo({ url: barcodeRoute('/pages/camera/camera',this.data.barcode) });
+    wx.redirectTo({ url: captureRoute(barcodeRoute('/pages/camera/camera',this.data.barcode),this.data.pair) });
   },
 
   onManual() {
     clearPendingImage();
-    wx.redirectTo({ url: '/pages/verify/verify' });
+    wx.redirectTo({ url: captureRoute('/pages/verify/verify',this.data.pair) });
   },
 
   onHome() {

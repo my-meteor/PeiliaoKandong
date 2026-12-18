@@ -1,5 +1,6 @@
+import { returnToComparison } from '../../utils/compare';
 import { IS_LOCAL_MODE } from '../../config/env';
-import { requestCloudAnalysis } from '../../utils/cloud-analysis';
+import { supplementIngredients } from '../../utils/hybrid-analysis';
 import {
   MAX_TEXT_LENGTH,
   analyzeTextSafe,
@@ -17,10 +18,9 @@ import {
   requestLabelOcr,
 } from '../../utils/ocr';
 import type {
-  AnalysisOutcome,
   VerifyPreviewView,
 } from '../../utils/local-analysis';
-import { extractIngredientSection } from '../../shared/engine/index';
+import { readIngredients } from '../../utils/ingredient-recognition';
 
 const SAMPLE_TEXT =
   '配料：小麦粉、白砂糖、植物油、全脂乳粉、可可粉、食用盐、食品添加剂（碳酸氢钠、柠檬酸）、食用香精。致敏物质提示：含有小麦、乳制品。净含量：100克\n' +
@@ -39,7 +39,10 @@ function canStartFor(text: string, preview: VerifyPreviewView): boolean {
 }
 
 Page({
+  photoNotice:"",
+  photoLabel:undefined as import('../../utils/ocr').FoodLabel|undefined,
   data: {
+    pair:'',
     text: '',
     textLength: 0,
     isSample: false,
@@ -60,6 +63,7 @@ Page({
   },
 
   onLoad(query: Record<string, string | undefined>) {
+    this.setData({pair:query.pair||''});
     const pendingImage = takePendingImage();
     const draft = wx.getStorageSync(DRAFT_STORAGE_KEY);
     const draftText = typeof draft === 'string' ? draft : '';
@@ -115,6 +119,8 @@ Page({
       }
     }
 
+    this.photoNotice="";
+    this.photoLabel=undefined;
     this.setData({
       text,
       textLength,
@@ -186,6 +192,7 @@ Page({
       ocrStatusText: '正在上传原图…',
     });
     const result = await requestLabelOcr(image, {
+      useAI:true,
       onProgress: (percent) => {
         this.setData({
           ocrStatusText:
@@ -204,11 +211,13 @@ Page({
       return;
     }
 
-    const extracted = extractIngredientSection(result.text);
+    const extracted = await readIngredients(image,result);
     const filteredText = extracted.text || result.text;
     const filtered = filteredText !== result.text;
 
     this.updateText(filteredText, false);
+    this.photoNotice=extracted.statement;
+    this.photoLabel=result.aiLabel;
     this.setData({
       recognizing: false,
       productInfo: extracted.productInfo,
@@ -263,19 +272,14 @@ Page({
       canUseLocal: false,
     });
 
-    const useCloud = !forceLocal && !IS_LOCAL_MODE;
-    let outcome: AnalysisOutcome;
-    try {
-      outcome = useCloud
-        ? await requestCloudAnalysis(text, requestId)
-        : analyzeTextSafe(text, { requestId });
-    } catch {
-      outcome = {
-        ok: false,
-        code: 'NETWORK_ERROR',
-        message: '网络异常，请重试或改用本地核对。',
-        canUseLocal: true,
-      };
+    const outcome=analyzeTextSafe(text,{requestId});
+    if(outcome.ok && !forceLocal) {
+      const label=this.photoLabel;
+      if(this.photoNotice) outcome.analysis.allergenStatement=this.photoNotice;
+      outcome.analysis=await supplementIngredients(label ? {...outcome.analysis,
+        aiIngredients:label.ingredients,allergenStatement:this.photoNotice || label.allergensRaw,
+        product:{productName:label.productName,category:label.category,brand:label.brand,netWeight:label.netWeight}
+      } : outcome.analysis);
     }
 
     // 请求期间用户已修改或清空文字，丢弃这次已经过期的结果。
@@ -302,6 +306,9 @@ Page({
     }
 
     setCurrentAnalysis(outcome.analysis);
+    if(returnToComparison(this.data.pair,outcome.analysis,()=>{
+      this.setData({submitting:false,canStart:true,errorMessage:'未能返回对比页，请重试。'});
+    }))return;
     wx.navigateTo({
       url: '/pages/result/result',
       fail: () => {

@@ -316,3 +316,18 @@ test('文本指纹稳定，内容变化后立即不同', () => {
   assert.notEqual(original, extended);
 });
 
+
+test('库内所有标准名与别名均能精确回到所属条目',()=>{
+  const terms=library.flatMap(item=>[item.standardName,...item.aliases].map(name=>({name,id:item.id})));
+  const nodes=terms.map(({name},i)=>({...parse('水').nodes[0],id:String(i),name,rawText:name}));
+  const result=engine.matchIngredients({nodes,library});
+  assert.equal(result.matches.length,terms.length);
+  result.matches.forEach((m,i)=>assert.equal(m.entry?.id,terms[i].id,terms[i].name));
+});
+test('中文识别碎片合并后命中本地库并保留原始坐标',()=>{
+  const parsed=parse('浓 缩 橙 汁、柠 檬 酸 钠、澄 粉');
+  assertSourceSlices(parsed);
+  const result=engine.matchIngredients({nodes:parsed.nodes,library});
+  assert.deepEqual(result.matches.map(m=>m.entry?.standardName),['浓缩橙汁','柠檬酸钠','小麦淀粉']);
+  assert.notEqual(engine.normalizeName('soy bean'),engine.normalizeName('soybean'));
+});

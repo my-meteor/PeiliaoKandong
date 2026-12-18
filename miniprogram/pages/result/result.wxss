@@ -1,18 +1,3 @@
-.page .compare-action { width:100%; margin:18rpx 0 24rpx; background:#dcf4e9; color:#075e47; font-size:28rpx; border-radius:22rpx; line-height:84rpx; }
-.compare-action::after { border:none; }
-.pair,.duel-row { display:flex; font-size:26rpx; overflow-wrap:anywhere; }
-.pair { margin:22rpx 0; gap:14rpx; }
-.pair view { flex:1; min-width:0; background:#edf7f1; padding:20rpx; border-radius:20rpx; font-weight:600; }
-.pair view:last-child { background:#edf3fc; }
-.pair text { display:block; font-size:23rpx; color:#466558; margin-bottom:6rpx; }
-.duel-row { border-bottom:1rpx solid #e5eee9; padding:16rpx 0; }
-.duel-row text { flex:1; min-width:0; text-align:center; }
-.duel-row text:first-child { text-align:left; }
-.duel .heads { font-size:22rpx; color:#476458; }
-.duel .scores { font-weight:600; color:#09664e; font-size:30rpx; }
-.comparison-line { margin-top:22rpx; font-size:26rpx; }
-.comparison-line text,.comparison-caption { display:block; font-weight:600; margin-bottom:8rpx; }
-.duel .compare-action { margin-bottom:0; }
 .score-card { padding-top:20rpx; }
 .score-card .card-title { padding:0; }
 .score-line { padding:18rpx 0; border-bottom:1rpx solid #eaf0ec; font-size:27rpx; }
@@ -323,10 +308,9 @@
 .nutrition-detail-text { display: block; margin-top: 6rpx; font-size: 22rpx; line-height: 1.6; color: #526b62; }
 .page .section-card { padding-bottom:22rpx; }
 .page .allergy-card { background:#fffafa; }
-.ingredient-head,.more-actions { display:flex; align-items:center; justify-content:space-between; }
+.ingredient-head { display:flex; align-items:center; justify-content:space-between; }
 .detail-arrow { color:#608277; font-size:38rpx; line-height:1; }
 .ingredient-head .item-name { font-weight:600; }
-.page .more-actions .btn-ghost { width:48%; margin:20rpx 0 0; }
 .nutrition-grid-cell:last-child { justify-content:center; text-align:center; }
 .nutrition-grid-row { align-items:center; }
 .nutrition-source-link { line-height:56rpx; font-size:25rpx; }
@@ -371,8 +355,15 @@
 .edit-caption,.edit-label,.edit-warning { display:block; font-size:26rpx; color:#577267; }
 .edit-label { margin:22rpx 0 10rpx; color:#18372e; }
 .edit-warning { color:#a32a27; margin-top:14rpx; }
-.edit-input { height:88rpx; padding:0 24rpx; border-radius:18rpx; background:#f0f7f4; font-size:32rpx; }
-.edit-panel .btn-primary { margin-top:30rpx; }
+.edit-grip { width:68rpx; height:8rpx; margin:0 auto 28rpx; background:#dce8e3; border-radius:8rpx; }
+.edit-caption { margin-top:8rpx; }
+.edit-field { display:flex; align-items:center; padding:0 26rpx; border:2rpx solid #dceae4; border-radius:20rpx; background:#f6faf8; color:#41685a; font-size:28rpx; }
+.edit-input { flex:1; min-width:0; height:92rpx; font-size:36rpx; color:#123b30; }
+.edit-actions { display:flex; margin-top:36rpx; }
+.edit-actions .edit-action { display:flex; align-items:center; justify-content:center; margin:0; padding:0; width:0; height:92rpx; line-height:1; font-size:30rpx; font-weight:600; border-radius:24rpx; white-space:nowrap; }
+.edit-action::after { border:0; }
+.edit-actions .edit-cancel { flex:1; color:#295649; background:#edf5f1; }
+.edit-actions .edit-save { flex:2; margin-left:20rpx; color:#fff; background:#08765c; }
 .edit-restore { text-align:center; padding-top:24rpx; color:#126651; font-size:27rpx; }
 .pack-summary { display:block; margin-top:14rpx; font-size:26rpx; line-height:1.6; color:#f3fff9; }
 .product .report-link { border-top:1rpx solid rgba(255,255,255,.18); padding-top:12rpx; }
@@ -391,3 +382,25 @@
 .nutrition-level-neutral { color:#566676; background:#edf1f5; }
 
 
+
+.score-empty { display:block; font-size:30rpx; font-weight:600; padding:12rpx 0; }
+.result-tools { margin-top:34rpx; }
+.tool-hint { display:block; margin:0 6rpx 18rpx; font-size:24rpx; color:#576f65; }
+.tool-pair,.tool-links,.result-tools button { display:flex; align-items:center; justify-content:center; }
+.tool-pair { gap:18rpx; }
+.result-tools button { flex:1; min-width:0; margin:0; padding:0; font-size:28rpx; font-weight:600; line-height:1.4; height:94rpx; border-radius:26rpx; }
+.result-tools button::after { border:none; }
+.result-tools .tool-main { background:#08765c; color:white; box-shadow:0 8rpx 18rpx rgba(8,118,92,.13); }
+.result-tools .tool-extra { background:white; color:#11654e; border:2rpx solid #c7e1d7; }
+.tool-pressed { opacity:.78; }
+.tool-links { margin-top:18rpx; }
+.tool-links button { color:#49675c; font-size:25rpx; height:76rpx; background:transparent; font-weight:500; }
+.tool-links button + button::before { content:''; position:absolute; left:0; height:26rpx; width:2rpx; background:#d6e5de; }
+.swap-mark,.table-mark { width:32rpx; margin-right:14rpx; }
+.swap-mark view { height:4rpx; background:currentColor; position:relative; border-radius:4rpx; }
+.swap-mark view::after { content:''; position:absolute; right:0; bottom:0; width:14rpx; height:4rpx; background:currentColor; transform-origin:right center; transform:rotate(45deg); border-radius:4rpx; }
+.swap-mark view+view { margin-top:10rpx; transform:rotate(180deg); }
+.table-mark { box-sizing:border-box; height:34rpx; border:3rpx solid currentColor; border-radius:7rpx; padding:0 4rpx; }
+.table-mark view { margin-top:6rpx; height:3rpx; background:currentColor; border-radius:3rpx; }
+
+.original-heading { display:flex; justify-content:space-between; align-items:center; min-height:64rpx; color:#136a55; font-size:28rpx; font-weight:600; }

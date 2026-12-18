@@ -6,6 +6,7 @@
     "pages/analyzing/analyzing",
     "pages/verify/verify",
     "pages/result/result",
+    "pages/compare/compare",
     "pages/detail/detail"
   ],
   "window": {

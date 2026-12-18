@@ -1,7 +1,7 @@
-import { beginComparison, clearComparison, compareWithFirst } from '../../utils/compare';
+import { mergeSupplement } from '../../utils/hybrid-analysis';
 import { chooseImage, ImagePickError } from '../../utils/image-source';
 import { inspectQuality } from '../../utils/photo-quality';
-import { editReading } from '../../utils/nutrition-edit';
+import { editReading, readingUnit } from '../../utils/nutrition-edit';
 import { barcodeRoute, productRecord, saveProduct, removeProduct,submitProduct } from '../../utils/barcode';
 import type { BarcodeInfo } from '../../utils/barcode';
 import { initialPortion, intakeFor } from '../../utils/intake';
@@ -63,13 +63,13 @@ Page({
   copyRecentScans,
   previewRecentCrops,
   data: {
-    comparison:null as ReturnType<typeof compareWithFirst>,
+    inCompare:false,
     retaking:false,
     barcode:null as BarcodeInfo|null,
     productName:'',
     productText:'',
     packSummary:'',
-    editor:null as null|{index:number;name:string;amount:string;percent:string;original:string;reason:string;error:string;showPercent:boolean;changed:boolean},
+    editor:null as null|{index:number;name:string;amount:string;unit:string;percent:string;original:string;error:string;showPercent:boolean;changed:boolean},
     captureHint:'',
     view: null as ResultView | null,
     invalidated: false,
@@ -80,9 +80,14 @@ Page({
     standardLabels:['GB 28050—2011','GB 28050—2025（暂未接入）'],
     assessmentTaskId:'',
     showAssessmentDetails:false,
+    originalOpen:false,
     scoreOpen:false,
   },
 
+  onLoad(query:Record<string,string|undefined>){
+    this.setData({inCompare:query.compare==='1',productName:query.compare==='1'?getValidCurrentAnalysis()?.product?.productName||'':'',standardIndex:query.standard==='1'?1:0,
+      assessmentTaskId:query.compare==='1'?getValidCurrentAnalysis()?.taskId||'':''});
+  },
   onShow() {
     this.setData({editor:null});
     const analysis = getValidCurrentAnalysis();
@@ -102,10 +107,10 @@ Page({
     const name=sameTask && this.data.barcode?.code===analysis.barcode?.code
       ?this.data.productName:analysis.product?.productName||'';
     this.setData({
-      comparison:compareWithFirst(view,name),
       view,packSummary:packSummary(view,analysis.product?.netWeight),
       barcode:analysis.barcode||null,productName:name,productText:analysis.barcode?analysis.text:'',
       standardIndex,assessmentTaskId:analysis.taskId,
+      originalOpen:sameTask && this.data.originalOpen,
       scoreOpen:sameTask && this.data.scoreOpen,
       invalidated: false,
       captureHint:captureHint(analysis.nutrition,analysis.recognitionSteps || []),
@@ -117,20 +122,14 @@ Page({
 
   changeName(e:WechatMiniprogram.Input){
     const name=e.detail.value;
-    this.setData({productName:name,comparison:this.data.view?compareWithFirst(this.data.view,name):null});
+    this.setData({productName:name});
   },
   compareNext(){
-    if(!this.data.view)return;
-    if(!this.data.comparison)beginComparison(this.data.view,this.data.productName);
-    wx.redirectTo({url:'/pages/camera/camera',fail:()=>{
-      if(!this.data.comparison)clearComparison();
-      wx.showToast({title:'相机打开失败',icon:'none'});
-    }});
+    if(!getValidCurrentAnalysis())return;
+    wx.navigateTo({url:'/pages/compare/compare?from=result&standard='+this.data.standardIndex+
+      '&name='+encodeURIComponent(this.data.productName.slice(0,80))});
   },
-  endComparison(){
-    clearComparison();
-    this.setData({comparison:null});
-  },
+  backToCompare(){wx.navigateBack({delta:1});},
   saveBarcode(){
     const current=getValidCurrentAnalysis();
     if(!current?.barcode || current.taskId!==this.data.assessmentTaskId || this.data.retaking)return;
@@ -180,9 +179,9 @@ Page({
     const row=table?.rows[index];
     if(!current || current.taskId!==this.data.assessmentTaskId || this.data.retaking || !table || !row) return;
     const original=current.originalNutrition?.rows[index] || row;
-    this.setData({editor:{index,name:row.name,amount:row.value==null?'':row.displayValue,
-      percent:row.nrv==null?'':String(row.nrv),original:original.displayValue+'  '+(original.displayNrv||''),
-      reason:row.checkReason||'',error:'',changed:!!row.userConfirmed,
+    this.setData({editor:{index,name:row.name,unit:readingUnit(row),amount:row.value==null?'':String(row.value),
+      percent:row.nrv==null?'':String(row.nrv),original:original.displayValue,
+      error:'',changed:!!row.userConfirmed,
       showPercent:!table.columnLabels?.length || table.columnLabels.some(isNrvHeader)}});
   },
   closeEdit(){this.setData({editor:null});},
@@ -270,13 +269,16 @@ Page({
       const text = current.text.slice(0,start) + selected + current.text.slice(start + name.length);
       const result = analyzeTextSafe(text);
       if (!result.ok) return wx.showToast({title:result.message, icon:'none'});
-      next = {...current, ...result.analysis};
+      next = mergeSupplement({...current, ...result.analysis},current.match.matches);
     }
     setCurrentAnalysis({...next, confirmedIngredients:[...(current.confirmedIngredients || []), selected]});
     this.setData({assessmentTaskId:next.taskId});
     this.onShow();
   },
 
+  toggleOriginal() {
+    this.setData({originalOpen:!this.data.originalOpen});
+  },
   toggleScore() {
     this.setData({scoreOpen:!this.data.scoreOpen});
   },
@@ -298,7 +300,7 @@ Page({
     const analysis=getValidCurrentAnalysis();
     if(!analysis||![0,1].includes(index))return;
     const view=buildResultView(analysis,{standard:index===1?'GB28050-2025':'GB28050-2011'});
-    this.setData({standardIndex:index,view,comparison:compareWithFirst(view,this.data.productName),packSummary:packSummary(view,analysis.product?.netWeight)});
+    this.setData({standardIndex:index,view,packSummary:packSummary(view,analysis.product?.netWeight)});
   },
 
   onRowAssessment(event:WechatMiniprogram.TouchEvent) {

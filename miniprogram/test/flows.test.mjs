@@ -21,52 +21,210 @@ test('两款对比按100毫升折算，保留零与缺失，展示配料和过�
   };
   const a=make('配料：水、花生','每50毫升',5);
   const b=make('配料：水、白砂糖','每100毫升',0);
-  compare.beginComparison(a,'甲');
-  const result=compare.compareWithFirst(b,'乙');
+  const first=compare.snapshot(a,'甲');
+  const result=compare.compareFoods(first,compare.snapshot(b,'乙'));
   assert.equal(result.same,true);
-  assert.equal(result.rows[0].a,'10克');
-  assert.equal(result.rows[0].b,'0克');
+  assert.equal(result.rows[3].a,'10克');
+  assert.equal(result.rows[3].b,'0克');
   assert.match(result.alertsA,/花生/);
-  assert.equal(result.ingredients[0].text,'水');
+  assert.equal(result.ingredients[0].chips[0].name,'水');
   const c=make('配料：盐','每100克',1);
   c.nutrition.rows[0].needsReview=true;
-  const mixed=compare.compareWithFirst(c,'丙');
+  const mixed=compare.compareFoods(first,compare.snapshot(c,'丙'));
   assert.equal(mixed.same,false);
-  assert.equal(mixed.rows[0].b,'—');
+  assert.equal(mixed.rows[3].b,'待核对');
   assert.equal(mixed.showScore,false);
-  assert.equal(mixed.titleA,'甲');
+  assert.equal(mixed.rows[3].valid,false);
   c.nutrition.rows=[];
-  assert.equal(compare.compareWithFirst(c,'丙').rows[0].b,'—');
-  compare.clearComparison();
-  assert.equal(compare.compareWithFirst(b,'乙'),null);
+  assert.equal(compare.compareFoods(first,compare.snapshot(c,'丙')).rows[3].b,'未标注');
+  assert.equal(result.rows[3].widthA,100);
+  assert.equal(result.rows[3].widthB,0);
+  assert.equal(result.facts[0].difference,'A 比 B 多 10克');
+  assert.equal(result.ingredients[1].chips[0].alert,true);
 });
 
-test('结果页对比可连续换款，结束和回首页清除第一款',()=>{
-  let url;
-  const app=runtime({redirectTo(opts){url=opts.url;},setNavigationBarTitle(){}});
+test('从结果发起，替换、取消、交换和查看两侧详情后还原原单品',async()=>{
+  let url,backs=0;
+  const wx={stack:[],navigateTo(o){url=o.url;},navigateBack(){backs++;},setNavigationBarTitle(){}};
+  const app=runtime(wx);
   const local=app.load('miniprogram/utils/local-analysis.ts');
-  app.load('miniprogram/pages/result/result.ts');
-  const run=(name)=>{
+  const make=name=>{
     const p=local.analyzeTextSafe('配料：水、'+name).analysis;
-    p.product={productName:name};
+    p.product={productName:name,brand:'样例',netWeight:'100克'};
     local.setCurrentAnalysis(p);
-    const page=instance(app.page());
-    page.onShow();
-    return page;
+    return p;
   };
-  run('白砂糖').compareNext();
-  assert.equal(url,'/pages/camera/camera');
-  run('牛奶').compareNext();
-  const third=run('花生');
-  assert.equal(third.data.comparison.titleA,'白砂糖');
-  assert.equal(third.data.comparison.titleB,'花生');
-  third.endComparison();
-  assert.equal(third.data.comparison,null);
-  third.compareNext();
+  const origin=make('白砂糖');
+  app.load('miniprogram/pages/result/result.ts');
+  const result=instance(app.page());
+  result.onShow();
+  result.compareNext();
+  assert.match(url,/compare\/compare\?from=result/);
+  app.load('miniprogram/pages/compare/compare.ts');
+  const page=instance(app.page());
+  page.route='pages/compare/compare';
+  wx.stack=[page,{}];
+  page.onLoad({from:'result'});
+  page.onShow();
+  assert.equal(page.data.cards[0].name,'白砂糖');
+  assert.equal(page.data.cards[1],null);
+  const add=async(index,name)=>{
+    await page.pick(index,false);
+    assert.match(url,/camera\/camera\?pair=[BR]/);
+    make(name);
+    app.load('miniprogram/pages/analyzing/analyzing.ts');
+    const analyzing=instance(app.page());
+    analyzing.onLoad({pair:url.split('pair=')[1]});
+    analyzing.openResult();
+    page.onShow();
+  };
+  page.onReady();
+  assert.match(url,/pair=B/);
+  await add(1,'花生');
+  assert.equal(backs,1);
+  assert.equal(page.data.cards[1].name,'花生');
+  await page.pick(0,false);
+  page.onShow();
+  assert.equal(page.data.cards[0].name,'白砂糖');
+  await add(0,'牛奶');
+  page.swap();
+  assert.deepEqual(Array.from(page.data.cards,c=>c.name),['花生','牛奶']);
+  for(const index of [0,1]){
+    page.showProduct({currentTarget:{dataset:{index}}});
+    assert.match(url,/result\/result\?compare=1/);
+    const selected=local.getValidCurrentAnalysis();
+    assert.equal(selected.product.productName,page.data.cards[index].name);
+    local.setCurrentAnalysis({...selected,product:{...selected.product,netWeight:'125克'}});
+    page.onShow();
+    assert.match(page.data.cards[index].meta,/125克/);
+  }
+  page.ingredient({currentTarget:{dataset:{side:0,name:'花生'}}});
+  assert.match(url,/detail\/detail\?nodeId=/);
+  page.onShow();
+  page.toggle();
+  assert.equal(page.data.expanded,true);
+  page.resetPair();
+  assert.equal(page.data.report,null);
+  page.onUnload();
+  assert.equal(local.getValidCurrentAnalysis(),origin);
+});
+
+test('比例条以同行较大值为满条，交换反转方向，计分缺项不同不计算分差',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const {snapshot,compareFoods}=app.load('miniprogram/utils/compare.ts');
+  const make=(sugar,score)=>{
+    const p=local.analyzeTextSafe('配料：水、白砂糖').analysis;
+    const label=normalLabel();
+    label.nutrition.rows.find(r=>r.name==='糖').cells[0]=sugar+'克';
+    p.nutrition=app.load('miniprogram/utils/ocr.ts').workflowTable(label,true);
+    const food=snapshot(local.buildResultView(p),'饮料');
+    return {...food,score,missing:''};
+  };
+  const a=make(5,'76'),b=make(10,'72');
+  const report=compareFoods(a,b);
+  assert.equal(report.scoreGap,4);
+  assert.equal(report.rows[3].widthA,50);
+  assert.equal(report.rows[3].widthB,100);
+  assert.equal(report.facts[0].difference,'B 比 A 多 5克');
+  assert.equal(compareFoods(b,a).facts[0].difference,'A 比 B 多 5克');
+  assert.equal(compareFoods(a,{...b,missing:'膳食纤维'}).showScore,false);
+});
+
+test('连续拍摄从首页启动，两次确认后直接显示对比，返回失败可重试且不重复拍摄',async()=>{
+  const urls=[],titles=[];
+  let backs=0;
+  const app=runtime({
+    navigateTo:o=>urls.push(o.url),redirectTo:o=>urls.push(o.url),
+    navigateBack:o=>{if(++backs===1)o.fail();},
+    setNavigationBarTitle:o=>titles.push(o.title)
+  });
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  app.load('miniprogram/pages/compare/compare.ts');
+  const page=instance(app.page());
+  page.onLoad({});
+  page.onShow();
+  page.onReady();
+  app.load('miniprogram/pages/camera/camera.ts');
+  const cameraDefinition=app.page();
+  app.load('miniprogram/pages/analyzing/analyzing.ts');
+  const analyzingDefinition=app.page();
+  for(const name of ['牛奶','花生']){
+    const pair=urls.at(-1).split('pair=')[1];
+    const camera=instance(cameraDefinition);
+    camera.onLoad({pair});
+    camera.toggleSplit();
+    assert.equal(camera.data.split,false);
+    camera.setData({preview:{path:name+'.jpg'},quality:{level:'good'}});
+    await camera.onConfirmPhoto();
+    assert.equal(urls.at(-1),'/pages/analyzing/analyzing?pair='+pair);
+    const analysis=local.analyzeTextSafe('配料：水、'+name).analysis;
+    analysis.product={productName:name};
+    local.setCurrentAnalysis(analysis);
+    const analyzing=instance(analyzingDefinition);
+    analyzing.onLoad({pair});
+    analyzing.openResult();
+    if(name==='花生'){
+      assert.equal(analyzing.data.ready,true);
+      analyzing.onRetry();
+    }
+  }
+  page.onShow();
+  assert.deepEqual(titles,['1/2 · 拍摄第一款食品','2/2 · 拍摄第二款食品']);
+  assert.equal(urls.length,4);
+  assert.equal(backs,2);
+  assert.deepEqual(Array.from(page.data.cards,c=>c.name),['牛奶','花生']);
+  assert.ok(page.data.report);
+  page.onUnload();
+});
+
+test('取消第二款保留第一款，重新进入后重拍和手动输入仍绑定 B',()=>{
+  let url;
+  const app=runtime({navigateTo:o=>url=o.url,redirectTo:o=>url=o.url});
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  app.load('miniprogram/pages/compare/compare.ts');
+  const page=instance(app.page());
+  page.onLoad({});
+  page.onShow();
+  page.onReady();
+  const pair=url.split('pair=')[1];
+  local.setCurrentAnalysis(local.analyzeTextSafe('配料：花生').analysis);
+  app.load('miniprogram/pages/analyzing/analyzing.ts');
+  const a=instance(app.page());
+  a.onLoad({pair});
+  a.openResult();
+  assert.match(url,/pair=B/);
+  page.onShow();
+  assert.ok(page.data.cards[0]);
+  assert.equal(page.data.cards[1],null);
+  page.startPair();
+  const b=instance(app.page());
+  const id=url.split('pair=')[1];
+  b.onLoad({pair:id});
+  b.onRetake();
+  assert.equal(url,'/pages/camera/camera?pair='+id);
+  b.onManual();
+  assert.equal(url,'/pages/verify/verify?pair='+id);
+  page.onUnload();
+});
+
+test('首页独立对比入口可从相册添加，取消后保持空位',async()=>{
+  let url;
+  const app=runtime({navigateTo(o){url=o.url;}},{
+    '../../utils/image-source':{chooseImage:async()=>({path:'album.jpg'}),setPendingImage:i=>assert.equal(i.path,'album.jpg')}
+  });
   app.load('miniprogram/pages/index/index.ts');
-  instance(app.page()).onShow();
-  third.onShow();
-  assert.equal(third.data.comparison,null);
+  instance(app.page()).onCompare();
+  assert.equal(url,'/pages/compare/compare');
+  app.load('miniprogram/pages/compare/compare.ts');
+  const page=instance(app.page());
+  page.onLoad({});
+  page.onShow();
+  await page.pick(1,true);
+  assert.match(url,/camera\/camera\?album=1&pair=B/);
+  page.onShow();
+  assert.equal(page.pending,-1);
+  assert.equal(page.data.cards[1],null);
 });
 
 // 执行真实页面和工具源码，微信 API 使用可控替身，不依赖开发者工具。
@@ -90,7 +248,7 @@ function runtime(wx = {}, overrides = {}) {
     const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
     }).outputText;
-    vm.runInNewContext(code, { module, exports: module.exports, require, wx,
+    vm.runInNewContext(code, { module, exports: module.exports, require, wx, getCurrentPages:()=>wx.stack||[],
       Page: (definition) => { page = definition; }, console, setTimeout, clearTimeout }, { filename: file });
     return module.exports;
   }
@@ -184,14 +342,14 @@ test('缺少品名时按表头自动识别，份量、评分和对比共用同�
   const a=make('每100克');
   assert.equal(a.foodContext.form,'solid');
   assert.equal(a.score.basis,'每100克');
-  compare.beginComparison(a,'甲');
+  const first=compare.snapshot(a,'甲');
   const b=make('每份（100克）');
   assert.equal(b.score.value,a.score.value);
-  assert.equal(compare.compareWithFirst(b,'乙').showScore,true);
+  assert.equal(compare.compareFoods(first,compare.snapshot(b,'乙')).showScore,true);
   const drink=make('每100毫升');
   assert.equal(drink.foodContext.form,'liquid');
   assert.equal(drink.score.basis,'每100毫升');
-  assert.equal(compare.compareWithFirst(drink,'丙').showScore,false);
+  assert.equal(compare.compareFoods(first,compare.snapshot(drink,'丙')).showScore,false);
 });
 
 test('品类冲突时仅保留相同分档，阻止同单位跨形态评分对比',()=>{
@@ -204,7 +362,7 @@ test('品类冲突时仅保留相同分档，阻止同单位跨形态评分对�
   payload.nutrition=app.load('miniprogram/utils/ocr.ts').workflowTable(label,true);
   const a=local.buildResultView(payload);
   assert.equal(a.score.ready,true);
-  compare.beginComparison(a,'饮料');
+  const first=compare.snapshot(a,'饮料');
   payload.product={category:'果冻'};
   const b=local.buildResultView(payload);
   assert.equal(b.foodContext.conflict,true);
@@ -212,7 +370,7 @@ test('品类冲突时仅保留相同分档，阻止同单位跨形态评分对�
   const grade=name=>b.nutritionDisplayRows.find(r=>r.name===name).label;
   assert.equal(grade('糖'),'基准不明');
   assert.equal(grade('钠'),'低');
-  const comparison=compare.compareWithFirst(b,'果冻');
+  const comparison=compare.compareFoods(first,compare.snapshot(b,'果冻'));
   assert.equal(comparison.same,false);
   assert.equal(comparison.showScore,false);
 });
@@ -234,6 +392,47 @@ function scoreTable(){
   const engine=createRequire(import.meta.url)('../shared/engine/index.js');
   return engine.assessNutrition(runtime().load('miniprogram/utils/ocr.ts').workflowTable(label,true),{foodForm:'liquid',inputMode:'model'});
 }
+
+test('单品评分缺关键项时按可用读数展示参考分，不带入对比分差',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const p=local.analyzeTextSafe('配料：水、白砂糖').analysis;
+  p.nutrition=scoreTable();
+  p.nutrition.rows=p.nutrition.rows.filter(r=>r.name==='糖');
+  const view=local.buildResultView(p);
+  assert.equal(view.score.value,'76');
+  assert.equal(view.score.ready,false);
+  assert.match(view.score.reason,/参考分.*1 项/);
+  assert.equal(app.load('miniprogram/utils/compare.ts').snapshot(view,'甲').score,'');
+});
+
+test('未核实但可读的数值进入参考分，冲突与缺失不会产生默认分',()=>{
+  const {foodScore}=runtime().load('miniprogram/utils/food-score.ts');
+  const table=scoreTable();
+  table.rows=table.rows.filter(r=>r.name==='糖');
+  table.rows[0].needsReview=true;
+  const result=foodScore(table);
+  assert.equal(result.value,'76');
+  assert.match(result.reason,/待核对/);
+  assert.match(result.parts[1].amount,/待核对/);
+  table.rows[0].checkReason='糖超过碳水化合物';
+  assert.equal(foodScore(table).value,'');
+  assert.equal(foodScore({...table,found:false,rows:[]}).value,'');
+});
+
+test('单品页固定展示评分区，对比和补拍仅出现在底部操作区',()=>{
+  const page=fs.readFileSync(path.join(root,'miniprogram/pages/result/result.wxml'),'utf8');
+  assert.match(page,/<view class="card section-card product">/);
+  assert.match(page,/<view class="score-badge"/);
+  assert.match(page,/view.score.reason/);
+  const footer=page.indexOf('class="result-tools"');
+  assert.ok(footer>page.indexOf('配料说明'));
+  for(const action of ['compareNext','onRetakeNutrition']){
+    const marker='bindtap="'+action+'"';
+    assert.equal(page.split(marker).length,2);
+    assert.ok(page.indexOf(marker)>footer);
+  }
+});
 
 test('完整营养表按六项算分并可追溯，缺失值不当作零',()=>{
   const {foodScore}=runtime().load('miniprogram/utils/food-score.ts');
@@ -616,7 +815,8 @@ test('宽包装识别后自动精读一次，使用局部七行结果，配料�
   const result=await rt.app.load('miniprogram/utils/photo-analysis.ts').analyzePhoto({path:'original.jpg',size:100,source:'album'});
   assert.equal(result.ok,true);
   assert.equal(rt.calls(),2);
-  assert.match(rt.text(),/植物油/);
+  assert.equal(rt.text(),undefined);
+  assert.match(rt.app.load('miniprogram/utils/local-analysis.ts').getCurrentAnalysis().text,/植物油/);
   const payload=rt.app.load('miniprogram/utils/local-analysis.ts').getCurrentAnalysis();
   assert.equal(payload.nutrition.rows.length,7);
   assert.equal(payload.nutrition.rows[1].value,2);
@@ -903,7 +1103,7 @@ test('千问杂项不触发回退，核对提示仍指向原始行',async()=>{
   const next=await scan();
   assert.match(next.aiTrace.retakeHint,/钠/);
   assert.equal(next.aiLabel.nutrition.rows.length,5);
-  assert.ok(!calls.some(c=>c.name==='recognizeLabel'));
+  assert.ok(calls.some(c=>c.name==='recognizeLabel'));
 });
 
 test('结果页只展示营养项，保留少见营养素和带单位的名称，杂项不参与评分',()=>{
@@ -961,7 +1161,7 @@ test('品牌和净含量不确定不丢弃千问营养表',async()=>{
   assert.equal(out.aiLabel.netWeight,'');
   assert.equal(out.aiLabel.nutrition.rows.length,6);
   assert.equal(out.modelChecked,true);
-  assert.ok(!calls.some(c=>c.name==='recognizeLabel'));
+  assert.ok(calls.some(c=>c.name==='recognizeLabel'));
 });
 
 test('校正糖后同步更新表格、分级、评分和摘要，恢复原始值且不改原始图片记录',()=>{
@@ -981,7 +1181,7 @@ test('校正糖后同步更新表格、分级、评分和摘要，恢复原始�
   page.saveReading();
   assert.match(page.data.editor.error,/碳水/);
   assert.equal(local.getCurrentAnalysis(),payload);
-  type('2克');
+  type('2');
   page.saveReading();
   assert.equal(page.data.view.nutritionDisplayRows[4].label,'低');
   assert.equal(page.data.view.nutritionDisplayRows[4].cells[0].text,'2克');
@@ -1007,9 +1207,9 @@ test('维生素C小数点误读只拦截异常行，修正后重新判断，拒�
   const view=()=>local.buildResultView(payload,{foodForm:'liquid'}).nutritionDisplayRows;
   assert.match(view()[6].explanation,/小数点/);
   assert.equal(view()[5].label,'低');
-  for(const s of ['75毫克','-1毫克','7.5千焦','7.5','1e5毫克'])assert.throws(()=>editReading(table,6,s,'8'));
+  for(const s of ['','-1毫克','7.5千焦','1e5毫克'])assert.throws(()=>editReading(table,6,s,'8'));
   assert.throws(()=>editReading(table,6,'7.5毫克','-1'));
-  payload.nutrition=editReading(table,6,'7.5毫克','8%');
+  payload.nutrition=editReading(table,6,'7.5','8%');
   assert.equal(view()[6].label,'中');
   assert.equal(view()[6].cells[1].text,'8%');
 });
@@ -1021,6 +1221,7 @@ test('重复原图仅复用校验成功的千问结果，异常图片重试且�
   let digest='a'.repeat(64);
   wx.getFileSystemManager=()=>({getFileInfo:o=>o.success({digest})});
   wx.cloud.callFunction=async e=>{
+    if(e.name==='recognizeLabel')return {result:{ok:true,text:'配料：水、白砂糖',lines:[]}};
     if(e.name!=='recognizeFoodByAI')return call(e);
     runs++;
     const label=normalLabel();
@@ -1302,7 +1503,7 @@ function normalLabel(){
       ['碳水化合物','10.2克','3%'],['糖','10.2克',''],['钠','24毫克','1%']
     ].map(([name,...cells])=>({name,cells}))}};
 }
-test('千问提交轮询和校验记录脱敏耗时，正常标签零 OCR 且可判断',async()=>{
+test('千问提交轮询和校验记录脱敏耗时，正常标签并行 OCR 且可判断',async()=>{
   const {ocr,wx,calls}=ocrRuntime();
   const call=wx.cloud.callFunction;
   const label=normalLabel();
@@ -1321,14 +1522,14 @@ test('千问提交轮询和校验记录脱敏耗时，正常标签零 OCR 且可
   assert.equal(polls,1);
   assert.equal(out.aiTrace.submit.ok,true);
   assert.equal(out.aiTrace.polls,1);
-  assert.equal(out.timings.textMs,0);
+  assert.ok(out.timings.textMs>=0);
   assert.equal(out.aiTrace.validation,'OK');
   assert.equal(out.aiTrace.fallbackReason,'');
   assert.ok(out.aiTrace.totalMs>=0);
   assert.ok(out.timings.aiMs>=0);
   assert.equal(out.timings.uploadBytes,10);
-  assert.equal(calls.filter(c=>['recognizeLabel','recognizeNutritionTable'].includes(c.name)).length,0);
-  assert.equal(out.evidence,undefined);
+  assert.equal(calls.filter(c=>['recognizeLabel','recognizeNutritionTable'].includes(c.name)).length,1);
+  assert.equal(out.evidence.text,'配料：小麦粉');
   const app=runtime();
   const local=app.load('miniprogram/utils/local-analysis.ts');
   const payload=local.analyzeTextSafe('配料：水、白砂糖').analysis;
@@ -1342,7 +1543,7 @@ test('千问提交轮询和校验记录脱敏耗时，正常标签零 OCR 且可
   for(const secret of ['uploadId','fileID','cloud://','tempFileURL'])assert.equal(serialized.includes(secret),false);
 });
 
-test('正常拍照全流程不裁剪、不再次上传、无需调用任何 OCR',async()=>{
+test('正常拍照全流程不裁剪、不再次上传、仅一次文字 OCR',async()=>{
   const {ocr,wx,calls}=ocrRuntime();
   const call=wx.cloud.callFunction;
   wx.cloud.callFunction=async e=>e.name==='recognizeFoodByAI'?{result:{ok:true,label:normalLabel()}}:call(e);
@@ -1352,10 +1553,10 @@ test('正常拍照全流程不裁剪、不再次上传、无需调用任何 OCR'
   const result=await app.load('miniprogram/utils/photo-analysis.ts').analyzePhoto({path:'label.jpg',size:10,source:'camera'});
   assert.equal(result.ok,true);
   assert.equal(crops,0);
-  assert.deepEqual(calls.map(c=>c.name),['createImageUpload','finishImageUpload','finishImageUpload']);
+  assert.deepEqual(calls.map(c=>c.name),['createImageUpload','finishImageUpload','recognizeLabel','finishImageUpload']);
 });
 
-test('异常数据先完成千问再调用一次辅助 OCR，核验失败不对异常值试算',async()=>{
+test('异常数据复用并行 OCR，核验失败不对异常值试算',async()=>{
   for(const [code,change] of [
     ['CHECK_NRV',l=>l.nutrition.rows[5].cells[0]='240毫克'],
     ['CHECK_UNIT',l=>l.nutrition.rows[5].cells[0]='24克'],
@@ -1369,7 +1570,7 @@ test('异常数据先完成千问再调用一次辅助 OCR，核验失败不对�
     change(label);
     wx.cloud.callFunction=async e=>{
       if(e.name!=='recognizeFoodByAI')return call(e);
-      assert.ok(!calls.some(c=>c.name==='recognizeLabel'));
+      assert.ok(calls.some(c=>c.name==='recognizeLabel'));
       return {result:{ok:true,label}};
     };
     const result=await ocr.requestLabelOcr({path:'one.jpg',size:10,source:'camera'},{useAI:true});
@@ -1410,7 +1611,7 @@ test('只有营养数据不确定时保留配料，删除模糊行并提示补�
   assert.match(out.aiTrace.retakeHint,/钠/);
   assert.ok(!out.aiLabel.nutrition.rows.some(r=>r.name==='钠'));
   assert.match(out.text,/白砂糖/);
-  assert.ok(!calls.some(c=>c.name==='recognizeLabel'));
+  assert.ok(calls.some(c=>c.name==='recognizeLabel'));
 });
 
 test('千问配料不确定时回退OCR并记录原因',async()=>{
@@ -1635,7 +1836,7 @@ test('百炼橙汁样本保留糖的空百分比及钠和维生素C，未确认�
   const out=await ocr.requestLabelOcr({path:'one.jpg',size:10,source:'camera'},{useAI:true});
   assert.ok(out.aiLabel);
   assert.equal(out.aiTrace.validation,'OK');
-  assert.equal(calls.filter(c=>c.name==='recognizeLabel').length,0);
+  assert.equal(calls.filter(c=>c.name==='recognizeLabel').length,1);
   const table=ocr.workflowTable(out.aiLabel);
   assert.equal(table.rows.length,8);
   assert.deepEqual(Array.from(table.rows.slice(5),r=>[r.value,r.nrv]),[[10.2,null],[24,1],[7.5,8]]);
@@ -1704,7 +1905,7 @@ test('乳酸和蛋白质不会误标，包装交叉接触声明单独保留',()=
   const app=runtime();
   const local=app.load('miniprogram/utils/local-analysis.ts');
   const {groupsFor}=app.load('miniprogram/utils/allergens.ts');
-  for(const name of ['乳酸钠','乳化剂','蛋白质','椰奶','可可脂','鱼腥草','鱿鱼','豌豆蛋白粉','麦芽糊精','花生四烯酸'])assert.equal(groupsFor(name),'',name);
+  for(const name of ['乳酸钠','乳化剂','蛋白质','椰奶','可可脂','鱼腥草','豌豆蛋白粉','麦芽糊精','花生四烯酸'])assert.equal(groupsFor(name),'',name);
   assert.equal(groupsFor('大豆蛋白粉'),'大豆');
   assert.equal(groupsFor('乳清蛋白粉'),'乳类');
   const payload=local.analyzeTextSafe('配料：水、白砂糖').analysis;
@@ -1724,4 +1925,291 @@ test('手动输入无商品名时不猜品牌，不把碳水当作糖',()=>{
   assert.equal(highlights.meta,'');
   assert.equal(highlights.facts.length,0);
   assert.match(highlights.notes[0].use,/钠/);
+});
+
+test('饮料粘连首行通过工作流校验，结果页分别显示能量和蛋白质分级',async()=>{
+  const {ocr,wx}=ocrRuntime();
+  const label=normalLabel();
+  label.nutrition.columns[0]='后须冷藏并尽快饮用。 每100毫升';
+  label.nutrition.rows.splice(0,2,{name:'蛋白质',cells:['173千焦 0克','2% 0%']});
+  const original=wx.cloud.callFunction;
+  wx.cloud.callFunction=async e=>e.name==='recognizeFoodByAI'?{result:e.data.action==='submit'?{ok:true,pending:true}:{ok:true,label}}:original(e);
+  const out=await ocr.requestLabelOcr({path:'one.jpg',size:10,source:'camera'},{useAI:true});
+  assert.equal(out.aiTrace.validation,'OK');
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const payload=local.analyzeTextSafe('配料：水、白砂糖').analysis;
+  payload.nutrition=ocr.workflowTable(out.aiLabel,true);
+  const view=local.buildResultView(payload);
+  assert.equal(view.nutritionColumns[0].label,'每100毫升');
+  assert.deepEqual(Array.from(view.nutritionDisplayRows.slice(0,2),r=>r.name),['能量','蛋白质']);
+  for(const row of view.nutritionDisplayRows.slice(0,2)) assert.match(row.label,/^(高|中|低)$/);
+  const routing=app.load('miniprogram/utils/nutrition-routing.ts');
+  assert.equal(routing.hasCoreGaps(payload.nutrition),false);
+  assert.equal(routing.hasCoreGaps({...payload.nutrition,rows:payload.nutrition.rows.filter(r=>r.name!=='脂肪')}),true);
+});
+
+test('手动修改只填含量，百分比可留空，包装标零也能保存',()=>{
+  const app=runtime();
+  const {editReading,checkReadings}=app.load('miniprogram/utils/nutrition-edit.ts');
+  const table=app.load('miniprogram/utils/ocr.ts').workflowTable(normalLabel(),true);
+  for(const percent of ['','0','3']){
+    const row=checkReadings(editReading(table,3,'10.2',percent)).rows[3];
+    assert.equal(row.displayValue,'10.2克');
+    assert.equal(row.nrv,percent===''?null:Number(percent));
+    assert.equal(row.needsReview,false);
+  }
+});
+
+test('具体果汁、果干与油种离线匹配，宽泛配料不强行指定来源',()=>{
+  const local=runtime().load('miniprogram/utils/local-analysis.ts');
+  const payload=local.analyzeTextSafe('配料：浓缩橙汁、苹果汁浓缩液、香蕉干、黄豆油、花生油、浓缩汁、卵磷脂').analysis;
+  const names=Array.from(payload.match.matches,m=>m.entry?.standardName);
+  assert.deepEqual(names,['浓缩橙汁','浓缩苹果汁','香蕉干','大豆油','花生油',undefined,undefined]);
+});
+test('别名继承过敏提示，酶、糖醇与香精不按相似字误报',()=>{
+  const {groupsFor}=runtime().load('miniprogram/utils/allergens.ts');
+  for(const [n,g] of Object.entries({'澄粉':'含麸质谷物','面包粉':'含麸质谷物','黄豆油':'大豆','花生油':'花生','WPI':'乳类','起司':'乳类','酪朊酸钠':'乳类','鱿鱼':'软体动物','鲍鱼果':'坚果','白芝麻仁':'芝麻','Pecans':'坚果','Egg':'蛋类','Soy lecithin':'大豆'}))assert.equal(groupsFor(n),g,n);
+  for(const n of ['乳糖酶','乳糖醇','卵磷脂','花生四烯酸','蛋白酶','无麸质','虾青素','芝麻味香精'])assert.equal(groupsFor(n),'',n);
+});
+test('本地纠错保留原文，候选过敏提示标为不确定，确认后不再弹出',()=>{
+  const local=runtime().load('miniprogram/utils/local-analysis.ts');
+  const payload=local.analyzeTextSafe('配料：白砂塘、柠檬酸纳、花生汕、浓缩橙计').analysis;
+  const view=local.buildResultView(payload);
+  assert.deepEqual(Array.from(view.ingredientChecks,c=>c.alternative),['白砂糖','柠檬酸钠','花生油','浓缩橙汁']);
+  assert.equal(view.allergens.hits.length,1);
+  assert.equal(view.allergens.hits[0].uncertain,true);
+  assert.match(payload.text,/花生汕/);
+  payload.confirmedIngredients=['花生汕'];
+  assert.equal(local.buildResultView(payload).ingredientChecks.length,3);
+});
+test('独立识别单字差异只提示唯一候选，已知别名不重复纠错',()=>{
+  const local=runtime().load('miniprogram/utils/local-analysis.ts');
+  const payload=local.analyzeTextSafe('配料：浓缩苹杲汁、花生仁').analysis;
+  payload.recognitionSteps=[{stage:'千问工作流',evidenceText:'配料：浓缩苹果汁、花生'}];
+  assert.deepEqual(Array.from(local.buildResultView(payload).ingredientChecks,c=>c.alternative),['浓缩苹果汁']);
+});
+
+test('别名与标准名的过敏提示一致，生产线提示不混入实际配料',()=>{
+  const app=runtime();
+  const {groupsFor}=app.load('miniprogram/utils/allergens.ts');
+  for(const item of app.load('miniprogram/data/library.js').ingredients){
+    for(const alias of item.aliases) assert.equal(groupsFor(alias),groupsFor(item.standardName),alias);
+  }
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const view=local.buildResultView(local.analyzeTextSafe('配料：澄 粉、白芝麻。可能含花生、核桃').analysis);
+  assert.deepEqual(Array.from(view.allergens.hits,h=>h.groups),['含麸质谷物','芝麻']);
+  assert.match(view.allergens.statement,/可能含花生、核桃/);
+});
+
+test('普通乳粉不推断为全脂，葡萄与西柚英文名不串项',()=>{
+  const local=runtime().load('miniprogram/utils/local-analysis.ts');
+  const p=local.analyzeTextSafe('配料：奶粉、全脂牛奶粉、grape powder、grapefruit powder、抹茶粉、濃縮橙汁').analysis;
+  assert.deepEqual(Array.from(p.match.matches,m=>m.entry?.standardName),['乳粉','全脂乳粉','葡萄粉','西柚粉','抹茶','浓缩橙汁']);
+});
+test('水产来源与调味名称分别识别，植物粉与乳粉不串项',()=>{
+  const {groupsFor}=runtime().load('miniprogram/utils/allergens.ts');
+  for(const [name,group] of Object.entries({'蒸鱼豉油':'','蟹味菇':'','salmon':'鱼类','lobster':'甲壳类','蚝油':'软体动物','干贝':'软体动物','豆奶粉':'大豆','奶粉':'乳类','sodium caseinate':'乳类','荞麦粉':'','燕麥片':'含麸质谷物'}))assert.equal(groupsFor(name),group,name);
+});
+
+test('模型解释优先，本地补用途，评分与分级不受解释文字影响',async()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const p=local.analyzeTextSafe('配料：水、白砂糖、未收录样品甲').analysis;
+  p.nutrition=scoreTable();
+  const before=local.buildResultView(p);
+  p.aiIngredients=[{name:'水',explanationDraft:'这款饮料的液体基底。'},
+    {name:'白砂糖',explanationDraft:'具有治疗作用。'},
+    {name:'未收录样品甲',explanationDraft:'一种测试配料。'}];
+  assert.equal(local.missingExplanations(p).length,0);
+  const view=local.buildResultView(p);
+  assert.equal(view.items[0].summary,'这款饮料的液体基底');
+  assert.equal(view.items[0].uses,before.items[0].uses);
+  assert.equal(view.items[1].summary,before.items[1].summary);
+  assert.deepEqual(view.score,before.score);
+  assert.deepEqual(view.nutritionDisplayRows,before.nutritionDisplayRows);
+  local.setCurrentAnalysis(p);
+  app.load('miniprogram/pages/detail/detail.ts');
+  const page=instance(app.page());
+  page.onLoad({nodeId:view.items[0].nodeId});
+  await page.refresh();
+  assert.equal(page.data.aiNote,p.aiIngredients[0].explanationDraft);
+  assert.ok(page.data.view.sources.length);
+});
+test('只查缺失名称，保留原任务、模型解读和本地命中，云库错误不阻断',async()=>{
+  const calls=[];
+  let fail=false;
+  const app=runtime({}, {'../config/env':{IS_LOCAL_MODE:false},'./cloud-analysis':{
+    async requestCloudAnalysis(text,id,timeout){
+      calls.push([text,timeout]);
+      if(fail)throw Error('offline');
+      const copy=local.analyzeTextSafe(text).analysis;
+      const m=copy.match.matches[0];
+      m.status='matched';m.method='standard-name';
+      m.entry={...p.match.matches[0].entry,standardName:m.name,plainExplanation:'云端补充说明。'};
+      return {ok:true,analysis:copy};
+    }
+  }});
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const {supplementIngredients}=app.load('miniprogram/utils/hybrid-analysis.ts');
+  const p=local.analyzeTextSafe('配料：水、未收录样品甲、未收录样品乙').analysis;
+  p.aiIngredients=[{name:'未收录样品甲',explanationDraft:'已有模型说明。'}];
+  const out=await supplementIngredients(p);
+  assert.deepEqual(calls,[['未收录样品乙',2500]]);
+  assert.equal(out.taskId,p.taskId);
+  assert.equal(out.match.matches[0],p.match.matches[0]);
+  assert.equal(out.match.matches[2].entry.plainExplanation,'云端补充说明。');
+  assert.equal(out.match.summary.matchedCount,2);
+  assert.equal(local.buildResultView(out).aiDrafts[0].name,'未收录样品甲');
+  assert.equal(await supplementIngredients(out),out);
+  assert.equal(calls.length,1);
+  fail=true;
+  assert.equal(await supplementIngredients(p),p);
+  assert.equal(calls.length,2);
+});
+
+test('拍照主流程遇到数据库故障仍保留模型解释、营养表和本地解析',async()=>{
+  const calls=[];
+  const label=normalLabel();
+  label.ingredients[0].explanationDraft='饮料的液体基底。';
+  const app=runtime({},{
+    '../config/env':{IS_LOCAL_MODE:false},
+    './ocr':{async requestLabelOcr(image,options){
+      assert.equal(options.useAI,true);
+      return {ok:true,aiLabel:label,modelChecked:true,text:'配料：水、白砂糖、未收录样品乙',lines:[]};
+    },workflowTable:()=>scoreTable()},
+    './cloud-analysis':{async requestCloudAnalysis(text){calls.push(text);throw Error('offline');}}
+  });
+  const photo=app.load('miniprogram/utils/photo-analysis.ts');
+  const result=await photo.analyzePhoto({path:'test.jpg',size:100,source:'camera'});
+  assert.equal(result.ok,true);
+  assert.deepEqual(calls,['未收录样品乙']);
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const payload=local.getCurrentAnalysis();
+  assert.match(payload.taskId,/^local-/);
+  const view=local.buildResultView(payload);
+  assert.equal(view.items[0].summary,'饮料的液体基底');
+  assert.equal(view.items[1].name,'白砂糖');
+  assert.ok(view.nutrition.rows.length);
+});
+
+function cakeLabel(){
+  const label=normalLabel();
+  label.nutrition={columns:['每10','克(g) 2196千焦(kJ)','NRV%'],rows:[
+    ['蛋白质','','6.7克 (g)',''],['脂肪','','26.4克(g)',''],['—饱和脂肪','','8.4克','42%'],
+    ['碳水化合物','','65.0克 (g)','22%'],['—糖','','33.9克(g',''],['钠','257毫克（mg）','','13%']
+  ].map(([name,...cells])=>({name,cells}))};
+  return label;
+}
+test('蛋糕侧拍碎列表头恢复七行，缺失的百分比留空，分级和评分可用',()=>{
+  const app=runtime();
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const p=local.analyzeTextSafe('配料：小麦粉、白砂糖、鲜鸡蛋、奶粉').analysis;
+  p.nutrition=app.load('miniprogram/utils/ocr.ts').workflowTable(cakeLabel(),true);
+  const view=local.buildResultView(p);
+  assert.equal(view.nutrition.basis,'每100克');
+  assert.equal(view.nutritionColumns.length,2);
+  assert.deepEqual(Array.from(view.nutrition.rows,r=>[r.name,r.value,r.nrv]),[
+    ['能量',2196,null],['蛋白质',6.7,null],['脂肪',26.4,null],['饱和脂肪',8.4,42],
+    ['碳水化合物',65,22],['糖',33.9,null],['钠',257,13]
+  ]);
+  for(const row of view.nutritionDisplayRows)assert.match(row.label,/^(高|中|低)$/,row.name);
+  assert.equal(view.score.value,'42');
+});
+test('真实每10克、双含量列和冲突单位不强制修正',()=>{
+  const app=runtime();
+  const {workflowTable}=app.load('miniprogram/utils/ocr.ts');
+  const label=normalLabel();
+  label.nutrition.columns[0]='每10克(g)';
+  label.nutrition.rows[1].cells[0]='1毫克(g)';
+  assert.equal(workflowTable(label,true).basis,'每10克');
+  assert.equal(workflowTable(label,true).rows[1].value,null);
+  const other=cakeLabel();
+  other.nutrition.rows[1].cells[0]='2.64克';
+  assert.notEqual(workflowTable(other,true).basis,'每100克');
+});
+
+test('蛋糕模拟工作流从上传到结果页保留侧拍修复后的读数',async()=>{
+  const {wx}=ocrRuntime();
+  const call=wx.cloud.callFunction;
+  wx.cloud.callFunction=async e=>e.name==='recognizeFoodByAI'
+    ?{result:e.data.action==='submit'?{ok:true,pending:true}:{ok:true,label:cakeLabel()}}:call(e);
+  const app=runtime(wx,{'./image-source':{prepareImageForOcr:async image=>image}});
+  const result=await app.load('miniprogram/utils/photo-analysis.ts').analyzePhoto({path:'cake.jpg',size:100,source:'camera'});
+  assert.equal(result.ok,true);
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const view=local.buildResultView(local.getCurrentAnalysis());
+  assert.equal(view.nutrition.basis,'每100克');
+  assert.equal(view.score.value,'42');
+  assert.equal(view.nutritionDisplayRows.length,7);
+  for(const row of view.nutritionDisplayRows)assert.match(row.label,/^(高|中|低)$/,row.name);
+});
+
+test('蛋糕包装声明与配料在顿号处换行，补回乳类和分行的碳酸氢钠',async()=>{
+  const {wx}=ocrRuntime();
+  const call=wx.cloud.callFunction;
+  const label=normalLabel();
+  label.ingredientsRaw='小麦粉、白砂糖、鲜鸡蛋、食用植物油、';
+  label.ingredients=['小麦粉','白砂糖','鲜鸡蛋','食用植物油'].map(name=>({name,parent:'',explanationDraft:''}));
+  label.allergensRaw='致敏物质提示:本品含有麸质的谷物及其制品、';
+  const text='配料：'+label.ingredientsRaw+'\n海藻糖、奶粉、食用盐、食品添加剂（碳酸氢\n钠）、食用香精。\n'+label.allergensRaw+'\n蛋类及其制品、乳及乳制品。\n产品标准号：GB';
+  wx.cloud.callFunction=async e=>{
+    if(e.name==='recognizeFoodByAI')return {result:e.data.action==='submit'?{ok:true,pending:true}:{ok:true,label}};
+    if(e.name==='recognizeLabel')return {result:{ok:true,text,lines:[]}};
+    return call(e);
+  };
+  const app=runtime(wx,{'./image-source':{prepareImageForOcr:async image=>image},'./cloud-analysis':{async requestCloudAnalysis(){return {ok:false};}}});
+  const local=app.load('miniprogram/utils/local-analysis.ts');
+  const result=await app.load('miniprogram/utils/photo-analysis.ts').analyzePhoto({path:'cake.jpg',size:100,source:'camera'});
+  assert.equal(result.ok,true);
+  const p=local.getCurrentAnalysis();
+  assert.match(p.text,/碳酸氢钠/);
+  const v=local.buildResultView(p);
+  assert.ok(v.allergens.hits.some(h=>h.name==='奶粉' && h.groups==='乳类'));
+  assert.match(v.allergens.statement,/蛋类及其制品、乳及乳制品/);
+  assert.doesNotMatch(v.allergens.statement,/产品标准/);
+});
+
+test('蛋糕首行无截断标点，补回中间和末尾配料并保留两路过敏声明',async()=>{
+  const app=runtime();
+  const {readIngredients}=app.load('miniprogram/utils/ingredient-recognition.ts');
+  const raw='配料：小麦粉、白砂糖、鲜鸡蛋、食用植物油、海藻糖、奶\n粉、食用盐、食品添加剂（碳酸氢\n钠）、食用香精。\n致敏物质提示：含乳及乳制品。';
+  const result=await readIngredients({}, {text:'配料：小麦粉、鲜鸡蛋、食用植物油',lines:[],
+    aiLabel:{ingredients:[],allergensRaw:'可能含花生'},evidence:{text:raw,lines:[]}});
+  assert.match(result.text,/白砂糖.*奶粉.*碳酸氢钠.*食用香精/);
+  assert.match(result.statement,/可能含花生.*乳制品/);
+  assert.doesNotMatch(result.text,/乳制品|花生/);
+  assert.equal(result.stable,false);
+});
+
+test('不将矛盾配方、营销文字或生产线声明拼入模型配料',async()=>{
+  const {readIngredients}=runtime().load('miniprogram/utils/ingredient-recognition.ts');
+  for(const raw of ['配料：水、奶粉、食盐。\n营养成分表','水、白砂糖、奶粉。\n净含量','配料：水、白砂糖\n同一生产线可能含花生。']){
+    const r=await readIngredients({}, {text:'配料：水、白砂糖',aiLabel:{ingredients:[]},evidence:{text:raw,lines:[]}});
+    assert.equal(r.text,'配料：水、白砂糖');
+    if(raw.includes('生产线')) assert.match(r.statement,/可能含花生/);
+  }
+});
+
+test('配料裁剪只复识一次，局部与整图吻合才采纳无结束标记的扩展',async()=>{
+  let retries=0;
+  const raw='配料：水、白砂糖、奶粉';
+  const app=runtime({},{
+    './nutrition-crop':{async renderCrop(image,ocr,r){assert.equal(r.x,0);assert.ok(r.height<400);return {path:'crop.jpg'};}},
+    './ocr':{async requestLabelOcr(image,options){retries++;assert.equal(image.path,'crop.jpg');assert.equal(options.evidenceOnly,true);return {ok:true,text:raw};}}
+  });
+  const {readIngredients}=app.load('miniprogram/utils/ingredient-recognition.ts');
+  const lines=[{text:raw,polygon:[{X:5,Y:50},{X:350,Y:50},{X:350,Y:80},{X:5,Y:80}]}];
+  const r=await readIngredients({}, {text:'配料：水、白砂糖',aiLabel:{ingredients:[]},imageWidth:500,imageHeight:700,evidence:{text:raw,lines}});
+  assert.equal(retries,1);
+  assert.equal(r.text,raw);
+});
+
+test('没有解释的名称只保留在配料原文，不展示空卡片或摘要',()=>{
+  const local=runtime().load('miniprogram/utils/local-analysis.ts');
+  const v=local.buildResultView(local.analyzeTextSafe('配料：陌生样本甲、奶粉、白砂糖').analysis);
+  assert.match(v.ingredientOriginal,/陌生样本甲/);
+  assert.doesNotMatch(v.highlights.summary,/陌生样本甲/);
+  assert.ok(v.items.length>=2 && v.items.every(i=>i.summary.trim() && i.name!=='陌生样本甲'));
+  assert.ok(v.aiDrafts.every(i=>i.brief.trim()));
 });

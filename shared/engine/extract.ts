@@ -130,15 +130,20 @@ function collectContent(rest: string): string {
   const kept: string[] = [];
 
   for (const line of lines) {
-    if (NOISE_LINE.test(line) || DATE_LINE.test(line)) break;
+    // “碳酸氢\n钠）”中的钠仍属配料，不能作为营养表起点。
+    const prev=kept[kept.length-1];
+    const continued=prev && /[(（][^()（）]*[^、,，;；\s]$/.test(prev) && /^[一-龥]{1,4}[）)]/.test(line);
+    if (!continued && (NOISE_LINE.test(line) || DATE_LINE.test(line))) break;
 
     const cut = earliestMarkerIndex(line);
     if (cut >= 0) {
       const head = line.slice(0, cut).trim();
-      if (head) kept.push(head);
+      if (head && continued) kept[kept.length-1]+=head;
+      else if (head) kept.push(head);
       break;
     }
-    kept.push(line);
+    if(continued) kept[kept.length-1]+=line;
+    else kept.push(line);
   }
 
   return joinItems(kept);

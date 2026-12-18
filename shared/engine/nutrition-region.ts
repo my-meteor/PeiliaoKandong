@@ -31,12 +31,14 @@ export function findNutritionRegion(lines:NutritionTextLine[], width:number, hei
     (labelQuantity(b.text)||/^[<>≤≥]?\s*\d{1,7}(?:\.\d+)?\s*%?$/.test(b.text)));
   if(!quantities.length&&!anchors.length)return null;
   const region=cluster.concat(included,anchors,quantities,title?[title]:[]);
+  // 聚类采用旋正坐标，裁剪必须回到原图坐标。
+  const points=region.flatMap(b=>b.polygon);
   const margin=Math.max(8,rowHeight*0.6);
-  const x=Math.max(0,Math.floor(Math.min(...region.map(b=>b.left))-margin));
-  const y=Math.max(0,Math.floor(Math.min(...region.map(b=>b.top))-margin));
+  const x=Math.max(0,Math.floor(Math.min(...points.map(p=>p.X))-margin));
+  const y=Math.max(0,Math.floor(Math.min(...points.map(p=>p.Y))-margin));
   const right=!quantities.length&&!anchors.some(b=>isNrvHeader(b.text)) ? width :
-    Math.min(width,Math.ceil(Math.max(...region.map(b=>b.right))+margin));
-  const end=Math.min(height,Math.ceil(Math.max(...region.map(b=>b.bottom))+rowHeight));
+    Math.min(width,Math.ceil(Math.max(...points.map(p=>p.X))+margin));
+  const end=Math.min(height,Math.ceil(Math.max(...points.map(p=>p.Y))+rowHeight));
   if(right<=x||end<=y||(right-x)*(end-y)>width*height*0.90)return null;
   return {x,y,width:right-x,height:end-y};
 }

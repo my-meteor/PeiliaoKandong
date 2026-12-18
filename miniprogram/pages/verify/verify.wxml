@@ -100,3 +100,5 @@
   </view>
 
 </view>
+
+<canvas type="2d" id="nutrition-crop-canvas" style="position:fixed;left:-9999px;top:0;width:1px;height:1px" />

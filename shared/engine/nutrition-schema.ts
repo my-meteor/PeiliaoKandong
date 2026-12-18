@@ -56,7 +56,13 @@ export function isNutritionLabel(text: string, allowUnknown = false): boolean {
 export interface LabelQuantity { value: number; unit: string; qualifier: string; text: string }
 export function labelQuantity(text: string): LabelQuantity | null {
   const input = normalizeNutritionText(text).replace(/(\d)\s+(?=\.\d)/g,'$1');
-  const hit = input.match(/^([<>≤≥≈~]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*(千焦|千卡|大卡|千克|毫克|微克|克|kcal|kj|kg|mg|mcg|[μµu]g|g|IU|国际单位)([\s·\-]*(?:RAE|RE|NE|DFE|[αa]?[\s\-]*TE))?$/i);
+  // 只消除相互一致的双语单位；括号缺右半边时也必须有完整英文单位。
+  const single=input.replace(/(\d)\s*(千焦|千卡|毫克|微克|克)\s*\(\s*(kJ|kcal|mg|[μµu]g|g)\s*\)?$/i,
+    (all,digit:string,cn:string,en:string)=>{
+      const units:Record<string,string>={kj:'千焦',kcal:'千卡',mg:'毫克',g:'克',ug:'微克'};
+      return units[en.toLowerCase().replace(/[μµ]/,'u')]===cn?digit+cn:all;
+    });
+  const hit = single.match(/^([<>≤≥≈~]?)\s*(\d+(?:\.\d+)?|\.\d+)\s*(千焦|千卡|大卡|千克|毫克|微克|克|kcal|kj|kg|mg|mcg|[μµu]g|g|IU|国际单位)([\s·\-]*(?:RAE|RE|NE|DFE|[αa]?[\s\-]*TE))?$/i);
   if (!hit || !Number.isFinite(Number(hit[2]))) return null;
   const unitKey = hit[3].toLowerCase();
   const unit = ({kj:'千焦',kcal:'千卡',g:'克',mg:'毫克',mcg:'微克',ug:'微克','μg':'微克','µg':'微克',kg:'千克'} as Record<string,string>)[unitKey] || hit[3];

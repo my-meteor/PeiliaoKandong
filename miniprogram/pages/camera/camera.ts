@@ -1,3 +1,4 @@
+import { captureRoute } from '../../utils/compare';
 import {
   ImagePickError,
   chooseImage,
@@ -13,6 +14,8 @@ Page({
   data: {
     authorized: false,
     barcode:'',
+    pair:'',
+    firstProduct:false,
     denied: false,
     taking: false,
     preview:null as PickedImage|null,
@@ -25,7 +28,10 @@ Page({
   },
 
   onLoad(query:Record<string,string|undefined>) {
-    this.setData({albumOnly:query.album==='1',barcode:query.barcode||''});
+    const pair=query.pair||'';
+    const firstProduct=pair.startsWith('A');
+    if(pair)wx.setNavigationBarTitle({title:pair.startsWith('R')?'更换第一款食品':firstProduct?'1/2 · 拍摄第一款食品':'2/2 · 拍摄第二款食品'});
+    this.setData({pair,firstProduct,albumOnly:query.album==='1',barcode:query.barcode||''});
   },
 
   onReady(){
@@ -65,7 +71,7 @@ Page({
   },
 
   toggleSplit(){
-    if(this.data.taking||this.data.preview)return;
+    if(this.data.pair||this.data.taking||this.data.preview)return;
     this.setData({split:!this.data.split,first:null,errorMessage:''});
   },
 
@@ -77,7 +83,7 @@ Page({
 
   async addSecond(){
     const {preview,quality,taking,first,albumOnly}=this.data;
-    if(taking||first||!preview||!quality||quality.level==='bad')return;
+    if(this.data.pair||taking||first||!preview||!quality||quality.level==='bad')return;
     const saved={image:preview,enhance:!!quality.enhance};
     if(albumOnly){
       // 在相册选取成功前保留当前预览，取消时仍可提交单张。
@@ -152,7 +158,7 @@ Page({
     const {quality,first,split}=this.data;
     if(!image || !quality || this.data.taking) return;
     if(quality.level==='bad'){
-      wx.redirectTo({url:'/pages/verify/verify'});
+      wx.redirectTo({url:captureRoute('/pages/verify/verify',this.data.pair)});
       return;
     }
     const shot={image,enhance:!!quality.enhance};
@@ -172,7 +178,7 @@ Page({
       }
     }
     setPendingImage(selected);
-    wx.redirectTo({url:barcodeRoute('/pages/analyzing/analyzing',this.data.barcode),fail:()=>this.setData({taking:false,errorMessage:'打开失败，请重试'})});
+    wx.redirectTo({url:captureRoute(barcodeRoute('/pages/analyzing/analyzing',this.data.barcode),this.data.pair),fail:()=>this.setData({taking:false,errorMessage:'打开失败，请重试'})});
   },
 
   onDiscardPhoto() {

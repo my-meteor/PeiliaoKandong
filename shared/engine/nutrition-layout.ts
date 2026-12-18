@@ -12,6 +12,46 @@ function minimumConfidence(cells: Array<{confidence?:number}>): number | undefin
   return values.length ? Math.min(...values) : undefined;
 }
 
+// 侧拍时表头可能拆成“每10 | 克(g) 2196千焦(kJ)”，下方含量散落在两列。
+// 只合并互斥的碎列；必须有两项独立读数支持漏零，不能改写正常每10克表。
+function repairSplitHeader(rows:GridCell[][]):GridCell[]|undefined {
+  const index=rows.findIndex(row=>row.some(c=>/^每\s*10(?:0)?$/.test(c.text)));
+  if(index<0) return;
+  const head=rows[index];
+  const start=head.find(c=>/^每\s*10(?:0)?$/.test(c.text))!;
+  const tail=head.find(c=>c.col===start.col+1);
+  const rate=head.find(c=>c.col>start.col+1 && isNrvHeader(c.text));
+  const unit=tail?.text.match(/^(0?)\s*克\s*(?:\(\s*g\s*\))?\s*(.*)$/i);
+  if(!tail || !rate || !unit || head.some(c=>c.col<start.col-1 || c.col>rate.col) || rate.col!==start.col+2) return;
+  const energy=labelQuantity(unit[2]);
+  if(unit[2] && energy?.unit!=='千焦') return;
+  const body=rows.slice(index+1);
+  const output:GridCell[]=[];
+  const add=(name:string,value:string,nrv:string,confidence?:number)=>{
+    const row=output.length/3;
+    [name,value,nrv].forEach((text,col)=>output.push({row,col,text,confidence}));
+  };
+  const confidence=minimumConfidence(head);
+  add('项目','每100克',rate.text,confidence);
+  if(energy) add('能量',energy.text,'',confidence);
+  const evidence=new Set<string>();
+  for(const row of body){
+    const name=cleanNutritionName(row.find(c=>c.col===start.col-1)?.text||'');
+    if(isStop(name))break;
+    if(!knownNutritionName(name) || (energy && /能量|热量/.test(name)))return;
+    const cells=row.filter(c=>c.col===start.col || c.col===tail.col)
+      .filter(c=>c.text && !/^(未识别|[-—])$/.test(c.text));
+    if(cells.length>1 || row.some(c=>c.col>rate.col)) return;
+    const q=labelQuantity(cells[0]?.text||'');
+    if(q?.unit==='克' && q.value>10 && q.value<=100 && !q.qualifier &&
+       /^(蛋白质|脂肪|碳水化合物)$/.test(name)) evidence.add(name);
+    if(q?.unit==='克' && q.value>100)return;
+    add(name,cells[0]?.text||'',row.find(c=>c.col===rate.col)?.text||'',minimumConfidence(row));
+  }
+  const digits=start.text.replace(/\D/g,'')+unit[1];
+  if(digits==='100' || (digits==='10' && energy && energy.value>400 && evidence.size>=2))return output;
+}
+
 /** 保留全部原始列，包括每份/每100克的多个含量列；不把它们拼成一个数。 */
 function parseGrid(grid: GridCell[], trustedRegion = false, transposed = false): NutritionTable {
   if (!grid.length) return empty();
@@ -23,6 +63,8 @@ function parseGrid(grid: GridCell[], trustedRegion = false, transposed = false):
     return parseGrid(grid.map(c=>({...c,row:c.col,col:c.row})),trustedRegion,true);
   }
   const rawText = rows.map(row=>row.map(c=>c.text).join(' ')).join('\n').slice(0,6000);
+  const repaired=repairSplitHeader(rows);
+  if(repaired) return {...parseGrid(repaired,true,true),rawText};
   let titled = trustedRegion || grid.some(c=>isTitle(c.text));
   const headerIndex = rows.findIndex(row=>row.some(c=>nutritionBasis(c.text) || isNrvHeader(c.text)));
   // 多层表头（每100克 / 含量 / 单位）按列组合，不能把次级表头当数据。
@@ -30,7 +72,7 @@ function parseGrid(grid: GridCell[], trustedRegion = false, transposed = false):
     (index>headerIndex && row.some(c=>isNutritionLabel(c.text,true)) &&
       row.some(c=>labelQuantity(c.text)||/^[<>≤≥≈~]?\s*(?:\d+(?:\.\d+)?|\.\d+)\s*%?$/.test(c.text))));
   const dataIndex = firstData >= 0 ? firstData : headerIndex+1;
-  const headerRows = headerIndex >= 0 ? rows.slice(0,dataIndex) : [];
+  const headerRows = headerIndex >= 0 ? rows.slice(headerIndex,dataIndex) : [];
   const headerCols = [...new Set(headerRows.flatMap(row=>row.map(c=>c.col)))];
   const headers = headerCols.map(col=>({col,row:0,text:[...new Set(headerRows.flatMap(row=>row
     .filter(c=>c.col===col&&!isTitle(c.text)).map(c=>c.text)).filter(Boolean))].join(' ')}));
@@ -47,7 +89,7 @@ function parseGrid(grid: GridCell[], trustedRegion = false, transposed = false):
   if (!cols.length) return empty();
   const labels = cols.map(col=>{
     const head = headers.find(c=>c.col===col)?.text;
-    if (head) return head;
+    if (head) return head.replace(/^.*[。；！]\s*(?=每\s*\d)/,'');
     const values=data.map(row=>row.find(c=>c.col===col)?.text||'').filter(Boolean);
     return values.length && values.every(s=>/^(?:[<>≤≥]?\s*\d+(?:\.\d+)?\s*%|[-—–])$/.test(s)) ? 'NRV%' : '含量（基准未识别）';
   });
@@ -58,6 +100,20 @@ function parseGrid(grid: GridCell[], trustedRegion = false, transposed = false):
   if(amountIndex<0) return empty();
   let nrvIndex = labels.findIndex((label,index)=>index>amountIndex && isNrvHeader(label));
   if(nrvIndex<0 && labels.filter(label=>!isNrvHeader(label)).length===1) nrvIndex=labels.findIndex(isNrvHeader);
+  // 窄表首两行可能粘连。只拆单位和两组 NRV 都能一一对应的情形。
+  if (data.length && cols.length===2 && amountIndex===0 && nrvIndex===1) {
+    const first=data[0];
+    const cell=(col:number)=>first.filter(c=>c.col===col).map(c=>c.text).join(' ').trim();
+    const amounts=cell(cols[0]).match(/^(\d+(?:\.\d+)?\s*(?:千焦|千卡|kJ|kcal))\s*(\d+(?:\.\d+)?\s*(?:克|g))$/i);
+    const rates=cell(cols[1]).match(/^(\d+(?:\.\d+)?\s*%)\s*(\d+(?:\.\d+)?\s*%)$/);
+    if (amounts && rates && /^(?:能量\s*)?蛋白质$/.test(cell(nameCol)) &&
+        !data.slice(1).some(row=>row.some(c=>c.col===nameCol && /能量|热量|蛋白质/.test(c.text)))) {
+      const split=(name:string,index:number)=>[name,amounts[index],rates[index]].map((text,i)=>({
+        text,col:[nameCol,...cols][i],row:first[0].row,confidence:minimumConfidence(first)
+      }));
+      data.splice(0,1,split('能量',1),split('蛋白质',2));
+    }
+  }
   const result: NutritionRow[]=[];
   let incomplete = !basis;
   for(const row of data) {
@@ -112,7 +168,7 @@ export function parseIndexedNutrition(cells: NutritionCell[]): NutritionTable {
   return {...parseGrid(grid),evidence:'cells'};
 }
 
-interface Positioned { text:string; confidence?:number; x:number; y:number; height:number; left:number; right:number; top:number; bottom:number }
+interface Positioned { polygon:NonNullable<NutritionTextLine["polygon"]>; text:string; confidence?:number; x:number; y:number; height:number; left:number; right:number; top:number; bottom:number }
 function median(values:number[]):number {const sorted=values.slice().sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)]||0;}
 
 /** 多边形边的中位方向用于消除轻度旋转；行聚类后再从数据推断列。 */
@@ -121,16 +177,20 @@ export function positionNutritionLines(lines: NutritionTextLine[]): Positioned[]
   const angles=valid.flatMap(l=>{
     const [a,b]=l.polygon!;
     const angle=Math.atan2(b.Y-a.Y,b.X-a.X);
-    return Math.abs(angle)<Math.PI/3?[angle]:[];
+    return Math.hypot(b.X-a.X,b.Y-a.Y)>0?[angle]:[];
   });
-  const angle=median(angles),cos=Math.cos(angle),sin=Math.sin(angle);
+  // 以文字框上边的方向为准，要求至少三个框共同支持侧转。
+  const side=angles.filter(a=>Math.abs(Math.abs(a)-Math.PI/2)<Math.PI/6);
+  const rotation=side.length>=3 && side.length>angles.length*0.7 &&
+    side.every(a=>Math.sign(a)===Math.sign(side[0]));
+  const angle=median(rotation?side:angles.filter(a=>Math.abs(a)<Math.PI/3)),cos=Math.cos(angle),sin=Math.sin(angle);
   return valid.map(l=>{
     const p=l.polygon!;
     const xs=p.map(p=>p.X*cos+p.Y*sin),ys=p.map(p=>-p.X*sin+p.Y*cos);
-    return {text:normalizeNutritionText(l.text),confidence:l.confidence,x:(Math.min(...xs)+Math.max(...xs))/2,
+    return {polygon:p,text:normalizeNutritionText(l.text),confidence:l.confidence,x:(Math.min(...xs)+Math.max(...xs))/2,
       y:(Math.min(...ys)+Math.max(...ys))/2,height:Math.max(1,Math.max(...ys)-Math.min(...ys)),
-      left:Math.min(...p.map(p=>p.X)),right:Math.max(...p.map(p=>p.X)),
-      top:Math.min(...p.map(p=>p.Y)),bottom:Math.max(...p.map(p=>p.Y))};
+      left:Math.min(...xs),right:Math.max(...xs),
+      top:Math.min(...ys),bottom:Math.max(...ys)};
   });
 }
 

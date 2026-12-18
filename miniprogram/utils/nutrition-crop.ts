@@ -8,7 +8,10 @@ export async function cropNutritionImage(image: PickedImage, ocr: OcrSuccess): P
   // 分别尝试两路坐标，避免把重复框混在一起。
   const region = findNutritionRegion(ocr.lines, ocr.imageWidth || 0, ocr.imageHeight || 0) ||
     findNutritionRegion((ocr.tables || []).flatMap(table=>table.cells), ocr.imageWidth || 0, ocr.imageHeight || 0);
-  if (!region) return null;
+  return region ? renderCrop(image,ocr,region) : null;
+}
+
+export async function renderCrop(image:PickedImage,ocr:OcrSuccess,region:{x:number;y:number;width:number;height:number}) {
   const original = await new Promise<WechatMiniprogram.GetImageInfoSuccessCallbackResult>((resolve, reject) =>
     wx.getImageInfo({ src: image.path, success: resolve, fail: reject }));
   const canvas = await new Promise<WechatMiniprogram.Canvas | null>((resolve) => {

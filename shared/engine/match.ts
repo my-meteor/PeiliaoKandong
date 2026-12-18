@@ -50,7 +50,8 @@ export function normalizeName(value: string): string {
     }
     result += ch;
   }
-  return result.toLowerCase();
+  // OCR 常把同一中文名称切成若干块。保留英文词界、换行和原文坐标。
+  return result.toLowerCase().replace(/([\u3400-\u9fff])[ \t]+(?=[\u3400-\u9fff])/g,'$1');
 }
 
 function uniqueById(hits: AliasHit[]): AliasHit[] {

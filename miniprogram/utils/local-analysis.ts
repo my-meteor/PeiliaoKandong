@@ -1,7 +1,7 @@
 import { nutrientTable } from './nutrient-filter';
 import { inferForm } from './food-form';
 import { checkReadings } from './nutrition-edit';
-import { assessNutrition, extractIngredientSection, NUTRITION_ASSESSMENT_SOURCE, nutritionNeedsReview, hashText, matchIngredients, parseIngredients, parseNutritionTable } from '../shared/engine/index';
+import { assessNutrition, extractIngredientSection, NUTRITION_ASSESSMENT_SOURCE, nutritionNeedsReview, hashText, normalizeName, matchIngredients, parseIngredients, parseNutritionTable } from '../shared/engine/index';
 import type { AssessedNutritionTable, NutritionAssessmentOptions, NutritionTable } from '../shared/engine/index';
 import type { NutritionRecognitionStep } from './photo-analysis';
 import type {
@@ -174,6 +174,12 @@ export function getDraftText(): string {
   return latestDraftText;
 }
 
+// 对比临时使用单品详情页，离开时同时还原原始分析与编辑草稿。
+export function preserveAnalysis(){
+  const saved=currentAnalysis, draft=latestDraftText;
+  return ()=>{currentAnalysis=saved;latestDraftText=draft;};
+}
+
 export function setCurrentAnalysis(payload: AnalysisPayload): void {
   currentAnalysis = payload;
   latestDraftText = payload.text;
@@ -332,6 +338,7 @@ export interface ResultItemView {
   indent: number;
   kind: 'category' | 'matched' | 'not-found' | 'ambiguous';
   productUse?: string;
+  aiNote?: string;
   allergen?:string;
   tag: string;
   summary: string;
@@ -366,6 +373,7 @@ export interface SourceSummaryView {
 
 export interface ResultView {
   foodContext:ReturnType<typeof inferForm>;
+  ingredientOriginal:string;
   ingredientNames:string[];
   retakeHint:string;
   score:ReturnType<typeof foodScore>;
@@ -418,27 +426,51 @@ function sourceText(sourceRefs: Array<{ sourceId: string }>): string {
 }
 
 // 只在明确的配料区内找单字差异，避免把品名、广告语或营养项目当成配料。
+// 只提供候选，保留原文直到用户确认。
+const corrections=new Map(Object.entries({
+  '白砂塘':'白砂糖','白沙糖':'白砂糖','果葡糖桨':'果葡糖浆','麦芽糖桨':'麦芽糖浆',
+  '葡萄糖桨':'葡萄糖浆','浓缩橙计':'浓缩橙汁','浓缩苹果计':'浓缩苹果汁',
+  '柠檬酸纳':'柠檬酸钠','苯甲酸纳':'苯甲酸钠','碳酸氢纳':'碳酸氢钠','谷氨酸纳':'谷氨酸钠',
+  '大豆磷酯':'大豆磷脂','大豆卵磷酯':'大豆卵磷脂','乳清蛋白份':'乳清蛋白粉',
+  '小麦份':'小麦粉','花生由':'花生油','花生汕':'花生油','大豆汕':'大豆油','芝麻汕':'芝麻油',
+  '麦芽糊睛':'麦芽糊精','食用香睛':'食用香精','脱脂乳份':'脱脂乳粉','全脂乳份':'全脂乳粉'
+}));
+const libraryNames=new Map<string,string>();
+for(const entry of ingredients) if(entry.status==='approved'){
+  for(const term of [entry.standardName,...(entry.aliases||[])]) libraryNames.set(normalizeName(term),entry.id);
+}
+
 function ingredientChecks(payload: AnalysisPayload): ResultView['ingredientChecks'] {
   const record = payload.recognitionSteps?.find(step => step.stage === '千问工作流');
-  if (!record?.evidenceText) return [];
-  const section = extractIngredientSection(record.evidenceText);
-  if (!section.found || section.text.length > MAX_TEXT_LENGTH) return [];
+  const section = record?.evidenceText ? extractIngredientSection(record.evidenceText) : null;
   const nodes = flattenNodes(payload.parse.nodes);
-  const evidence = flattenNodes(parseIngredients({text:section.text}).nodes);
+  const evidence = section?.found && section.text.length<=MAX_TEXT_LENGTH ? flattenNodes(parseIngredients({text:section.text}).nodes) : [];
   const checks: ResultView['ingredientChecks'] = [];
   const compact = (text:string) => text.replace(/\s/g, '');
   for (const node of nodes) {
     const name = compact(node.name);
     if (node.needsReview || node.role !== 'ingredient' || name.length < 2 ||
         payload.confirmedIngredients?.includes(node.name) ||
-        nodes.filter(item => compact(item.name) === name).length !== 1 ||
-        evidence.some(item => compact(item.name) === name)) continue;
+        nodes.filter(item => compact(item.name) === name).length !== 1 || !payload.text.startsWith(node.name,node.start)) continue;
+    const key=libraryNames.get(normalizeName(name));
+    const suggestion=corrections.get(name);
+    if(!key && suggestion && libraryNames.has(normalizeName(suggestion)) &&
+        !nodes.some(n=>compact(n.name)===suggestion)){
+      checks.push({name:node.name,alternative:suggestion,start:node.start});
+      continue;
+    }
+    if(!evidence.length || evidence.some(item=>compact(item.name)===name)) continue;
     const parent = nodes.find(item => item.id === node.parentId)?.name;
     const candidates = evidence.filter(item => {
       if (item.needsReview || item.role !== 'ingredient' || item.depth !== node.depth ||
           evidence.find(p => p.id === item.parentId)?.name !== parent) return false;
       const other = compact(item.name);
-      if (Math.abs(other.length - name.length) !== 1 || nodes.some(n => compact(n.name) === other)) return false;
+      if(nodes.some(n=>compact(n.name)===other)) return false;
+      const otherKey=libraryNames.get(normalizeName(other));
+      if(key && key===otherKey) return false;
+      if(other.length===name.length) return !key && !!otherKey && name.length>=3 &&
+        Array.from(name).filter((c,i)=>c!==other[i]).length===1;
+      if(Math.abs(other.length-name.length)!==1) return false;
       const [longer, shorter] = other.length > name.length ? [other, name] : [name, other];
       return Array.from(longer).some((char,i) => /[一-龥]/.test(char) &&
         longer.slice(0,i) + longer.slice(i+1) === shorter);
@@ -470,6 +502,33 @@ function judgmentLabel(row:AssessedNutritionTable['rows'][number]) {
   return '待核对';
 }
 
+// 路由和展示共用校验，避免被过滤的模型文本阻止查库。
+function usableDrafts(payload:AnalysisPayload,checks:ResultView['ingredientChecks']){
+  const accepted:{match:NodeMatch;text:string}[]=[];
+  const context=[payload.product?.productName,payload.product?.category].join(' ').trim();
+  for(const draft of payload.aiIngredients||[]){
+    const name=draft.name?.trim();
+    const text=draft.explanationDraft?.trim();
+    if(!name || checks.some(c=>c.name===name) || payload.aiIngredients?.filter(x=>x.name.trim()===name).length!==1) continue;
+    if (!text || text.length > 180 || /https?:|GB\s*[/T0-9]|治疗|致癌|建议|推荐|宜食|慎食|适量食用|少吃|多吃|少喝|多喝|购买|优先选择|值得|应当|尽量|最好|避免摄入|安全无害|降血|预防|治愈|减肥|无毒|绝对安全|适合人群/.test(text)) continue;
+    if(!/[一-龥a-zA-Z]/.test(text) || /^(未知|无|暂无|未识别|无法判断|不详|暂无说明)[。！]?$/.test(text)) continue;
+    const uses=text.match(/饮料|饮品|饼干|面包|酸奶|乳制品|糖果|果汁|酱料/g);
+    if(context && uses && !uses.some(word=>context.includes(word)) && /^用于/.test(text)) continue;
+    const matches=payload.match.matches.filter(m=>m.name===name);
+    const match=matches[0];
+    if(matches.length!==1 || match.needsReview || !['matched','not-found'].includes(match.status)) continue;
+    accepted.push({match,text});
+  }
+  return accepted;
+}
+
+export function missingExplanations(payload:AnalysisPayload){
+  const checks=ingredientChecks(payload);
+  const explained=new Set(usableDrafts(payload,checks).map(d=>d.match.nodeId));
+  return payload.match.matches.filter(m=>m.status==='not-found' && !m.needsReview &&
+    !explained.has(m.nodeId) && !checks.some(c=>c.name===m.name));
+}
+
 export function buildResultView(payload: AnalysisPayload, assessmentOptions: NutritionAssessmentOptions = {}): ResultView {
   const checks = ingredientChecks(payload);
   const nodes=flattenNodes(payload.parse.nodes);
@@ -477,7 +536,7 @@ export function buildResultView(payload: AnalysisPayload, assessmentOptions: Nut
   const category=(name:string)=>allergens.hits.find(hit=>hit.name===name)?.groups || '';
   const items: ResultItemView[] = [];
   for (const match of payload.match.matches) {
-    if (match.status !== 'matched' || !match.entry) continue;
+    if (match.status !== 'matched' || !match.entry?.plainExplanation?.trim()) continue;
     items.push({
       nodeId: match.nodeId,
       name: match.name,
@@ -591,29 +650,25 @@ export function buildResultView(payload: AnalysisPayload, assessmentOptions: Nut
       (assessmentOptions.standard==='GB28050-2025'?'标准说明：':'国标含量声称（2011 版）：')+row.assessment.detail,
     cells:(row.displayCells || [row.displayValue,row.displayNrv]).map((text,i)=>({key:`cell-${i}`,text})),
     assessment:displayTable.rows[index].assessment,needsReview:Boolean(row.needsReview)};});
-  // 已收录条目只补充可区分的用途说明，保留原知识库内容和来源。
   const aiDrafts: ResultView['aiDrafts'] = [];
-  for (const ingredient of payload.aiIngredients || []) {
-    const name = ingredient.name.trim();
-    if (checks.some(check => check.name === name)) continue;
-    const text = ingredient.explanationDraft.trim();
-    if (!text || text.length > 180 || /https?:|GB\s*[/T0-9]|治疗|致癌|建议|推荐|宜食|慎食|适量食用|少吃|多吃|少喝|多喝|购买|优先选择|值得|应当|尽量|最好|避免摄入|安全无害|降血|预防|治愈|减肥|无毒|绝对安全|适合人群/.test(text)) continue;
-    const matches = payload.match.matches.filter(m=>m.name===name);
-    if (matches.length!==1 || matches[0].needsReview || aiDrafts.some(d=>d.name===name)) continue;
-    if (matches[0].status==='matched') {
-      const item=items.find(i=>i.nodeId===matches[0].nodeId);
-      const context=[payload.product?.productName,payload.product?.category].join(' ');
-      const use=text.split(/[。；！？]/).find(sentence=>/用于|起到|有助于|可使/.test(sentence) &&
-        (/这款|本品|该产品/.test(sentence) ||
-        (sentence.match(/饮料|饮品|饼干|面包|酸奶|乳制品|糖果|果汁|酱料/g)||[]).some(word=>context.includes(word))));
-      if (item && use && use.length<=70 && !item.summary.includes(use)) item.productUse=use+'。';
-      continue;
+  for(const {match,text} of usableDrafts(payload,checks)){
+    const name=match.name;
+    const parts=text.split(/[，。；]/).map(p=>p.trim()).filter(Boolean);
+    const use=parts.slice(1).find(p=>/用于|用作|常见于|起到|可使/.test(p)) || '';
+    const summary=brief(use?parts[0]:text);
+    const item=items.find(i=>i.nodeId===match.nodeId);
+    if(item){
+      item.aiNote=text;
+      item.summary=summary;
+      item.tag='AI 解读';
+      if(use) item.uses=brief(use);
+      const contextual=parts.find(p=>/用于|起到|有助于|可使/.test(p) && /这款|本品|该产品|饮料|饮品|饼干|面包|酸奶|乳制品|糖果|果汁|酱料/.test(p));
+      if(contextual) item.productUse=contextual+'。';
+    } else {
+      aiDrafts.push({name,text,nodeId:match.nodeId,brief:summary,uses:brief(use),allergen:category(name)});
     }
-    if (matches[0].status!=='not-found') continue;
-    const parts=text.split(/[，。；]/);
-    const uses=parts.slice(1).find(p=>/用于|用作|常见于|起到|可使/.test(p)) || '';
-    aiDrafts.push({name,text,nodeId:matches[0].nodeId,brief:brief(uses?parts[0]:text),uses:brief(uses),allergen:category(name)});
   }
+  const explainedIds=new Set([...items,...aiDrafts].map(item=>item.nodeId));
   const matchedCount = items.length;
   const simpleOverview =
     matchedCount > 0
@@ -625,7 +680,8 @@ export function buildResultView(payload: AnalysisPayload, assessmentOptions: Nut
     score:foodScore(nutrition,[payload.product?.category,payload.product?.productName].join(' '),assessmentOptions.standard,inferred),
     allergens,
     retakeHint:payload.retakeHint || '',
-    highlights:buildHighlights(payload,displayTable,checks,nodes),
+    highlights:buildHighlights(payload,displayTable,checks,nodes.filter(n=>explainedIds.has(n.id))),
+    ingredientOriginal:extractIngredientSection(payload.text).text,
     ingredientNames:nodes.map(node=>node.name).filter(Boolean),
     overview: payload.match.overview,
     simpleOverview,
@@ -784,12 +840,12 @@ export function buildDetailView(nodeId: string): DetailView {
     standardName: entry.standardName,
     matchedBy:
       match.method === 'alias'
-        ? `已审核别名“${match.matchedAlias}”`
+        ? `库内别名“${match.matchedAlias}”`
         : '标准名称精确匹配',
     explanation: entry.plainExplanation,
     commonUses: entry.commonUses,
     conditions: entry.conditions,
-    statusLabel: '来源核对通过',
+    statusLabel: entry.reviewMethod?.includes('类别') ? '类别资料参考' : '来源核对通过',
     reviewMethod: entry.reviewMethod,
     version: entry.version,
     updatedAt: entry.updatedAt,

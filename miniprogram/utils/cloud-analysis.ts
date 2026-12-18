@@ -113,6 +113,7 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 export async function requestCloudAnalysis(
   text: string,
   requestId: string,
+  timeoutMs = CLOUD_TIMEOUT_MS,
 ): Promise<AnalysisOutcome> {
   if (IS_LOCAL_MODE) {
     return failure('CLOUD_NOT_CONFIGURED', '云环境未配置，请使用本地核对。');
@@ -124,7 +125,7 @@ export async function requestCloudAnalysis(
         name: 'explainIngredients',
         data: { text, requestId },
       }),
-      CLOUD_TIMEOUT_MS,
+      timeoutMs,
     );
 
     const result = response.result as

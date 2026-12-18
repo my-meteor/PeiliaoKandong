@@ -1,11 +1,11 @@
-import { needsTableOcr } from './nutrition-routing';
+import { readIngredients } from './ingredient-recognition';
+import { hasCoreGaps, needsTableOcr } from './nutrition-routing';
 import { nutrientTable } from './nutrient-filter';
 import { checkReadings } from './nutrition-edit';
-import { packagingNotice } from './allergens';
 import { IS_LOCAL_MODE } from '../config/env';
-import { requestCloudAnalysis } from './cloud-analysis';
+import { supplementIngredients } from './hybrid-analysis';
 import {
-  createRequestId,
+  analyzeTextSafe,
   setCurrentAnalysis,
 } from './local-analysis';
 import { requestLabelOcr, workflowTable } from './ocr';
@@ -15,7 +15,6 @@ import type { PickedImage } from './image-source';
 import type { NutritionTable } from '../shared/engine/index';
 import { labelQuantity } from '../shared/engine/nutrition-schema';
 import {
-  extractIngredientSection,
   pickBestNutrition,
   nutritionNeedsReview,
   verifyAiNutrition,
@@ -220,9 +219,8 @@ export async function analyzePhoto(
   }
   scan.aiTrace = ocr.aiTrace || scan.aiTrace;
 
-  const input=ocr.aiLabel?ocr.text:ocr.text.replace(/配\s*料(?:表)?\s*[,，;；:：]/,'配料：');
-  const extracted = extractIngredientSection(input);
-  const text = (extracted.text || ocr.text).trim();
+  const reading=await readIngredients(image,ocr);
+  const text=reading.text;
   let nutrition = nutritionFromOcr(ocr);
   const stage = ocr.aiLabel ? '千问工作流' : recognitionSteps.length ? '整图重试' : '整图';
   recognitionSteps.push(recognitionStep(stage,ocr,nutrition));
@@ -246,7 +244,7 @@ export async function analyzePhoto(
     scan.cropStatus = '裁剪异常';
   }
   const hasClues = nutrition.found || /营养成分|NRV|nutrition facts|蛋白质|碳水化合物/i.test(ocr.text);
-  const fallback = ocr.tableError === 'TABLE_TIMEOUT' || (hasClues && (nutritionNeedsReview(nutrition) ||
+  const fallback = ocr.tableError === 'TABLE_TIMEOUT' || (hasClues && (hasCoreGaps(nutrition) || nutritionNeedsReview(nutrition) ||
     checkReadings(nutrition).rows.some(r=>r.checkReason)));
   let source = stage;
   // 千问首轮已经使用高清整图，只有取得局部图才值得再次调用。
@@ -287,18 +285,7 @@ export async function analyzePhoto(
   }
 
   status('正在分析配料…');
-  let outcome;
-  try {
-    outcome = await requestCloudAnalysis(text, createRequestId());
-  } catch {
-    scan.failure='NETWORK_ERROR';
-    return {
-      ok: false,
-      code: 'NETWORK_ERROR',
-      message: '网络异常，请重试或手动输入配料文字。',
-    };
-  }
-
+  const outcome=analyzeTextSafe(text);
   if (!outcome.ok) {
     scan.failure=outcome.code;
     return { ok: false, code: outcome.code, message: outcome.message };
@@ -312,7 +299,7 @@ export async function analyzePhoto(
       rows:nutrition.rows.map((row,i)=>!blocked || blocked.includes(i)
         ? {...row,needsReview:true,previewOnly:false}:row)};
   }
-  if(!cached && key && ocr.aiTrace?.validation==='OK' && label && !label.uncertainFields.length &&
+  if(!cached && reading.stable && key && ocr.aiTrace?.validation==='OK' && label && !label.uncertainFields.length &&
       !nutritionNeedsReview(nutrition) && !checkReadings(nutrition).rows.some(r=>r.checkReason)){
     lastRead={key,until:Date.now()+300000,result:ocr};
   }
@@ -322,11 +309,13 @@ export async function analyzePhoto(
     /^[\u4e00-\u9fa5]{1,10}含量\s*(?:不少于|不低于|不小于|≥|>|[:：])?\s*\d+(?:\.\d+)?\s*[%％]。?$/.test(s));
   const product=label && {foodForm:label.foodForm,formEvidence:label.formEvidence,productName:label.productName,brand:label.brand,category:label.category,netWeight:label.netWeight,claim};
   if(options.isActive && !options.isActive())return {ok:false,code:'CANCELLED',message:'已离开识别页面'};
-  setCurrentAnalysis(
+  const analysis=await supplementIngredients(
     Object.assign({}, outcome.analysis, { nutrition, recognitionSteps, product, aiIngredients:label?.ingredients,
       retakeHint:retakeHint || (incompleteOcr?'备用识别未读全营养表，请核对小数点，补拍时拍全表头和最右列。':undefined),
-      allergenStatement:ocr.aiTrace?.allergyUnclear?'致敏信息未能确认，请核对包装原文。':packagingNotice(ocr.text,label?.allergensRaw) }),
+      allergenStatement:reading.statement || (ocr.aiTrace?.allergyUnclear?'致敏信息未能确认，请核对包装原文。':'') }),
   );
+  if(options.isActive && !options.isActive())return {ok:false,code:'CANCELLED',message:'已离开识别页面'};
+  setCurrentAnalysis(analysis);
   scan.totalMs = Date.now() - startedAt;
   return { ok: true };
 }

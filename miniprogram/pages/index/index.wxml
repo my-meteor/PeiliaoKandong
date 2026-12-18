@@ -6,9 +6,7 @@
     <button class="btn-primary shoot-now" bindtap="onCamera" hover-class="pressed">
       <image class="camera-icon" src="/assets/camera.svg" aria-hidden="true"/>拍照识别
     </button>
-    <button class="scan-code" bindtap="onBarcode" hover-class="pressed">
-      <view class="barcode-icon"></view>扫描商品条码
-    </button>
+    <button class="scan-code" bindtap="onCompare" hover-class="pressed">⇄　两款食品对比</button>
     <view class="alternatives">
       <button class="shortcut" bindtap="onAlbum" hover-class="pressed"><image src="/assets/album.svg"/>相册选择</button>
       <view class="divider"></view>

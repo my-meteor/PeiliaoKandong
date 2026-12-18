@@ -35,7 +35,7 @@ Page({
     const analysis = getValidCurrentAnalysis();
     const result=analysis && buildResultView(analysis);
     const draft=result?.aiDrafts.find(d=>d.nodeId===nodeId);
-    const aiNote=draft?.text || result?.items.find(i=>i.nodeId===nodeId)?.productUse || '';
+    const aiNote=draft?.text || result?.items.find(i=>i.nodeId===nodeId)?.aiNote || '';
     this.setData({ view: buildDetailView(nodeId),aiNote });
     if (IS_LOCAL_MODE || draft) return;
     if (!analysis || !analysis.taskId || analysis.taskId.startsWith('local-')) return;

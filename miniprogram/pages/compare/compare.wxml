@@ -1,0 +1,71 @@
+<view class="page compare">
+  <view class="top">
+    <text class="heading">{{report ? '两款食品' : '选择两款食品'}}</text>
+    <button class="link" wx:if="{{report}}" bindtap="swap">⇄　交换位置</button>
+  </view>
+  <view class="pair">
+    <view class="food {{index ? 'blue' : 'green'}}" wx:for="{{positions}}" wx:key="*this">
+      <view class="cap"><text class="badge">{{item}}</text>
+        <button wx:if="{{cards[index]}}" class="link" data-index="{{index}}" bindtap="select">更换</button>
+      </view>
+      <block wx:if="{{cards[index]}}">
+        <text class="name">{{cards[index].name}}</text>
+        <text class="meta">{{cards[index].meta || cards[index].basis}}</text>
+        <view class="points"><text>{{cards[index].score || '—'}}</text>{{cards[index].score ? ' / 100' : ' 暂无评分'}}</view>
+        <button class="details" data-index="{{index}}" bindtap="showProduct">单品详情 ›</button>
+      </block>
+      <button wx:else class="add" bindtap="select" data-index="{{index}}">
+        <text class="plus">＋</text>添加第{{index ? '二' : '一'}}款
+        <text class="meta">拍照或从相册选择</text>
+      </button>
+    </view>
+  </view>
+  <view wx:if="{{!report}}" class="panel empty">
+    <image src="/assets/scan.svg" mode="aspectFit"/>
+    <text class="heading">对照营养含量和配料</text>
+    <text class="hint">两款包装识别完成后，这里会显示营养差值、共同配料和可能的过敏原。</text>
+    <text class="hint">照片将上传云端识别。</text>
+  </view>
+  <block wx:else>
+    <view class="panel summary">
+      <view class="top"><text class="heading">核心差异</text><text wx:if="{{report.same}}">{{report.basisA}}</text></view>
+      <text wx:if="{{!report.same}}" class="line">两款的食品形态或计量基准不同或不明确，仅列出各自读数。</text>
+      <view class="fact" wx:if="{{report.showScore}}"><text>自定义评分</text><text>相差 {{report.scoreGap}} 分</text></view>
+      <text wx:elif="{{report.same}}" class="line">评分数据不全或计分项目不同，未计算分差。</text>
+      <view class="fact" wx:for="{{report.facts}}" wx:key="name"><text>{{item.name}}</text><text>{{item.difference}}</text></view>
+      <view class="fact" wx:if="{{report.shared !== null}}"><text>共同配料</text><text>识别到 {{report.shared}} 种</text></view>
+    </view>
+    <view class="panel">
+      <view class="top"><text class="heading">营养成分对比</text><text wx:if="{{report.same}}" class="meta">{{report.basisA}}</text></view>
+      <view class="legend"><text class="green">A · {{report.basisA}}</text><text class="blue">B · {{report.basisB}}</text></view>
+      <text class="hint" wx:if="{{report.same}}">每项以两款中的较大值为满条，颜色仅区分商品。</text>
+      <block wx:for="{{report.rows}}" wx:key="name">
+        <view wx:if="{{6 > index || expanded}}" class="row">
+          <view class="top"><text class="nutrient">{{item.name}}</text><text class="diff">{{item.difference}}</text></view>
+          <view class="bar green"><text>A</text><view class="track {{item.valid?'':'blank'}}"><view wx:if="{{item.valid}}" style="width:{{item.widthA}}%"></view></view><text>{{item.a}}</text></view>
+          <view class="bar blue"><text>B</text><view class="track {{item.valid?'':'blank'}}"><view wx:if="{{item.valid}}" style="width:{{item.widthB}}%"></view></view><text>{{item.b}}</text></view>
+        </view>
+      </block>
+      <button class="link more" wx:if="{{report.rows.length > 6}}" bindtap="toggle">{{expanded?'收起其他项目':'展开其他营养成分'}} {{expanded?'▴':'▾'}}</button>
+      <text class="hint">未标注表示本次未读到该项，不代表含量为零。</text>
+    </view>
+    <view class="panel">
+      <text class="heading">配料差异</text>
+      <text class="hint">按识别名称分组，红色标记可能的过敏配料。点击标签查看说明。</text>
+      <view wx:for="{{report.ingredients}}" wx:key="label" class="group">
+        <text class="nutrient">{{item.label}} · {{item.chips.length}}</text>
+        <view class="chips">
+          <button wx:for="{{item.chips}}" wx:for-item="chip" wx:key="name" class="chip {{chip.alert?'warn':''}}" bindtap="ingredient" data-side="{{item.side}}" data-name="{{chip.name}}">{{chip.name}} ›</button>
+        </view>
+      </view>
+      <text wx:if="{{!report.ingredients.length}}" class="hint">两款均未识别到配料。</text>
+    </view>
+    <view class="panel">
+      <text class="heading">可能的过敏原</text>
+      <view class="allergy"><text class="badge green">A</text>{{report.alertsA}}</view>
+      <view class="allergy"><text class="badge blue">B</text>{{report.alertsB}}</view>
+      <text class="hint">未识别到提示不代表不含过敏原，具体以包装为准。</text>
+    </view>
+    <button class="btn-ghost" bindtap="resetPair">重新对比</button>
+  </block>
+</view>

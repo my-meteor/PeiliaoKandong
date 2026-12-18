@@ -363,6 +363,7 @@ export async function requestLabelOcr(
       catch (error) { return classifyCloudFailure(readErrMsg(error), 'recognize'); }
       finally { timings.textMs = Date.now() - start; }
     };
+    const primaryText = options?.useAI ? readText() : undefined;
     if (options?.useAI) {
       const aiStart = Date.now();
       const ai = await requestWorkflow(uploaded);
@@ -370,7 +371,7 @@ export async function requestLabelOcr(
       aiTrace = ai.trace;
       if (ai.label) {
         const modelChecked = ai.trace.validation === 'OK' || ai.trace.validation==='RETAKE_NUTRITION';
-        const evidence = modelChecked ? undefined : await readText();
+        const evidence = await primaryText;
         if (aiTrace && evidence?.ok) {
           const evidenceText = String(evidence.text || '').replace(/\s+/g, '');
           const names = Array.isArray(ai.label.ingredients)
@@ -407,7 +408,7 @@ export async function requestLabelOcr(
       }
     }
 
-    const textResult = await readText();
+    const textResult = await (primaryText || readText());
 
     const nutritionOnly = options?.purpose === 'nutrition';
     if (!textResult?.ok && (!nutritionOnly || options?.evidenceOnly)) {
@@ -727,9 +728,24 @@ async function requestWorkflow(
         }
       }
       const table = workflowTable(filtered,true);
+      // 解析器还原碎列表头后，让校验使用还原的列和行号。
+      if(rows.length && nutrition.columns.length===3 && table.columnLabels?.length===2 &&
+          table.rows.length===rows.length+1 && table.rows[0].name==='能量' &&
+          table.rows.every(r=>r.displayCells?.length===2)){
+        filtered.nutrition={columns:table.columnLabels,rows:table.rows.map(r=>({name:r.name,cells:r.displayCells!}))};
+      }
+      // 同步解析器拆出的首两行，让后续校验和逐行核对使用相同下标。
+      if (table.rows.length===rows.length+1 && table.rows[0].name==='能量' &&
+          table.rows[1].name==='蛋白质' && rows[0].cells.length===2 &&
+          table.rows.slice(0,2).every(r=>r.displayCells?.length===2)) {
+        filtered.nutrition.rows=[
+          ...table.rows.slice(0,2).map(r=>({name:r.name,cells:r.displayCells!})),
+          ...filtered.nutrition.rows.slice(1)
+        ];
+      }
       if (
-        !table.found || filtered.nutrition.rows.some(row=>row.cells.length!==nutrition.columns.length) ||
-        table.rows.length !== rows.length
+        !table.found || filtered.nutrition.rows.some(row=>row.cells.length!==filtered.nutrition.columns.length) ||
+        table.rows.length !== filtered.nutrition.rows.length
       ) {
         trace.validation = 'PARSE_MISMATCH';
       } else if (table.rows.some((row) => row.value == null)) {

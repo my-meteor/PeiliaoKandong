@@ -10,23 +10,24 @@
       <text wx:if="{{view.message}}" class="detail-value">{{view.message}}</text>
       <text wx:if="{{view.candidateText}}" class="detail-value">可能是{{view.candidateText}}</text>
     </view>
+    <view wx:if="{{aiNote}}" class="detail-item">
+      <text class="detail-label">AI 解读 · 仅供参考</text>
+      <text class="detail-value">{{aiNote}}</text>
+    </view>
     <view wx:if="{{view.hasEntry && view.explanation}}" class="detail-item">
-      <text class="detail-label">这是什么</text>
+      <text class="detail-label">{{aiNote ? '知识库说明' : '这是什么'}}</text>
       <text class="detail-value">{{view.explanation}}</text>
     </view>
     <view wx:if="{{view.hasEntry && view.commonUses && view.commonUses !== view.explanation}}" class="detail-item">
       <text class="detail-label">常见用途</text>
       <text class="detail-value">{{view.commonUses}}</text>
     </view>
-    <view wx:if="{{aiNote}}" class="detail-item">
-      <text class="detail-label">{{view.hasEntry ? '可能的用途' : '配料解读'}} · AI 生成，仅供参考</text>
-      <text class="detail-value">{{aiNote}}</text>
-    </view>
+
   </view>
 
   <view wx:if="{{view.sources.length}}" class="card section-card">
     <view class="source-toggle" bindtap="toggleSources" aria-role="button">
-      <text>资料来源</text>
+      <text>知识库资料来源</text>
       <text>{{sourcesOpen ? '收起 ▴' : '展开 ▾'}}</text>
     </view>
     <block wx:if="{{sourcesOpen}}">

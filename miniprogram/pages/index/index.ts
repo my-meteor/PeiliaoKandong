@@ -5,9 +5,9 @@ import {
   type ImageSource,
 } from '../../utils/image-source';
 
-import { clearComparison } from '../../utils/compare';
+
 Page({
-  onShow(){clearComparison();},
+  onCompare(){wx.navigateTo({url:'/pages/compare/compare'});},
   onBarcode(){
     wx.navigateTo({url:'/pages/barcode/barcode'});
   },

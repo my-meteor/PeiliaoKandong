@@ -575,3 +575,32 @@ test('多个有效表格时选择营养项目最多的一个', () => {
   assert.equal(table.rows.length, 2);
   assert.equal(table.basis, '每100克');
 });
+
+test('饮料首行粘连只在两组含量和百分比明确时拆分，保留原文', () => {
+  const parse=(rates,amount='173千焦 0克')=>engine.parseNutritionFromTables([{cells:[
+    ['', '开封后须冷藏并尽快饮用。',''],
+    ['项目','后须冷藏并尽快饮用。 每100毫升','NRV%'],
+    ['蛋白质',amount,rates],['碳水化合物','10.2克','3%'],['钠','24毫克','1%']
+  ].flatMap((row,rowTl)=>row.map((text,colTl)=>({text,rowTl,colTl,rowBr:rowTl+1,colBr:colTl+1,confidence:98})))}]);
+  const table=parse('2% 0%');
+  assert.equal(table.columnLabels[0],'每100毫升');
+  assert.match(table.rawText,/173千焦 0克/);
+  assert.deepEqual(table.rows.map(r=>[r.name,r.value,r.nrv]),[
+    ['能量',173,2],['蛋白质',0,0],['碳水化合物',10.2,3],['钠',24,1]
+  ]);
+  assert.equal(parse('2%').rows[0].value,null);
+  assert.equal(parse('2% 0%','2克 0克').rows[0].value,null);
+});
+
+test('顺时针侧转的文字框按阅读方向还原中英文单位和百分比',()=>{
+  const grid=[['项目','每100克(g)','NRV%'],['能量','2196千焦(kJ)','26%'],['蛋白质','6.7克(g)','11%'],['脂肪','26.4克(g)','44%'],['钠','257毫克(mg)','13%']];
+  const lines=grid.flatMap((row,r)=>row.map((text,c)=>{
+    const x=100+c*180,y=80+r*36;
+    return {text,confidence:98,polygon:[[x,y],[x+90,y],[x+90,y+20],[x,y+20]].map(([a,b])=>({X:500-b,Y:a}))};
+  }));
+  const region=engine.findNutritionRegion(lines,800,900);
+  assert.ok(region && region.x<=256 && region.x+region.width>=420 && region.y<=100 && region.y+region.height>=550);
+  const t=engine.parseGeometricNutrition(lines);
+  assert.equal(t.basis,'每100克');
+  assert.deepEqual(t.rows.map(r=>[r.value,r.nrv]),[[2196,26],[6.7,11],[26.4,44],[257,13]]);
+});
